@@ -1,0 +1,659 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Guia UGC do Zero</title>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --creme:#FEF8E7; --papel:#FFFDF7; --tinta:#2B2B2B; --suave:#6B6466;
+    --rosa:#DE3F80; --rosa-esc:#C72D67; --rosa-cl:#EA70A5; --rosa-bg:#FCE4EE;
+    --grad:linear-gradient(90deg,#C72D67,#EA70A5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:Mulish,sans-serif;color:var(--tinta);overflow:hidden;
+    background:radial-gradient(700px 520px at 85% 0%,rgba(234,112,165,.25),transparent 70%),
+      radial-gradient(600px 500px at 0% 100%,rgba(234,112,165,.18),transparent 70%),
+      linear-gradient(rgba(43,43,43,.045) 1px,transparent 1px) 0 0/34px 34px,
+      linear-gradient(90deg,rgba(43,43,43,.045) 1px,transparent 1px) 0 0/34px 34px,var(--creme);}
+  .palco{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  .escala{transform-origin:center center}
+
+  /* ---------- livro ---------- */
+  .livro{position:relative;width:900px;height:620px;perspective:2400px;transition:transform .9s cubic-bezier(.645,.045,.355,1)}
+  .livro.fechado{transform:translateX(-225px)}
+  .livro.fim{transform:translateX(225px)}
+  .folha{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;
+    transition:transform .9s cubic-bezier(.645,.045,.355,1);cursor:pointer}
+  .folha.virada{transform:rotateY(-180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+  .verso{transform:rotateY(180deg)}
+  .sombra-folha{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s}
+  .folha.mexendo .sombra-folha{opacity:1}
+  .frente .sombra-folha{background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0) 40%)}
+  .verso .sombra-folha{background:linear-gradient(270deg,rgba(0,0,0,.18),rgba(0,0,0,0) 40%)}
+
+  /* ---------- página ---------- */
+  .pag{position:absolute;inset:0;background:var(--papel);padding:46px 48px 54px}
+  .pag::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:radial-gradient(circle at 20% 30%,rgba(222,63,128,.03),transparent 40%),
+      repeating-linear-gradient(0deg,rgba(43,43,43,.012) 0 2px,transparent 2px 4px)}
+  .frente .pag{border-radius:0 10px 10px 0;box-shadow:inset 18px 0 26px -18px rgba(70,30,40,.35)}
+  .verso .pag{border-radius:10px 0 0 10px;box-shadow:inset -18px 0 26px -18px rgba(70,30,40,.35)}
+  .num{position:absolute;bottom:22px;font-size:12px;font-weight:700;letter-spacing:.12em;color:#B9AEB2}
+  .frente .num{right:30px} .verso .num{left:30px}
+  .cap{font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--rosa);display:flex;align-items:center;gap:10px}
+  .cap::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
+  h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:48px;line-height:1;margin:14px 0 18px;letter-spacing:-.01em}
+  h2 em{color:var(--rosa);font-style:italic}
+  h3{font-size:15px;font-weight:800;margin:16px 0 6px}
+  p{font-size:14.5px;line-height:1.65;color:#4A4447}
+  p+p{margin-top:10px}
+  .marca-texto{background:linear-gradient(transparent 58%,rgba(234,112,165,.35) 58%)}
+
+  /* capa */
+  .capa{background:var(--grad);color:#fff;padding:56px 50px;display:flex;flex-direction:column;justify-content:space-between}
+  .capa::before{display:none}
+  .capa .faixa{font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;opacity:.9}
+  .capa h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:84px;line-height:.88;letter-spacing:-.02em}
+  .capa h1 em{font-style:italic}
+  .capa .sub{font-size:17px;line-height:1.5;margin-top:18px;max-width:300px;opacity:.95}
+  .capa .autora{font-size:14px;font-weight:700;letter-spacing:.06em}
+  .capa .brilho{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 60%);pointer-events:none}
+  .capa .selo{position:absolute;right:38px;top:44px;width:96px;height:96px;border-radius:50%;border:2px dashed rgba(255,255,255,.7);display:grid;place-items:center;text-align:center;font-weight:800;font-size:11px;letter-spacing:.14em;line-height:1.4;transform:rotate(12deg)}
+  .contracapa{background:var(--grad);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .contracapa::before{display:none}
+
+  /* sumário */
+  .sumario{list-style:none;margin-top:6px}
+  .sumario li{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dashed #EADDE2;font-size:14.5px;font-weight:600;cursor:pointer}
+  .sumario li span:first-child{font-family:"Instrument Serif",serif;font-size:22px;color:var(--rosa);width:28px}
+  .sumario li i{flex:1;border-bottom:1px dotted #D9CCD1;transform:translateY(-4px)}
+  .sumario li b{font-size:12px;color:#B9AEB2}
+  .sumario li.breve{opacity:.45;cursor:default}
+
+  /* tabela comparação */
+  .compara{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  .compara div{border-radius:16px;padding:16px;font-size:13.5px;line-height:1.55}
+  .compara .a{background:#F4EFF1}
+  .compara .b{background:var(--rosa-bg)}
+  .compara strong{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+  .compara .b strong{color:var(--rosa-esc)}
+  .compara ul{padding-left:16px} .compara li{margin:4px 0}
+
+  /* formato */
+  .passos{counter-reset:p;list-style:none;margin-top:10px}
+  .passos li{counter-increment:p;position:relative;padding:10px 0 10px 46px;font-size:14px;line-height:1.5;border-bottom:1px dashed #EADDE2}
+  .passos li::before{content:counter(p);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+  .passos b{display:block}
+  .celulares{display:flex;gap:18px;justify-content:center;margin-top:14px}
+  .cel{width:150px;height:268px;border-radius:24px;border:5px solid #2B2B2B;background:linear-gradient(160deg,#F7E9EF,#FCE4EE);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;box-shadow:0 14px 24px -12px rgba(70,30,40,.5)}
+  .cel::before{content:"";position:absolute;top:8px;width:46px;height:12px;border-radius:8px;background:#2B2B2B}
+  .cel .play{width:46px;height:46px;border-radius:50%;background:var(--grad);display:grid;place-items:center;margin-bottom:12px}
+  .cel small{font-size:11.5px;line-height:1.4;color:var(--suave)}
+  .cel em{font-style:normal;font-weight:800;font-size:12px;color:var(--rosa-esc);margin-bottom:4px}
+
+  /* calculadora */
+  .calc{margin-top:6px;display:grid;gap:10px}
+  .linha{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:600}
+  .linha input[type=number]{width:96px;padding:8px 10px;border:1.5px solid #EADDE2;border-radius:10px;font:inherit;font-weight:700;text-align:right;background:#fff;color:var(--tinta)}
+  .linha select{padding:8px 10px;border:1.5px solid #EADDE2;border-radius:10px;font:inherit;font-weight:700;background:#fff;color:var(--tinta)}
+  .chip{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:#F7F2F4;font-size:13.5px;font-weight:600;cursor:pointer;user-select:none}
+  .chip input{accent-color:var(--rosa);width:17px;height:17px}
+  .chip span{margin-left:auto;font-size:12px;color:var(--rosa-esc);font-weight:800}
+  .total{margin-top:6px;border-radius:18px;padding:16px 18px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:space-between}
+  .total small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+  .total b{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1}
+  .aviso{font-size:11.5px;color:#9A8F93;margin-top:8px;line-height:1.5}
+
+  .cta{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:14px 22px;border-radius:999px;background:var(--grad);color:#fff;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 12px 22px -10px rgba(199,45,103,.6)}
+  .cta.claro{background:#fff;color:var(--rosa-esc);box-shadow:0 12px 22px -12px rgba(0,0,0,.4)}
+
+  /* ---------- post-it ---------- */
+  .postit{position:absolute;z-index:500;width:230px;padding:22px 20px 18px;font-family:Caveat,cursive;font-size:23px;line-height:1.18;color:#3B2E30;
+    background:linear-gradient(180deg,#FFF4A8,#FFEC86);box-shadow:0 18px 26px -12px rgba(60,40,10,.45),0 2px 4px rgba(60,40,10,.12);
+    transform-origin:50% 0;opacity:0;pointer-events:none;transition:opacity .25s}
+  .postit.rosa{background:linear-gradient(180deg,#FFD9E7,#FFC6DA)}
+  .postit::before{content:"";position:absolute;left:50%;top:-12px;width:92px;height:26px;margin-left:-46px;background:rgba(255,255,255,.55);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .postit .assina{display:block;text-align:right;font-size:21px;margin-top:8px;color:var(--rosa-esc);font-weight:700}
+  .postit .fechar{position:absolute;right:8px;top:6px;width:24px;height:24px;border:0;background:none;font:700 18px Mulish,sans-serif;color:#9A8255;cursor:pointer}
+  .postit.on{opacity:1;pointer-events:auto;animation:cai .6s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes cai{0%{transform:translateY(-40px) rotate(var(--r)) scale(.9);opacity:0}100%{transform:translateY(0) rotate(var(--r)) scale(1);opacity:1}}
+
+  /* ---------- controles ---------- */
+  .controles{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:600}
+  .controles button{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--rosa-esc);font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px -8px rgba(70,30,40,.45)}
+  .controles button:disabled{opacity:.35;cursor:default}
+  .controles span{font-size:13px;font-weight:700;color:var(--suave);min-width:110px;text-align:center}
+  .dica-inicial{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);font-family:Caveat,cursive;font-size:24px;color:var(--rosa-esc);z-index:600;transition:opacity .5s}
+  .abas{position:absolute;right:-34px;top:70px;display:flex;flex-direction:column;gap:6px;z-index:0}
+  .abas div{width:40px;height:92px;border-radius:0 10px 10px 0;writing-mode:vertical-rl;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding-left:6px;box-shadow:4px 4px 10px -6px rgba(70,30,40,.4)}
+
+  /* ---------- índice no topo ---------- */
+  .barra{position:fixed;left:0;right:0;top:0;height:62px;z-index:700;display:flex;align-items:center;gap:14px;padding:0 18px;
+    background:rgba(254,248,231,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(222,63,128,.14)}
+  .barra .marca{font-family:"Instrument Serif",serif;font-size:24px;white-space:nowrap}
+  .barra .marca em{color:var(--rosa)}
+  #chips{flex:1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0}
+  #chips::-webkit-scrollbar{display:none}
+  .chip-topo{flex:none;border:1.5px solid #EED3DE;background:#fff;color:var(--tinta);border-radius:999px;padding:8px 14px;font:700 13px Mulish,sans-serif;cursor:pointer;transition:all .2s}
+  .chip-topo:hover{border-color:var(--rosa);color:var(--rosa-esc)}
+  .chip-topo.ativo{background:var(--grad);border-color:transparent;color:#fff}
+  .chip-topo.breve{opacity:.45;cursor:default}
+  #btnIndice{flex:none;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 16px;background:var(--grad);color:#fff;font:800 13px Mulish,sans-serif;cursor:pointer;box-shadow:0 8px 16px -8px rgba(199,45,103,.6)}
+  .indice{position:fixed;inset:0;z-index:800;background:rgba(43,30,34,.32);opacity:0;pointer-events:none;transition:opacity .25s}
+  .indice.aberto{opacity:1;pointer-events:auto}
+  .indice .caixa{position:absolute;right:18px;top:72px;width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 96px);overflow:auto;background:var(--papel);border-radius:22px;padding:22px 20px 16px;
+    box-shadow:0 30px 60px -20px rgba(70,30,40,.5);transform:translateY(-10px);transition:transform .25s}
+  .indice.aberto .caixa{transform:none}
+  .indice h4{font-family:"Instrument Serif",serif;font-weight:400;font-size:34px;margin:0 0 4px}
+  .indice h4 em{color:var(--rosa)}
+  .indice .sub{font-size:13px;color:var(--suave);margin-bottom:12px}
+  .cap-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:11px 10px;border-radius:12px;font:700 14.5px Mulish,sans-serif;color:var(--tinta);cursor:pointer}
+  .cap-item span{font-family:"Instrument Serif",serif;font-size:20px;color:var(--rosa);width:26px}
+  .cap-item em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#B9AEB2}
+  .cap-item:hover{background:var(--rosa-bg)}
+  .cap-item.ativo{background:var(--rosa-bg);color:var(--rosa-esc)}
+  .cap-item.breve{opacity:.5;cursor:default}
+  .cap-item.breve:hover{background:none}
+  #fecharIndice{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;border:0;background:#F4EFF1;font:700 18px Mulish,sans-serif;color:var(--suave);cursor:pointer}
+  @media (max-width:760px){ .postit{width:185px;font-size:19px;padding:18px 16px 12px} .postit .assina{font-size:18px;margin-top:4px} .barra .marca{display:none} .barra{padding:0 12px;gap:10px} #btnIndice span{display:none} }  /* celular: uma página por vez */
+  .livro.mobile{width:450px}
+  .livro.mobile .folha{left:0;width:100%}
+  .livro.mobile .folha.virada{opacity:0;transition:transform .8s cubic-bezier(.645,.045,.355,1),opacity .2s .6s}
+  .livro.mobile .abas{display:none}
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="marca">Guia <em>UGC</em> do zero</div>
+  <nav id="chips" aria-label="Atalhos dos capítulos"></nav>
+  <button id="btnIndice" aria-label="Abrir índice"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Índice</span></button>
+</header>
+<div class="indice" id="indice"><div class="caixa">
+  <button id="fecharIndice" aria-label="Fechar índice">×</button>
+  <h4>Índice</h4><p class="sub">Toque no capítulo para ir direto até ele.</p>
+  <div id="indiceLista"></div>
+</div></div><div class="dica-inicial" id="dica">clique na capa para abrir ✨</div>
+<div class="palco"><div class="escala" id="escala">
+  <div class="livro fechado" id="livro"></div>
+</div></div>
+<div class="postit" id="postit"><button class="fechar" aria-label="Fechar dica">×</button><div id="postitTxt"></div><span class="assina">— Lu</span></div>
+<div class="controles"><button id="ant" aria-label="Página anterior">‹</button><span id="pos"></span><button id="prox" aria-label="Próxima página">›</button></div>
+
+<style>
+  /* peças dos capítulos */
+  .portas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .porta{border:0;text-align:left;border-radius:20px;padding:20px 18px;cursor:pointer;font:inherit;transition:transform .2s,box-shadow .2s;box-shadow:0 12px 22px -14px rgba(70,30,40,.45)}
+  .porta:hover{transform:translateY(-3px)}
+  .porta .ic{font-size:30px;display:block;margin-bottom:10px}
+  .porta b{display:block;font-size:16px;margin-bottom:6px}
+  .porta small{display:block;font-size:13px;line-height:1.5}
+  .porta i{display:inline-block;margin-top:12px;font-style:normal;font-weight:800;font-size:12.5px}
+  .porta.verde{background:#E8F0E6;color:#2F4A33}.porta.verde i{color:#3F6B45}
+  .porta.rosa{background:var(--rosa-bg);color:#5A2238}.porta.rosa i{color:var(--rosa-esc)}
+  .itens{list-style:none;margin-top:10px}
+  .itens li{position:relative;padding:8px 0 8px 32px;font-size:14px;line-height:1.5;border-bottom:1px dashed #EADDE2}
+  .itens li::before{content:"✓";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--rosa-bg);color:var(--rosa-esc);font-weight:900;font-size:12px;display:grid;place-items:center}
+  .itens.verde li::before{background:#E8F0E6;color:#3F6B45}
+  .itens b{font-weight:800}
+  .caixa-dica{margin-top:14px;border-radius:16px;padding:14px 16px;background:#FFF6D6;font-size:13.5px;line-height:1.55;color:#5A4A22}
+  .caixa-dica b{color:#3B2E10}
+  .ordem{display:flex;gap:8px;margin-top:10px}
+  .ordem div{flex:1;border-radius:14px;padding:12px;text-align:center;background:#F7F2F4;font-size:12.5px;font-weight:700;line-height:1.35}
+  .ordem div b{display:block;font-family:"Instrument Serif",serif;font-size:30px;font-weight:400;color:var(--rosa);line-height:1}
+  .nichos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .nichos div{border-radius:14px;padding:10px 12px;background:#F7F2F4;font-size:12.5px;line-height:1.45;color:var(--suave)}
+  .nichos div b{display:block;font-size:13.5px;color:var(--tinta);margin-bottom:2px}
+  .teste{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+  .teste label{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:#F7F2F4;font-size:13px;font-weight:600;cursor:pointer;user-select:none}
+  .teste input{accent-color:var(--rosa);width:16px;height:16px}
+  .resultado{margin-top:12px;border-radius:16px;padding:14px 16px;background:var(--grad);color:#fff;font-size:14px;line-height:1.5;min-height:72px}
+  .resultado b{font-size:16px}
+  .sumario.parte{margin-top:0}
+  .sumario .parte-t{display:block;border:0;padding:9px 0 1px;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--rosa);cursor:default}
+  .sumario li{padding:4px 0;font-size:13.5px}
+  .sumario li span:first-child{font-size:19px;width:26px}
+</style>
+<script>
+const play = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
+
+// ---------------------------------------------------------------------------
+// Capítulos (ordem do roteiro). id = onde o capítulo começa nas páginas.
+const CAPITULOS = [
+  { t: "Boas-vindas", id: "boas-vindas", parte: "Parte 1 · Entendendo o UGC" },
+  { t: "O que é UGC", id: "ugc" },
+  { t: "Com ou sem investir", id: "investir" },
+  { t: "O que você precisa", id: "precisa", parte: "Parte 2 · Preparando a base" },
+  { t: "Como abrir o MEI", id: "mei" },
+  { t: "Nichos e subnichos", id: "nichos" },
+  { t: "Formatos de vídeo", id: "formatos", parte: "Parte 3 · Criando os vídeos" },
+  { t: "Estilos de gravação", id: "estilos" },
+  { t: "Como gravar e editar", id: "gravar" },
+  { t: "Um recado meu", id: "recado", parte: "Parte 4 · Montando o portfólio" },
+  { t: "Sem marca? Grave em casa", id: "em-casa" },
+  { t: "Seu portfólio", id: "portfolio" },
+  { t: "Quanto cobrar", id: "cobrar", parte: "Parte 5 · Conseguindo trabalho" },
+  { t: "Permuta", id: "permuta" },
+  { t: "Marcas de permuta", id: "marcas" },
+  { t: "Plataformas e agências", id: "plataformas" },
+  { t: "Como abordar marcas", id: "abordar" },
+  { t: "Seu Instagram", id: "instagram" },
+  { t: "Primeiros 30 dias", id: "30-dias", parte: "Parte 6 · Próximos passos" },
+  { t: "Apps para creators", id: "apps" },
+  { t: "Glossário", id: "glossario" }
+];
+const RAPIDOS = ["boas-vindas", "ugc", "formatos", "portfolio", "cobrar", "permuta", "marcas", "plataformas"];
+const NOME_CURTO = { "boas-vindas": "Início", "plataformas": "Agências" };
+
+// ---------------------------------------------------------------------------
+// Páginas. id marca o começo de um capítulo; postit = dica da Lu que aparece nessa página.
+const PAGINAS = [
+  { cls: "capa", html: `
+    <div class="brilho"></div><div class="selo">EDIÇÃO<br>2027</div>
+    <div class="faixa">e-book · Luana Guimarães</div>
+    <div><h1>Guia <em>UGC</em><br>do zero</h1><p class="sub" style="color:#fff">Do primeiro vídeo à primeira marca: tudo o que você precisa para começar.</p></div>
+    <div class="autora">por Luana Guimarães</div>` },
+
+  // ---------------- 1. Boas-vindas
+  { id: "boas-vindas", html: `
+    <div class="cap">Boas-vindas</div>
+    <h2>Que bom que você <em>chegou</em></h2>
+    <p>Esse guia foi feito para quem está começando do zero no UGC e quer entender, de um jeito simples, <span class="marca-texto">como transformar vídeos em trabalho de verdade</span>.</p>
+    <p>Aqui eu reuni tudo o que eu queria que alguém tivesse me contado quando eu comecei: o que gravar, como montar o portfólio, quanto cobrar e onde encontrar as marcas.</p>
+    <p>Não precisa ler tudo de uma vez. Vá no seu ritmo, volte quando precisar e, principalmente, coloque em prática. 💕</p>` },
+  { html: `
+    <div class="cap">Antes de começar</div>
+    <h2>Como usar este <em>guia</em></h2>
+    <ul class="itens">
+      <li><b>Vire as páginas</b> clicando nelas, nas setinhas lá embaixo ou arrastando para o lado no celular.</li>
+      <li><b>Use o índice</b> no topo da tela para pular direto para qualquer capítulo.</li>
+      <li><b>Fique de olho nos post-its:</b> são dicas extras minhas. Leu? É só fechar no ×.</li>
+      <li><b>Mexa nas ferramentas:</b> testes, calculadora e checklists funcionam aqui mesmo.</li>
+      <li><b>Pode sair tranquila:</b> o guia lembra a página onde você parou.</li>
+    </ul>`, postit: { t: "Não pula o capítulo de portfólio, tá? É ele que faz a marca dizer sim!" } },
+  { sumario: 1 }, { sumario: 2 },
+
+  // ---------------- 2. O que é UGC
+  { id: "ugc", html: `
+    <div class="cap">Capítulo 1</div>
+    <h2>O que é <em>UGC</em>?</h2>
+    <p>UGC vem de <b>User Generated Content</b>, ou "conteúdo gerado pelo usuário". São vídeos com cara de gente de verdade, mostrando um produto de forma natural, como uma amiga indicando algo que gostou.</p>
+    <p>As marcas contratam creators UGC para produzir esses vídeos e usam o conteúdo nas próprias redes, no site e nos anúncios.</p>
+    <h3>Por que as marcas amam?</h3>
+    <p>Porque esse tipo de vídeo passa confiança e <span class="marca-texto">vende mais do que uma propaganda tradicional</span>.</p>` },
+  { html: `
+    <div class="cap">Capítulo 1</div>
+    <h2>UGC × <em>influenciadora</em></h2>
+    <div class="compara">
+      <div class="a"><strong>Influenciadora</strong><ul><li>A marca paga pelo alcance</li><li>O vídeo sai no perfil dela</li><li>Precisa de muitos seguidores</li></ul></div>
+      <div class="b"><strong>Creator UGC</strong><ul><li>A marca paga pelo vídeo</li><li>O vídeo sai no perfil da marca</li><li>Não precisa de seguidores</li></ul></div>
+    </div>
+    <p style="margin-top:16px">Ou seja: o seu trabalho é <b>criar o conteúdo</b>. O número de seguidores não decide se você vai ou não fechar uma parceria.</p>`,
+    postit: { t: "Você NÃO precisa de seguidores para ser UGC. A marca paga pelo vídeo, não pelo seu perfil 😉", cor: "rosa" } },
+
+  // ---------------- 3. Com ou sem investir
+  { id: "investir", html: `
+    <div class="cap">Capítulo 2</div>
+    <h2>Quero começar no UGC <em>e agora?</em></h2>
+    <p>Dá para começar sem gastar nada, e dá para investir um pouco para acelerar. Os dois caminhos funcionam. Escolha o seu:</p>
+    <div class="portas">
+      <button class="porta verde" data-ir="sem-investir"><span class="ic">🌱</span><b>Sem investir dinheiro</b><small>Só com o que você já tem em casa.</small><i>Ver esse caminho →</i></button>
+      <button class="porta rosa" data-ir="investindo"><span class="ic">💎</span><b>Investindo para acelerar</b><small>Ferramentas e ajuda para ir mais rápido.</small><i>Ver esse caminho →</i></button>
+    </div>` },
+  { id: "sem-investir", html: `
+    <div class="cap">🌱 Sem investir</div>
+    <h2>Começando com <em>zero reais</em></h2>
+    <ul class="itens verde">
+      <li><b>Plataformas gratuitas:</b> se cadastre nas que não cobram nada da creator, como a MIS, a Creator Ads e a Bloomer.</li>
+      <li><b>Celular e luz natural:</b> grave de dia, de frente para a janela, com a câmera traseira.</li>
+      <li><b>Produtos que você já tem:</b> monte o portfólio com o que está no seu banheiro e no seu armário.</li>
+      <li><b>Portfólio pronto:</b> use um modelo mais simples e barato para começar.</li>
+      <li><b>Áudio:</b> o Adobe Podcast tem uma versão gratuita que já ajuda muito.</li>
+    </ul>` },
+  { id: "investindo", html: `
+    <div class="cap">💎 Investindo</div>
+    <h2>Investindo para <em>acelerar</em></h2>
+    <ul class="itens">
+      <li><b>Plataformas e cursos pagos:</b> alguns, como a Insight e o Seu Influencer, têm mensalidade ou curso e trazem mais campanhas e orientação.</li>
+      <li><b>Portfólio personalizado:</b> feito comigo, com a sua cara, para causar a melhor primeira impressão.</li>
+      <li><b>Equipamento básico:</b> luz de LED, microfone de lapela e tripé.</li>
+      <li><b>Apps pagos:</b> como o Adobe Podcast Premium, que melhora o áudio direto no vídeo.</li>
+    </ul>
+    <div class="caixa-dica">Os valores das plataformas mudam com frequência. <b>Sempre confira o preço atual no site</b> antes de assinar.</div>`,
+    postit: { t: "Investir ajuda, mas não é obrigatório. Muita creator começou só com o celular!", cor: "rosa" } },
+
+  // ---------------- 4. O que você precisa
+  { id: "precisa", html: `
+    <div class="cap">Capítulo 3</div>
+    <h2>O kit de <em>zero reais</em></h2>
+    <ul class="itens verde">
+      <li><b>Câmera traseira do celular:</b> ela tem bem mais qualidade que a da frente. Use o espelho ou peça ajuda para enquadrar.</li>
+      <li><b>Luz de janela:</b> fique de frente para ela, nunca de costas. Grave de manhã ou no meio da tarde.</li>
+      <li><b>Cômodo silencioso:</b> quarto com cama, cortina e almofadas abafa o eco.</li>
+      <li><b>Apoio improvisado:</b> uma pilha de livros ou uma caixa já vira tripé.</li>
+      <li><b>Fundo limpo:</b> tire a bagunça do quadro. Menos é mais.</li>
+    </ul>` },
+  { html: `
+    <div class="cap">Capítulo 3</div>
+    <h2>Quando for <em>investir</em></h2>
+    <p>Se quiser comprar equipamento, vá nessa ordem. Ela traz mais resultado com menos dinheiro:</p>
+    <div class="ordem">
+      <div><b>1</b>Microfone de lapela</div>
+      <div><b>2</b>Luz de LED ou ring light</div>
+      <div><b>3</b>Tripé com suporte de celular</div>
+    </div>
+    <p style="margin-top:14px">O áudio vem primeiro porque <span class="marca-texto">a marca perdoa uma imagem simples, mas não perdoa um áudio ruim</span>. Ninguém assiste a um vídeo em que não dá para entender o que você fala.</p>`,
+    postit: { t: "O microfone foi a compra que mais fez diferença nos meus vídeos!" } },
+  { html: `
+    <div class="cap">Capítulo 3 · Áudio</div>
+    <h2>Deixe a sua voz <em>limpinha</em></h2>
+    <p>O <b>Adobe Podcast</b> é um site que tira eco e barulho de fundo e deixa a voz com som de estúdio.</p>
+    <ul class="itens">
+      <li><b>Versão gratuita:</b> funciona com arquivos de áudio de até 30 minutos, com limite de uso por dia.</li>
+      <li><b>Versão paga:</b> aceita vídeo direto e deixa você regular o quanto quer melhorar.</li>
+    </ul>
+    <div class="caixa-dica"><b>Dica:</b> no plano gratuito, exporte só o áudio do vídeo, melhore no Adobe Podcast e junte de novo no editor. No capítulo de apps tem o passo a passo.</div>` },
+
+  // ---------------- 5. MEI
+  { id: "mei", html: `
+    <div class="cap">Capítulo 4</div>
+    <h2>Por que abrir o <em>MEI</em>?</h2>
+    <p>O MEI (Microempreendedor Individual) transforma você em uma empresa, com CNPJ. Para o UGC, isso significa:</p>
+    <ul class="itens">
+      <li><b>Emitir nota fiscal,</b> que muitas marcas e plataformas exigem para pagar.</li>
+      <li><b>Passar mais profissionalismo</b> na hora de negociar.</li>
+      <li><b>Contribuir para o INSS</b> e ter direitos como aposentadoria e auxílio-doença.</li>
+    </ul>
+    <p style="margin-top:12px">Você paga um valor mensal fixo, o DAS, e precisa respeitar um limite de faturamento por ano.</p>` },
+  { html: `
+    <div class="cap">Capítulo 4</div>
+    <h2>Abrindo em <em>4 passos</em></h2>
+    <ol class="passos">
+      <li><b>Conta gov.br</b>Crie ou atualize a sua conta no gov.br. A abertura é gratuita.</li>
+      <li><b>Portal do Empreendedor</b>Entre na opção "Quero ser MEI" e preencha os seus dados.</li>
+      <li><b>Escolha a atividade</b>Não existe uma atividade chamada "UGC". Veja na lista as ligadas a vídeo e conteúdo.</li>
+      <li><b>Nota fiscal</b>Emita pelo Emissor Nacional de NFS-e, também no gov.br.</li>
+    </ol>
+    <div class="caixa-dica">As regras, o valor do DAS e o limite de faturamento mudam. <b>Confira tudo no Portal do Empreendedor</b> e, na dúvida sobre a atividade, pergunte a um contador.</div>` },
+
+  // ---------------- 6. Nichos
+  { id: "nichos", html: `
+    <div class="cap">Capítulo 5</div>
+    <h2>Nichos e <em>subnichos</em></h2>
+    <p>Nicho é a área do produto. Subnicho é o tipo de produto dentro dela.</p>
+    <div class="nichos">
+      <div><b>Beleza</b>cabelo, maquiagem, skincare, corpo, perfumes</div>
+      <div><b>Fitness e bem-estar</b>roupa de treino, suplementos, apps de treino</div>
+      <div><b>Lifestyle</b>rotina, alimentação, bebidas, decoração</div>
+      <div><b>Tech</b>apps, acessórios, eletrônicos</div>
+      <div><b>Casa</b>limpeza, organização, cozinha</div>
+      <div><b>Moda</b>roupas, calçados, bolsas, acessórios</div>
+      <div><b>Maternidade</b>bebê, gestação, rotina de mãe</div>
+      <div><b>Pets</b>ração, petiscos, brinquedos, cuidados</div>
+    </div>` },
+  { html: `
+    <div class="cap">Capítulo 5 · Teste</div>
+    <h2>Qual é o seu <em>nicho?</em></h2>
+    <p>Marque o que faz parte do seu dia a dia. Comece com <b>3 nichos</b>, para mostrar que você é versátil:</p>
+    <div class="teste" id="testeNicho">
+      <label><input type="checkbox" value="Beleza">Rotina de skincare</label>
+      <label><input type="checkbox" value="Beleza">Me maquio sempre</label>
+      <label><input type="checkbox" value="Fitness e bem-estar">Treino ou academia</label>
+      <label><input type="checkbox" value="Lifestyle">Amo cozinhar</label>
+      <label><input type="checkbox" value="Casa">Gosto de organizar</label>
+      <label><input type="checkbox" value="Tech">Vivo no celular</label>
+      <label><input type="checkbox" value="Moda">Amo me vestir</label>
+      <label><input type="checkbox" value="Pets">Tenho pet</label>
+    </div>
+    <div class="resultado" id="resNicho">Marque as opções para ver os seus nichos.</div>` },
+
+  // ---------------- 7. Formatos (exemplo: problema e solução)
+  { id: "formatos", html: `
+    <div class="cap">Capítulo 6 · Formatos</div>
+    <h2>Problema e <em>solução</em></h2>
+    <p>Você apresenta uma dor real e mostra o produto resolvendo. É um dos formatos que mais convertem.</p>
+    <ol class="passos">
+      <li><b>Gancho com o problema</b>"Meu cabelo vivia arrepiado depois da chapinha..."</li>
+      <li><b>Apresente o produto</b>Mostre a embalagem e como usar.</li>
+      <li><b>Mostre o resultado</b>Antes e depois, textura, reação real.</li>
+      <li><b>Chamada para ação</b>"Corre testar, o link tá aqui."</li>
+    </ol>` },
+  { html: `
+    <div class="cap">Veja na prática</div>
+    <h2>Exemplos <em>reais</em></h2>
+    <p>Dois vídeos do TikTok de creators que usaram esse formato muito bem. Dá o play e repara na estrutura.</p>
+    <div class="celulares">
+      <div class="cel"><div class="play">${play}</div><em>Exemplo 1</em><small>aqui entra o vídeo do TikTok escolhido pela Lu</small></div>
+      <div class="cel"><div class="play">${play}</div><em>Exemplo 2</em><small>aqui entra o vídeo do TikTok escolhido pela Lu</small></div>
+    </div>`, postit: { t: "Comece por esse formato: é o mais fácil de roteirizar e um dos que mais vendem!" } },
+
+  // ---------------- 12. Portfólio (chamada)
+  { id: "portfolio", html: `
+    <div class="cap">Seu portfólio</div>
+    <h2>Pronta para o <em>próximo passo</em>?</h2>
+    <p>O portfólio é o que faz a marca dizer sim. Escolha o melhor caminho para você:</p>
+    <div class="compara" style="margin-top:14px">
+      <div class="b"><strong>Personalizado</strong>Criado comigo, do zero, com a sua cara.</div>
+      <div class="a"><strong>Pronto</strong>Modelos mais simples para editar e usar já.</div>
+    </div>
+    <a class="cta" href="#" onclick="return false">Quero o meu portfólio →</a>` },
+
+  // ---------------- 13. Quanto cobrar
+  { id: "cobrar", html: `
+    <div class="cap">Quanto cobrar</div>
+    <h2>Quanto <em>cobrar</em></h2>
+    <p>Não existe tabela oficial, mas quem está começando no Brasil costuma cobrar <span class="marca-texto">entre R$ 150 e R$ 300 por vídeo</span>. Evite ficar abaixo de R$ 150: preço muito baixo desvaloriza o seu trabalho.</p>
+    <h3>Direito de uso para anúncio</h3><p>Em plataformas de UGC, o uso em anúncio por um período costuma <b>já vir incluso</b> no valor da campanha. Leia as regras de cada uma. Fechando direto com a marca, combine o prazo por escrito: anúncio costuma somar de 30% a 100% ao valor.</p>
+    <h3>Exclusividade e vídeos brutos</h3><p>Ficar sem poder gravar para concorrentes ou entregar os arquivos sem edição também é cobrado à parte.</p>` },
+  { html: `
+    <div class="cap">Quanto cobrar</div>
+    <h2>Ganchos e <em>CTAs extras</em></h2>
+    <p><b>Gancho</b> são os primeiros 3 segundos, que fazem a pessoa parar de rolar. <b>CTA</b> é a chamada do final ("corre testar", "link aqui"). As marcas testam várias versões nos anúncios para ver qual vende mais.</p>
+    <h3>Como gravar</h3>
+    <ol class="passos" style="margin-top:4px">
+      <li>Grave só o trecho do gancho ou do CTA, separado do vídeo.</li>
+      <li>Use o mesmo cenário, roupa e luz do vídeo principal.</li>
+      <li>Envie como arquivos separados: <i>gancho-2</i>, <i>cta-2</i>. A marca encaixa na edição.</li>
+    </ol>
+    <p style="margin-top:10px">Valor de referência: <span class="marca-texto">cerca de R$ 50 por gancho ou CTA extra</span>.</p>`,
+    postit: { t: "Gancho extra é dinheiro fácil: são só alguns segundos a mais de gravação!", cor: "rosa" } },
+  { html: `
+    <div class="cap">Ferramenta</div>
+    <h2>Calcule o seu <em>orçamento</em></h2>
+    <div class="calc" id="calc">
+      <div class="linha">Valor base por vídeo (R$)<input type="number" id="cBase" value="200" min="0" step="10"></div>
+      <div class="linha">Quantidade de vídeos<input type="number" id="cQtd" value="2" min="1" step="1"></div>
+      <div class="linha">Uso em anúncio<select id="cUso"><option value="0">Não / já incluso</option><option value="0.3">3 meses (+30%)</option><option value="0.5">6 meses (+50%)</option><option value="1">12 meses (+100%)</option></select></div>
+      <div class="linha">Ganchos extras (R$ 50 cada)<input type="number" id="cGan" value="2" min="0" step="1"></div>
+      <div class="linha">CTAs extras (R$ 50 cada)<input type="number" id="cCta" value="0" min="0" step="1"></div>
+      <label class="chip"><input type="checkbox" id="cExc">Exclusividade<span>+25%</span></label>
+      <div class="total"><small>Seu orçamento</small><b id="cTotal">R$ 500</b></div>
+    </div>
+    <p class="aviso">Valores de referência do mercado. Ajuste para a sua realidade.</p>`,
+    postit: { t: "Sempre coloque o prazo de uso por escrito, tá? Sem prazo, a marca pode usar para sempre." } },
+
+  { cls: "contracapa", html: `
+    <p style="color:#fff;font-family:'Instrument Serif',serif;font-size:44px;line-height:1">Guia <em>UGC</em><br>do zero</p>
+    <p style="color:#fff;margin-top:18px;opacity:.9">Luana Guimarães</p>` }
+];
+// o livro precisa de um número par de páginas: se faltar uma, entra uma página de anotações antes da contracapa
+if (PAGINAS.length % 2) PAGINAS.splice(PAGINAS.length - 1, 0, { html: `<div class="cap">Anotações</div><h2>Suas <em>ideias</em></h2><p>Use este espaço para anotar ideias de vídeos, marcas e metas.</p>` });
+
+// numeração e sumário automáticos
+const PAG_DO_ID = {};
+PAGINAS.forEach((p, i) => { if (p.id) PAG_DO_ID[p.id] = i; });
+const metade = CAPITULOS.findIndex(c => c.id === "recado"); // sumário: partes 1 a 3 na primeira página, 4 a 6 na segunda
+PAGINAS.forEach((p, i) => {
+  if (p.sumario) {
+    const caps = p.sumario === 1 ? CAPITULOS.slice(0, metade) : CAPITULOS.slice(metade);
+    const lis = caps.map(c => {
+      const n = CAPITULOS.indexOf(c), pg = PAG_DO_ID[c.id];
+      return (c.parte ? `<li class="parte-t">${c.parte}</li>` : "") +
+        `<li ${pg === undefined ? 'class="breve"' : `data-pag="${pg}"`}><span>${n + 1}</span>${c.t}<i></i><b>${pg === undefined ? "em breve" : String(pg + 1).padStart(2, "0")}</b></li>`;
+    }).join("");
+    p.html = `<div class="cap">Sumário</div>${p.sumario === 1 ? `<h2>O que você vai <em>aprender</em></h2>` : ""}<ul class="sumario">${lis}</ul>`;
+  }
+  if (!p.cls && i > 0 && i < PAGINAS.length - 1) p.html += `<div class="num">${String(i + 1).padStart(2, "0")}</div>`;
+});
+
+const livro = document.getElementById("livro"), escala = document.getElementById("escala");
+let folhas = [], atual = 0, modo = "", animando = false;
+
+function montar(m) {
+  modo = m; livro.querySelectorAll(".folha").forEach(f => f.remove());
+  livro.classList.toggle("mobile", m === "mobile");
+  const pares = [];
+  if (m === "mobile") PAGINAS.forEach(p => pares.push([p, null]));
+  else for (let i = 0; i < PAGINAS.length; i += 2) pares.push([PAGINAS[i], PAGINAS[i + 1] || null]);
+  folhas = pares.map(([a, b]) => {
+    const f = document.createElement("div"); f.className = "folha";
+    const face = (p, lado) => `<div class="face ${lado}"><div class="pag ${p && p.cls || ""}">${p ? p.html : ""}</div><div class="sombra-folha"></div></div>`;
+    f.innerHTML = face(a, "frente") + face(b, "verso");
+    f.addEventListener("click", e => {
+      if (e.target.closest("input,select,label,a,button,.sumario li")) return;
+      f.classList.contains("virada") ? voltar() : avancar();
+    });
+    livro.appendChild(f); return f;
+  });
+  folhas.forEach((f, i) => { if (i < atual) f.classList.add("virada"); });
+  empilhar(); ligarCalc(); ligarTeste(); ligarLinks(); atualizar();
+}
+function empilhar() { const n = folhas.length; folhas.forEach((f, i) => f.style.zIndex = f.classList.contains("virada") ? i + 1 : n - i + 1); }
+function ir(alvo) {
+  alvo = Math.max(0, Math.min(folhas.length, alvo));
+  if (alvo === atual || animando) return;
+  esconderPostit(); animando = true;
+  const dir = alvo > atual ? 1 : -1, f = dir > 0 ? folhas[atual] : folhas[atual - 1];
+  const rapido = Math.abs(alvo - atual) > 1;
+  f.style.zIndex = 999; f.classList.add("mexendo");
+  if (rapido) f.style.transitionDuration = ".35s";
+  f.classList.toggle("virada", dir > 0);
+  atual += dir; atualizar();
+  setTimeout(() => { f.classList.remove("mexendo"); f.style.transitionDuration = ""; empilhar(); animando = false; if (atual !== alvo) ir(alvo); else mostrarPostit(); }, rapido ? 360 : 900);
+}
+const avancar = () => ir(atual + 1), voltar = () => ir(atual - 1);
+function irPagina(p) { fecharIndice(); ir(modo === "mobile" ? p : Math.ceil(p / 2)); }
+function paginasVisiveis() { return modo === "mobile" ? [atual] : [atual * 2 - 1, atual * 2]; }
+function atualizar() {
+  const n = folhas.length;
+  livro.classList.toggle("fechado", modo !== "mobile" && atual === 0);
+  livro.classList.toggle("fim", modo !== "mobile" && atual === n);
+  document.getElementById("ant").disabled = atual === 0;
+  document.getElementById("prox").disabled = atual === n || (modo === "mobile" && atual === n - 1);
+  const [a, b] = paginasVisiveis();
+  document.getElementById("pos").textContent = atual === 0 ? "capa" : (atual >= n ? "contracapa" : (b === undefined || b >= PAGINAS.length - 1 ? `página ${a + 1}` : `páginas ${a + 1}–${b + 1}`));
+  if (modo === "mobile" && atual > 0) document.getElementById("pos").textContent = `página ${atual + 1} de ${PAGINAS.length}`;
+  if (atual > 0) document.getElementById("dica").style.opacity = 0;
+  try { localStorage.setItem("ebook-pagina", atual); } catch (e) {}
+  marcarAtual();
+}
+
+// post-it
+const postit = document.getElementById("postit");
+function mostrarPostit() {
+  const vis = paginasVisiveis();
+  let lado = "d", d = null;
+  if (modo === "mobile") d = PAGINAS[vis[0]] && PAGINAS[vis[0]].postit;
+  else { const [e, di] = vis; if (PAGINAS[di] && PAGINAS[di].postit) d = PAGINAS[di].postit; else if (PAGINAS[e] && PAGINAS[e].postit) { d = PAGINAS[e].postit; lado = "e"; } }
+  if (!d) return;
+  document.getElementById("postitTxt").textContent = d.t;
+  postit.className = "postit " + (d.cor || "");
+  postit.style.setProperty("--r", (lado === "d" ? 4 : -5) + "deg");
+  const r = livro.getBoundingClientRect(), s = r.width / livro.offsetWidth;
+  let x;
+  if (modo === "mobile") x = r.left + r.width - 200;
+  else x = lado === "d" ? r.left + r.width - 150 * s : r.left - 195 * s;
+  x = Math.max(8, Math.min(window.innerWidth - 240, x));
+  postit.style.left = x + "px";
+  postit.style.top = Math.min(window.innerHeight - postit.offsetHeight - 86, r.top + r.height - 95 * s) + "px";
+  void postit.offsetWidth; postit.classList.add("on");
+}
+function esconderPostit() { postit.classList.remove("on"); }
+postit.querySelector(".fechar").onclick = esconderPostit;
+
+// ferramentas das páginas
+function ligarCalc() {
+  const $ = id => document.getElementById(id); if (!$("cBase")) return;
+  const calc = () => {
+    const base = +$("cBase").value || 0, qtd = +$("cQtd").value || 0;
+    const mult = 1 + (+$("cUso").value) + ($("cExc").checked ? .25 : 0);
+    const extras = ((+$("cGan").value || 0) + (+$("cCta").value || 0)) * 50;
+    $("cTotal").textContent = "R$ " + Math.round(base * qtd * mult + extras).toLocaleString("pt-BR");
+  };
+  ["cBase", "cQtd", "cUso", "cGan", "cCta", "cExc"].forEach(id => $(id).addEventListener("input", calc)); calc();
+}
+function ligarTeste() {
+  const box = document.getElementById("testeNicho"); if (!box) return;
+  const res = document.getElementById("resNicho");
+  box.addEventListener("change", () => {
+    const cont = {};
+    box.querySelectorAll("input:checked").forEach(i => cont[i.value] = (cont[i.value] || 0) + 1);
+    const top = Object.entries(cont).sort((a, b) => b[1] - a[1]).map(e => e[0]);
+    const extra = ["Lifestyle", "Casa", "Beleza"].filter(x => !top.includes(x));
+    const lista = top.concat(extra).slice(0, 3);
+    res.innerHTML = top.length ? `Seus 3 nichos para começar:<br><b>${lista.join(" · ")}</b>` : "Marque as opções para ver os seus nichos.";
+  });
+}
+function ligarLinks() {
+  document.querySelectorAll("[data-ir]").forEach(b => b.onclick = e => { e.stopPropagation(); irPagina(PAG_DO_ID[b.dataset.ir]); });
+  document.querySelectorAll(".sumario li[data-pag]").forEach(li => li.onclick = e => { e.stopPropagation(); irPagina(+li.dataset.pag); });
+}
+
+// índice no topo
+const chips = document.getElementById("chips"), lista = document.getElementById("indiceLista");
+CAPITULOS.forEach((c, i) => {
+  const pg = PAG_DO_ID[c.id];
+  const item = document.createElement("button");
+  item.className = "cap-item" + (pg === undefined ? " breve" : ""); item.dataset.cap = c.id;
+  item.innerHTML = `<span>${String(i + 1).padStart(2, "0")}</span>${c.t}${pg === undefined ? "<em>em breve</em>" : ""}`;
+  if (pg !== undefined) item.onclick = () => irPagina(pg);
+  lista.appendChild(item);
+  if (RAPIDOS.includes(c.id)) {
+    const b = document.createElement("button"); b.className = "chip-topo" + (pg === undefined ? " breve" : ""); b.dataset.cap = c.id;
+    b.textContent = NOME_CURTO[c.id] || c.t;
+    if (pg !== undefined) b.onclick = () => irPagina(pg); else b.title = "em breve";
+    chips.appendChild(b);
+  }
+});
+const painel = document.getElementById("indice");
+function fecharIndice() { painel.classList.remove("aberto"); }
+document.getElementById("btnIndice").onclick = e => { e.stopPropagation(); painel.classList.toggle("aberto"); };
+painel.addEventListener("click", e => { if (e.target === painel) fecharIndice(); });
+document.getElementById("fecharIndice").onclick = fecharIndice;
+function marcarAtual() {
+  const pag = Math.max(...paginasVisiveis().filter(x => x !== undefined), 1);
+  let ativo = null;
+  CAPITULOS.forEach(c => { const pg = PAG_DO_ID[c.id]; if (pg !== undefined && pg <= pag) ativo = c.id; });
+  document.querySelectorAll("[data-cap]").forEach(el => el.classList.toggle("ativo", el.dataset.cap === ativo));
+  const chip = document.querySelector(".chip-topo.ativo"); if (chip) chip.scrollIntoView({ block: "nearest", inline: "center" });
+}
+
+document.getElementById("prox").onclick = avancar;
+document.getElementById("ant").onclick = voltar;
+addEventListener("keydown", e => { if (e.key === "ArrowRight") avancar(); if (e.key === "ArrowLeft") voltar(); if (e.key === "Escape") fecharIndice(); });
+let toqueX = null;
+addEventListener("touchstart", e => toqueX = e.touches[0].clientX, { passive: true });
+addEventListener("touchend", e => { if (toqueX === null) return; const dx = e.changedTouches[0].clientX - toqueX; if (Math.abs(dx) > 50 && !e.target.closest("#chips")) dx < 0 ? avancar() : voltar(); toqueX = null; });
+
+function ajustar() {
+  const m = innerWidth < 760 ? "mobile" : "livro";
+  if (m !== modo) {
+    if (modo) atual = m === "mobile" ? Math.max(0, atual * 2 - 1) : Math.ceil(atual / 2);
+    montar(m);
+  }
+  const w = m === "mobile" ? 450 : 1000, h = 620;
+  escala.style.transform = `scale(${Math.min((innerWidth - 24) / w, (innerHeight - 200) / h, 1.25)})`;
+  escala.style.marginTop = m === "mobile" ? "50px" : "6px";
+  esconderPostit();
+}
+try { atual = +localStorage.getItem("ebook-pagina") || 0; } catch (e) {}
+addEventListener("resize", ajustar);
+ajustar();
+document.fonts.ready.then(() => { if (atual > 0) mostrarPostit(); });
+</script>
+</body>
+</html>
