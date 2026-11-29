@@ -187,7 +187,10 @@
   .carta p{font-size:13.5px;line-height:1.6} .carta h2{font-size:42px}
   .assinatura{font-family:Caveat,cursive;font-size:30px!important;color:var(--rosa-esc)!important;text-align:right;margin-top:10px}
   .prompt{margin-top:8px;border-radius:14px;padding:12px 14px;background:#F7F2F4;font-size:12.5px;line-height:1.55;color:var(--tinta);border-left:0;font-style:italic}
-  .prompt+.lk{margin-top:8px}  .verde-t{color:#3F6B45!important}
+  .prompt+.lk{margin-top:8px}  .diferenciais{display:grid;gap:7px;margin-top:8px}
+  .diferenciais div{border-radius:13px;padding:9px 12px;background:#F7F2F4;font-size:12.5px;line-height:1.45;color:var(--suave)}
+  .diferenciais div b{display:block;font-size:13.5px;color:var(--tinta);margin-bottom:1px}
+  .verde-t{color:#3F6B45!important}
   .plat{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:9px 12px;margin-top:7px;border-radius:14px;background:#F7F2F4;font-size:13px}
   .plat b{font-size:14px}
   .plat span{color:var(--suave)}
@@ -832,6 +835,17 @@ const PAGINAS = [
       <div>🐶 Pets, filhos, rotina</div>
     </div>
     <p style="margin-top:12px">Tudo isso vira história. Fala inglês? Pode gravar para marcas de fora. Faz trilha? Vira vídeo de protetor solar. Tem pet? Abre o nicho pet.</p>` },
+  { html: `
+    <div class="cap">Capítulo 9 · Diferenciais</div>
+    <h2>Os seus <em>diferenciais</em></h2>
+    <p>Ainda sem marcas para mostrar? Mostre <b>por que a marca escolheria você</b>: o que você sabe e vive.</p>
+    <div class="diferenciais">
+      <div><b>🌎 Fluente em inglês e francês</b>Marcas de cursos de idiomas, turismo e viagem, além de marcas de fora do Brasil.</div>
+      <div><b>📚 Professora</b>Material escolar, apps de estudo, livros e produtos infantis. Você explica bem e passa confiança.</div>
+      <div><b>🏃 Pratica esportes e corridas</b>Fitness e bem-estar: tênis, roupas de treino, suplementos, relógios. Você fala com propriedade.</div>
+      <div><b>🥗 Formada em nutrição</b>Alimentação saudável, suplementos e bem-estar, com o seu conhecimento por trás.</div>
+    </div>`,
+    postit: { t: "O seu diferencial pode estar no que você faz fora do UGC. Pense na sua profissão e nos seus hobbies!", cor: "rosa" } },
   { html: `
     <div class="cap">Capítulo 9 · Fotos</div>
     <h2>As fotos do <em>portfólio</em></h2>
