@@ -177,7 +177,68 @@
   <button id="fecharIndice" aria-label="Fechar índice">×</button>
   <h4>Índice</h4><p class="sub">Toque no capítulo para ir direto até ele.</p>
   <div id="indiceLista"></div>
-</div></div><div class="dica-inicial" id="dica">clique na capa para abrir ✨</div>
+</div></div><style>
+  .verde-t{color:#3F6B45!important}
+  .plat{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:9px 12px;margin-top:7px;border-radius:14px;background:#F7F2F4;font-size:13px}
+  .plat b{font-size:14px}
+  .plat span{color:var(--suave)}
+  .plat .links{flex-basis:100%;margin-top:2px}
+  .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .lk{display:inline-flex;align-items:center;border:1.5px solid #EED3DE;background:#fff;color:var(--rosa-esc);border-radius:999px;padding:6px 12px;font:800 12px Mulish,sans-serif;text-decoration:none;cursor:pointer}
+  .lk:hover{border-color:var(--rosa)}
+  .lk.grande{padding:11px 16px;font-size:13px}
+  .lk.escuro{background:var(--grad);color:#fff;border-color:transparent}
+  .cta.verde-bt{background:linear-gradient(90deg,#3F6B45,#6E9A72);box-shadow:0 12px 22px -10px rgba(63,107,69,.6)}
+  .exemplos{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+  .exemplos div{border-radius:12px;padding:9px 11px;background:#F1F5EF;font-size:13px;line-height:1.4}
+  .dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .dupla>div{border-radius:16px;padding:12px 12px 10px;background:#F7F2F4;font-size:12.5px;line-height:1.45}
+  .dupla strong{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--rosa-esc);margin-bottom:6px}
+  .dupla ol{padding-left:16px} .dupla li{margin:4px 0}
+  .passos.compacto li{padding:7px 0 7px 42px;font-size:13px}
+  .passos.compacto li::before{width:26px;height:26px;top:7px;font-size:12px}
+  .ideias{display:grid;gap:9px;margin-top:4px}
+  .ideias div{border-radius:14px;padding:11px 13px;background:#F7F2F4;font-size:13px;line-height:1.5;color:var(--suave);transition:background .3s,box-shadow .3s}
+  .ideias div b{display:block;font-size:14px;color:var(--tinta);margin-bottom:2px}
+  .ideias div.brilha{background:var(--rosa-bg);box-shadow:0 0 0 2px var(--rosa)}
+  .resultado button{border:0;background:#fff;color:var(--rosa-esc);font:800 13px Mulish,sans-serif;border-radius:999px;padding:7px 12px;margin:6px 6px 0 0;cursor:pointer}
+  .formatos-lista{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .formatos-lista button{border:1.5px solid #EED3DE;background:#fff;border-radius:14px;padding:13px 12px;text-align:left;font:800 13.5px Mulish,sans-serif;color:var(--tinta);cursor:pointer}
+  .formatos-lista button:hover{border-color:var(--rosa);color:var(--rosa-esc)}
+  .fmt p{font-size:13px;line-height:1.5} .fmt h2{font-size:42px;margin:10px 0 10px} .fmt .passos.compacto li{padding:5px 0 5px 40px}
+  .fala{margin-top:8px;border-radius:14px;padding:10px 12px;background:#FFF6D6;font-size:13px;line-height:1.45;color:#5A4A22}
+  .fala b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
+  .celulares.mini{gap:12px;margin-top:10px}
+  .celulares.mini .cel{width:86px;height:128px;border-radius:18px;border-width:4px;padding:8px}
+  .celulares.mini .cel::before{width:30px;height:8px;top:6px}
+  .celulares.mini .play{width:30px;height:30px;margin-bottom:6px}
+  .celulares.mini small{font-size:10px}
+  .voltar-fmt{display:inline-block;margin-top:8px;border:0;background:none;color:var(--rosa-esc);font:800 12px Mulish,sans-serif;cursor:pointer;padding:0}
+  /* tutorial passo a passo */
+  .tut{position:fixed;inset:0;z-index:900;background:rgba(43,30,34,.45);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s}
+  .tut.aberto{opacity:1;pointer-events:auto}
+  .tut .caixa{width:min(420px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--papel);border-radius:24px;padding:22px 20px 18px;box-shadow:0 30px 60px -20px rgba(70,30,40,.5);position:relative}
+  .tut h4{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;margin:0 0 2px}
+  .tut .contador{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--rosa)}
+  .tut .tela{margin:14px 0 12px;border-radius:18px;background:repeating-linear-gradient(135deg,#F7F2F4 0 12px,#F2EAEE 12px 24px);aspect-ratio:9/12;max-height:300px;display:grid;place-items:center;text-align:center;color:#B9AEB2;font-weight:800;font-size:13px}
+  .tut .tela img{width:100%;height:100%;object-fit:contain;border-radius:18px}
+  .tut .texto{font-size:15px;line-height:1.55;color:var(--tinta)}
+  .tut .texto b{color:var(--rosa-esc)}
+  .tut .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .tut .nav button{flex:1;border:0;border-radius:999px;padding:12px;font:800 14px Mulish,sans-serif;cursor:pointer}
+  .tut .nav .ant{background:#F4EFF1;color:var(--suave)}
+  .tut .nav .prox{background:var(--grad);color:#fff}
+  .tut .x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;border:0;background:#F4EFF1;font:700 18px Mulish,sans-serif;color:var(--suave);cursor:pointer}
+</style>
+<div class="tut" id="tut" role="dialog" aria-modal="true" aria-label="Tutorial passo a passo"><div class="caixa">
+  <button class="x" id="tutFechar" aria-label="Fechar tutorial">×</button>
+  <div class="contador" id="tutCont"></div>
+  <h4 id="tutTit"></h4>
+  <div class="tela" id="tutTela"></div>
+  <div class="texto" id="tutTexto"></div>
+  <div class="nav"><button class="ant" id="tutAnt">Voltar</button><button class="prox" id="tutProx">Próximo</button></div>
+</div></div>
+<div class="dica-inicial" id="dica">clique na capa para abrir ✨</div>
 <div class="palco"><div class="escala" id="escala">
   <div class="livro fechado" id="livro"></div>
 </div></div>
@@ -227,8 +288,7 @@ const CAPITULOS = [
   { t: "Boas-vindas", id: "boas-vindas", parte: "Parte 1 · Entendendo o UGC" },
   { t: "O que é UGC", id: "ugc" },
   { t: "Com ou sem investir", id: "investir" },
-  { t: "O que você precisa", id: "precisa", parte: "Parte 2 · Preparando a base" },
-  { t: "Como abrir o MEI", id: "mei" },
+  { t: "Como abrir o MEI", id: "mei", parte: "Parte 2 · Preparando a base" },
   { t: "Nichos e subnichos", id: "nichos" },
   { t: "Formatos de vídeo", id: "formatos", parte: "Parte 3 · Criando os vídeos" },
   { t: "Estilos de gravação", id: "estilos" },
@@ -248,6 +308,61 @@ const CAPITULOS = [
 ];
 const RAPIDOS = ["boas-vindas", "ugc", "formatos", "portfolio", "cobrar", "permuta", "marcas", "plataformas"];
 const NOME_CURTO = { "boas-vindas": "Início", "plataformas": "Agências" };
+
+// formatos de vídeo: uma página para cada (estrutura, exemplo de fala e 2 vídeos de exemplo)
+const FORMATOS = [
+  { id: "f-review", t: "Review", d: "A sua opinião sincera sobre um produto: o que você achou, o que sentiu usando e para quem indica.",
+    p: ["Gancho com a primeira impressão", "Mostre o produto e a embalagem", "Use na frente da câmera e conte o que sentiu", "Diga para quem você indica"],
+    f: "\"Usei esse hidratante por 7 dias e vou ser bem sincera com vocês...\"", postit: "Review sincero vende mais que review perfeito. Fale do jeito que você falaria para uma amiga!" },
+  { id: "f-problema", t: "Problema e solução", d: "Você apresenta uma dor real e mostra o produto resolvendo. É um dos formatos que mais vendem.",
+    p: ["Gancho com o problema", "Apresente o produto", "Mostre o resultado", "Chamada para ação"],
+    f: "\"Meu cabelo vivia arrepiado depois da chapinha, até eu encontrar isso aqui.\"", postit: "Comece por esse formato: é o mais fácil de roteirizar e um dos que mais vendem!" },
+  { id: "f-antes", t: "Antes e depois", d: "Mostra a transformação: como estava e como ficou depois de usar o produto.",
+    p: ["Mostre o \"antes\" logo no começo", "Use ou aplique o produto", "Revele o \"depois\" com a mesma luz e ângulo", "Diga o que fez a diferença"],
+    f: "\"Olha como estava a minha pele há um mês... e olha agora.\"" },
+  { id: "f-story", t: "Storytelling", d: "Você conta uma história real, e o produto aparece de forma natural no meio dela.",
+    p: ["Comece com uma situação que prende", "Mostre o conflito ou a dificuldade", "O produto entra como parte da solução", "Feche com o resultado ou a lição"],
+    f: "\"Eu quase cancelei a minha viagem por causa disso...\"" },
+  { id: "f-tutorial", t: "Tutorial de uso", d: "Ensina a usar o produto, passo a passo, mostrando tudo de perto.",
+    p: ["Diga o que você vai ensinar", "Mostre cada passo de perto", "Dê uma dica que pouca gente sabe", "Mostre o resultado final"],
+    f: "\"Você está usando o sérum errado. Vem que eu te mostro como aplicar.\"" },
+  { id: "f-unboxing", t: "Unboxing", d: "Abrir a embalagem na frente da câmera e mostrar a primeira reação.",
+    p: ["Mostre a caixa fechada e crie curiosidade", "Abra com calma, mostrando os detalhes", "Reaja de verdade", "Teste rapidinho"],
+    f: "\"Chegou! Vem abrir comigo, que eu estou muito curiosa.\"" },
+  { id: "f-grwm", t: "Arrume-se comigo", d: "Você se arruma enquanto conversa com a câmera e usa os produtos no processo.",
+    p: ["Conte para onde você vai", "Use os produtos em ordem", "Converse como se fosse com uma amiga", "Mostre o resultado final"],
+    f: "\"Arrume-se comigo para um jantar usando só produtos da marca X.\"" },
+  { id: "f-motivos", t: "3 motivos", d: "Uma lista rápida de motivos para usar o produto. Funciona muito bem em vídeos curtos.",
+    p: ["Gancho com o número", "Motivo 1, com imagem", "Motivo 2", "Motivo 3 e chamada para ação"],
+    f: "\"3 motivos para eu não largar esse protetor solar.\"" }
+];
+const PAGINAS_FORMATOS = FORMATOS.map((x, i) => ({
+  id: x.id, cls: "fmt", postit: x.postit ? { t: x.postit, cor: i % 2 ? "rosa" : "" } : undefined,
+  html: `
+    <div class="cap">Formato ${i + 1} de ${FORMATOS.length}</div>
+    <h2>${x.t.replace(/^(\S+)/, "<em>$1</em>")}</h2>
+    <p>${x.d}</p>
+    <ol class="passos compacto">${x.p.map(s => `<li>${s}</li>`).join("")}</ol>
+    <div class="fala"><b>Exemplo de fala</b>${x.f}</div>
+    <div class="celulares mini">
+      <div class="cel"><div class="play">${play}</div><small>exemplo 1 em breve</small></div>
+      <div class="cel"><div class="play">${play}</div><small>exemplo 2 em breve</small></div>
+    </div>
+    <button class="voltar-fmt" data-ir="formatos">← ver todos os formatos</button>`
+}));
+
+// tutoriais passo a passo (as imagens entram quando a Lu mandar os prints)
+const TUTORIAIS = {
+  adobe: { t: "Melhorando o áudio", passos: [
+    { tx: "<b>Separe o áudio do seu vídeo.</b> Na versão gratuita, o Adobe Podcast aceita só arquivo de áudio. O print mostra como salvar o áudio no CapCut." },
+    { tx: "Abra o site <b>podcast.adobe.com/enhance</b> no navegador do celular ou do computador." },
+    { tx: "Entre com a sua <b>conta Google</b> ou crie uma conta Adobe gratuita." },
+    { tx: "Toque no botão para <b>escolher o arquivo</b> e envie o áudio que você salvou." },
+    { tx: "Espere processar e <b>ouça o resultado</b>. A diferença costuma ser enorme." },
+    { tx: "Toque em <b>Download</b> para baixar o áudio melhorado." },
+    { tx: "No CapCut, <b>silencie o áudio original</b> do vídeo e adicione o áudio que você baixou, alinhando o começo dos dois." }
+  ] }
+};
 
 // ---------------------------------------------------------------------------
 // Páginas. id marca o começo de um capítulo; postit = dica da Lu que aparece nessa página.
@@ -295,72 +410,151 @@ const PAGINAS = [
     <p style="margin-top:16px">Ou seja: o seu trabalho é <b>criar o conteúdo</b>. O número de seguidores não decide se você vai ou não fechar uma parceria.</p>`,
     postit: { t: "Você NÃO precisa de seguidores para ser UGC. A marca paga pelo vídeo, não pelo seu perfil 😉", cor: "rosa" } },
 
-  // ---------------- 3. Com ou sem investir
+  // ---------------- 2. Com ou sem investir
   { id: "investir", html: `
     <div class="cap">Capítulo 2</div>
-    <h2>Quero começar no UGC <em>e agora?</em></h2>
-    <p>Dá para começar sem gastar nada, e dá para investir um pouco para acelerar. Os dois caminhos funcionam. Escolha o seu:</p>
-    <div class="portas">
-      <button class="porta verde" data-ir="sem-investir"><span class="ic">🌱</span><b>Sem investir dinheiro</b><small>Só com o que você já tem em casa.</small><i>Ver esse caminho →</i></button>
-      <button class="porta rosa" data-ir="investindo"><span class="ic">💎</span><b>Investindo para acelerar</b><small>Ferramentas e ajuda para ir mais rápido.</small><i>Ver esse caminho →</i></button>
-    </div>` },
-  { id: "sem-investir", html: `
-    <div class="cap">🌱 Sem investir</div>
-    <h2>Começando com <em>zero reais</em></h2>
-    <ul class="itens verde">
-      <li><b>Plataformas gratuitas:</b> se cadastre nas que não cobram nada da creator, como a MIS, a Creator Ads e a Bloomer.</li>
-      <li><b>Celular e luz natural:</b> grave de dia, de frente para a janela, com a câmera traseira.</li>
-      <li><b>Produtos que você já tem:</b> monte o portfólio com o que está no seu banheiro e no seu armário.</li>
-      <li><b>Portfólio pronto:</b> use um modelo mais simples e barato para começar.</li>
-      <li><b>Áudio:</b> o Adobe Podcast tem uma versão gratuita que já ajuda muito.</li>
-    </ul>` },
-  { id: "investindo", html: `
-    <div class="cap">💎 Investindo</div>
-    <h2>Investindo para <em>acelerar</em></h2>
-    <ul class="itens">
-      <li><b>Plataformas e cursos pagos:</b> alguns, como a Insight e o Seu Influencer, têm mensalidade ou curso e trazem mais campanhas e orientação.</li>
-      <li><b>Portfólio personalizado:</b> feito comigo, com a sua cara, para causar a melhor primeira impressão.</li>
-      <li><b>Equipamento básico:</b> luz de LED, microfone de lapela e tripé.</li>
-      <li><b>Apps pagos:</b> como o Adobe Podcast Premium, que melhora o áudio direto no vídeo.</li>
-    </ul>
-    <div class="caixa-dica">Os valores das plataformas mudam com frequência. <b>Sempre confira o preço atual no site</b> antes de assinar.</div>`,
-    postit: { t: "Investir ajuda, mas não é obrigatório. Muita creator começou só com o celular!", cor: "rosa" } },
-
-  // ---------------- 4. O que você precisa
-  { id: "precisa", html: `
-    <div class="cap">Capítulo 3</div>
-    <h2>O kit de <em>zero reais</em></h2>
-    <ul class="itens verde">
-      <li><b>Câmera traseira do celular:</b> ela tem bem mais qualidade que a da frente. Use o espelho ou peça ajuda para enquadrar.</li>
-      <li><b>Luz de janela:</b> fique de frente para ela, nunca de costas. Grave de manhã ou no meio da tarde.</li>
-      <li><b>Cômodo silencioso:</b> quarto com cama, cortina e almofadas abafa o eco.</li>
-      <li><b>Apoio improvisado:</b> uma pilha de livros ou uma caixa já vira tripé.</li>
-      <li><b>Fundo limpo:</b> tire a bagunça do quadro. Menos é mais.</li>
-    </ul>` },
+    <h2>Começar sem gastar ou <em>investindo?</em></h2>
+    <p>Os dois caminhos funcionam. A diferença está em <b>quem vai atrás das marcas</b>:</p>
+    <div class="compara" style="margin-top:10px">
+      <div class="a"><strong>🌱 Sem investir</strong>Você mesma procura as marcas: manda e-mail, chama no direct, se cadastra nas plataformas gratuitas. Dá certo, mas exige mais tempo e insistência, e no começo aparecem menos oportunidades.</div>
+      <div class="b"><strong>💎 Investindo</strong>Você paga uma plataforma que já faz a ponte com as marcas. Ela traz as campanhas prontas, e você só se inscreve e mostra por que é a creator certa.</div>
+    </div>
+    <p style="margin-top:12px">Escolha o seu caminho na próxima página. Cada um tem o passo a passo completo.</p>` },
   { html: `
-    <div class="cap">Capítulo 3</div>
-    <h2>Quando for <em>investir</em></h2>
-    <p>Se quiser comprar equipamento, vá nessa ordem. Ela traz mais resultado com menos dinheiro:</p>
+    <div class="cap">Capítulo 2</div>
+    <h2>Qual é o <em>seu caminho?</em></h2>
+    <p>Toque na opção que combina com o seu momento.</p>
+    <div class="portas">
+      <button class="porta verde" data-ir="sem-investir"><span class="ic">🌱</span><b>Quero começar sem investir</b><small>Só com o celular e o que você já tem em casa.</small><i>Ver esse caminho →</i></button>
+      <button class="porta rosa" data-ir="investindo"><span class="ic">💎</span><b>Quero investir para acelerar</b><small>Plataformas, portfólio e ferramentas pagas.</small><i>Ver esse caminho →</i></button>
+    </div>
+    <div class="caixa-dica"><b>Não existe caminho errado.</b> Muitas creators começam sem investir e investem quando chegam os primeiros pagos.</div>` },
+
+  // 🌱 sem investir
+  { id: "sem-investir", html: `
+    <div class="cap verde-t">🌱 Sem investir · 1 de 6</div>
+    <h2>Começando com <em>zero reais</em></h2>
+    <p>Dá para começar sem gastar nada. Só é importante saber o que esperar:</p>
+    <ul class="itens verde">
+      <li><b>Menos oportunidades no começo:</b> as plataformas gratuitas têm muitas creators disputando as mesmas campanhas.</li>
+      <li><b>Você corre atrás:</b> parte do trabalho é encontrar as marcas e mandar mensagem, e-mail ou direct.</li>
+      <li><b>Mais tempo até o primeiro trabalho pago:</b> constância é o que faz a diferença.</li>
+    </ul>
+    <p style="margin-top:10px">Nas próximas páginas: onde encontrar trabalho, como montar o portfólio, como gravar e como deixar o áudio bonito, tudo de graça.</p>` },
+  { html: `
+    <div class="cap verde-t">🌱 Sem investir · 2 de 6</div>
+    <h2>Onde encontrar <em>trabalho</em></h2>
+    <h3>1. Plataformas gratuitas para a creator</h3>
+    <div class="plat"><b>MIS</b> <span>app de campanhas com marcas</span>
+      <div class="links"><a class="lk" href="https://www.instagram.com/miscreators/" target="_blank" rel="noopener">Instagram</a><a class="lk" href="https://apps.apple.com/app/id1586854761" target="_blank" rel="noopener">App Store</a><a class="lk" href="https://play.google.com/store/apps/details?id=com.misnative" target="_blank" rel="noopener">Google Play</a></div></div>
+    <div class="plat"><b>Creator Ads</b> <span>antiga Brandlovers</span>
+      <div class="links"><a class="lk" href="https://www.brandlovers.ai/" target="_blank" rel="noopener">Site</a></div></div>
+    <div class="plat"><b>Bloomer</b> <span>campanhas de UGC, pagamento por Pix</span>
+      <div class="links"><a class="lk" href="https://bloomer.pro/" target="_blank" rel="noopener">Site</a></div></div>
+    <h3>2. Indo direto até a marca</h3>
+    <p>Mande e-mail ou direct para marcas que você já usa. No capítulo "Como abordar marcas" tem modelos prontos de mensagem.</p>` },
+  { html: `
+    <div class="cap verde-t">🌱 Sem investir · 3 de 6</div>
+    <h2>Seu portfólio <em>sem gastar muito</em></h2>
+    <p>Para começar, você não precisa de um portfólio sob medida. Um <b>modelo pronto e editável no Canva</b> já resolve: você troca as fotos, os textos e os vídeos pelos seus e pronto.</p>
+    <ul class="itens verde">
+      <li>Edita do celular, no app do Canva gratuito.</li>
+      <li>Já vem com a estrutura que as marcas gostam de ver.</li>
+      <li>Fica com cara profissional desde o primeiro envio.</li>
+    </ul>
+    <a class="cta verde-bt" href="#" onclick="return false">Ver modelos de portfólio prontos →</a>
+    <p class="aviso">Link dos modelos em breve.</p>` },
+  { html: `
+    <div class="cap verde-t">🌱 Sem investir · 4 de 6</div>
+    <h2>Grave com o que <em>você já tem</em></h2>
+    <p>Olhe no seu banheiro e no seu armário: você já tem material para vários vídeos. Escolha <b>uma marca por vídeo</b>:</p>
+    <div class="exemplos">
+      <div>🧴 Shampoo e condicionador da <b>Pantene</b></div>
+      <div>👠 Um sapato da <b>Arezzo</b></div>
+      <div>🦷 Creme dental ou enxaguante da <b>Colgate</b></div>
+      <div>🏋️ Roupa de treino da <b>Live!</b></div>
+      <div>💄 Um batom ou base que você ama</div>
+      <div>☕ O café ou o chá do seu dia a dia</div>
+    </div>
+    <h3>Como gravar</h3>
+    <p>Use a <b>câmera traseira</b>, que tem mais qualidade, e fique <b>de frente para a janela</b>, com a luz batendo no seu rosto. Grave de dia.</p>` },
+  { html: `
+    <div class="cap verde-t">🌱 Sem investir · 5 de 6</div>
+    <h2>Deixe o celular <em>no ponto</em></h2>
+    <div class="dupla">
+      <div><strong>iPhone</strong><ol>
+        <li><b>Ajustes › Câmera › Gravar Vídeo:</b> 4K ou 1080p a 30 qps.</li>
+        <li><b>Ajustes › Câmera › Grade:</b> ative, para alinhar o enquadramento.</li>
+        <li><b>Toque e segure</b> no rosto para travar foco e luz.</li>
+        <li>Cores "estouradas" no Instagram? Desligue <b>Vídeo HDR</b>.</li>
+      </ol></div>
+      <div><strong>Android</strong><ol>
+        <li><b>Câmera › Configurações › Tamanho do vídeo:</b> 1080p ou 4K a 30 fps.</li>
+        <li>Ative as <b>linhas de grade</b>.</li>
+        <li>Toque no rosto para focar antes de gravar.</li>
+      </ol></div>
+    </div>
+    <div class="caixa-dica"><b>Antes de gravar:</b> limpe a lente com um pano macio.</div>` },
+  { html: `
+    <div class="cap verde-t">🌱 Sem investir · 6 de 6</div>
+    <h2>Áudio limpo <em>de graça</em></h2>
+    <p>O <b>Adobe Podcast</b> é um site que tira o eco e o barulho de fundo e deixa a sua voz com som de estúdio. A versão gratuita já ajuda muito.</p>
+    <ul class="itens verde">
+      <li>Funciona no navegador do celular ou do computador.</li>
+      <li>Na versão grátis, você envia <b>só o áudio</b> (até 30 minutos).</li>
+      <li>Criar a conta é gratuito, com e-mail ou conta Google.</li>
+    </ul>
+    <div class="links" style="margin-top:14px"><a class="lk grande" href="https://podcast.adobe.com/enhance" target="_blank" rel="noopener">Abrir o Adobe Podcast</a><button class="lk grande escuro" data-tutorial="adobe">Ver tutorial passo a passo</button></div>`,
+    postit: { t: "Faz o tutorial com calma, uma vez só. Depois vira automático!" } },
+
+  // 💎 investindo
+  { id: "investindo", html: `
+    <div class="cap">💎 Investindo · 1 de 4</div>
+    <h2>Plataformas que <em>trazem as marcas</em></h2>
+    <p>Algumas plataformas cobram mensalidade ou curso. Em troca, <b>elas fazem a parte mais difícil</b>: vão atrás das marcas, fecham as parcerias e publicam as campanhas prontas.</p>
+    <p>O seu trabalho é se inscrever e escrever <b>por que a marca deveria escolher você</b>: o seu nicho, o seu estilo e os vídeos que combinam com ela.</p>
+    <div class="plat"><b>Insight</b> <span>plataforma de UGC</span><div class="links"><a class="lk" href="https://www.instagram.com/ugcinsight/" target="_blank" rel="noopener">Instagram</a></div></div>
+    <div class="plat"><b>Seu Influencer</b> <span>plataforma de UGC e creators</span><div class="links"><a class="lk" href="https://seuinfluencer.com/" target="_blank" rel="noopener">Site</a></div></div>
+    <p class="aviso">Os valores mudam com frequência. Confira o preço atual antes de assinar.</p>` },
+  { html: `
+    <div class="cap">💎 Investindo · 2 de 4</div>
+    <h2>Portfólio <em>personalizado</em></h2>
+    <p>O portfólio é a primeira coisa que a marca vê. Um portfólio feito sob medida mostra o seu melhor desde o primeiro contato:</p>
+    <ul class="itens">
+      <li>Visual com a sua cara, as suas cores e o seu estilo.</li>
+      <li>Organizado por nicho, para a marca achar rápido o que procura.</li>
+      <li>Pode virar site, com o seu próprio endereço.</li>
+    </ul>
+    <a class="cta" href="https://wa.me/5511963604439?text=Oi%2C%20Luana!%20Vi%20o%20Guia%20UGC%20e%20quero%20o%20meu%20portf%C3%B3lio%20personalizado." target="_blank" rel="noopener">Quero o meu portfólio →</a>` },
+  { html: `
+    <div class="cap">💎 Investindo · 3 de 4</div>
+    <h2>Equipamento <em>e Canva Pro</em></h2>
+    <p>Se for comprar equipamento, vá nesta ordem:</p>
     <div class="ordem">
       <div><b>1</b>Microfone de lapela</div>
       <div><b>2</b>Luz de LED ou ring light</div>
-      <div><b>3</b>Tripé com suporte de celular</div>
+      <div><b>3</b>Tripé com suporte</div>
     </div>
-    <p style="margin-top:14px">O áudio vem primeiro porque <span class="marca-texto">a marca perdoa uma imagem simples, mas não perdoa um áudio ruim</span>. Ninguém assiste a um vídeo em que não dá para entender o que você fala.</p>`,
+    <p style="margin-top:10px">O áudio vem primeiro porque <span class="marca-texto">a marca perdoa uma imagem simples, mas não um áudio ruim</span>.</p>
+    <h3>Canva Pro</h3>
+    <p>Com a assinatura você remove o fundo das fotos, cria carrosséis e artes para o seu perfil e edita o portfólio com mais recursos.</p>
+    <div class="links"><a class="lk" href="https://www.canva.com/pro/" target="_blank" rel="noopener">Conhecer o Canva Pro</a></div>`,
     postit: { t: "O microfone foi a compra que mais fez diferença nos meus vídeos!" } },
   { html: `
-    <div class="cap">Capítulo 3 · Áudio</div>
-    <h2>Deixe a sua voz <em>limpinha</em></h2>
-    <p>O <b>Adobe Podcast</b> é um site que tira eco e barulho de fundo e deixa a voz com som de estúdio.</p>
+    <div class="cap">💎 Investindo · 4 de 4</div>
+    <h2>Áudio com o <em>Adobe Podcast Premium</em></h2>
+    <p>A versão paga do Adobe Podcast faz tudo direto no vídeo, sem precisar separar o áudio:</p>
     <ul class="itens">
-      <li><b>Versão gratuita:</b> funciona com arquivos de áudio de até 30 minutos, com limite de uso por dia.</li>
-      <li><b>Versão paga:</b> aceita vídeo direto e deixa você regular o quanto quer melhorar.</li>
+      <li><b>Aceita vídeo:</b> você envia o vídeo e baixa o vídeo pronto.</li>
+      <li><b>Controle de intensidade:</b> você escolhe o quanto quer melhorar a voz.</li>
+      <li><b>Mais tempo por dia</b> e arquivos maiores.</li>
     </ul>
-    <div class="caixa-dica"><b>Dica:</b> no plano gratuito, exporte só o áudio do vídeo, melhore no Adobe Podcast e junte de novo no editor. No capítulo de apps tem o passo a passo.</div>` },
+    <div class="links" style="margin-top:14px"><a class="lk grande" href="https://podcast.adobe.com/enhance" target="_blank" rel="noopener">Abrir o Adobe Podcast</a><button class="lk grande escuro" data-tutorial="adobe">Ver tutorial passo a passo</button></div>
+    <p class="aviso">A Adobe informou que o Premium passa a fazer parte do plano Firefly Pro. Confira o plano atual no site.</p>` },
 
-  // ---------------- 5. MEI
+  // ---------------- 4. MEI
   { id: "mei", html: `
-    <div class="cap">Capítulo 4</div>
+    <div class="cap">Capítulo 3</div>
     <h2>Por que abrir o <em>MEI</em>?</h2>
     <p>O MEI (Microempreendedor Individual) transforma você em uma empresa, com CNPJ. Para o UGC, isso significa:</p>
     <ul class="itens">
@@ -368,21 +562,45 @@ const PAGINAS = [
       <li><b>Passar mais profissionalismo</b> na hora de negociar.</li>
       <li><b>Contribuir para o INSS</b> e ter direitos como aposentadoria e auxílio-doença.</li>
     </ul>
-    <p style="margin-top:12px">Você paga um valor mensal fixo, o DAS, e precisa respeitar um limite de faturamento por ano.</p>` },
+    <p style="margin-top:10px">Você paga um valor fixo por mês, o <b>DAS</b>, e precisa respeitar um limite de faturamento por ano.</p>
+    <div class="links"><a class="lk" href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor" target="_blank" rel="noopener">Portal do Empreendedor</a></div>` },
   { html: `
-    <div class="cap">Capítulo 4</div>
-    <h2>Abrindo em <em>4 passos</em></h2>
-    <ol class="passos">
-      <li><b>Conta gov.br</b>Crie ou atualize a sua conta no gov.br. A abertura é gratuita.</li>
-      <li><b>Portal do Empreendedor</b>Entre na opção "Quero ser MEI" e preencha os seus dados.</li>
-      <li><b>Escolha a atividade</b>Não existe uma atividade chamada "UGC". Veja na lista as ligadas a vídeo e conteúdo.</li>
-      <li><b>Nota fiscal</b>Emita pelo Emissor Nacional de NFS-e, também no gov.br.</li>
+    <div class="cap">Capítulo 3 · Passo a passo</div>
+    <h2>Abrindo o seu <em>MEI</em></h2>
+    <ol class="passos compacto">
+      <li><b>Conta gov.br</b>Tenha uma conta gov.br. Se pedir, suba o nível para prata ou ouro no app gov.br.</li>
+      <li><b>Portal do Empreendedor</b>Toque em "Quero ser MEI" e depois em "Formalize-se".</li>
+      <li><b>Seus dados</b>Entre com o gov.br e confira dados e endereço.</li>
+      <li><b>Atividade</b>Não existe "UGC": escolha uma ligada a vídeo e conteúdo.</li>
+      <li><b>Declarações</b>Leia, marque as declarações e confirme.</li>
+      <li><b>Pronto!</b>Baixe o certificado (CCMEI) com o seu CNPJ. É gratuito.</li>
     </ol>
-    <div class="caixa-dica">As regras, o valor do DAS e o limite de faturamento mudam. <b>Confira tudo no Portal do Empreendedor</b> e, na dúvida sobre a atividade, pergunte a um contador.</div>` },
+    <p class="aviso">Na dúvida sobre a atividade, pergunte a um contador.</p>` },
+  { html: `
+    <div class="cap">Capítulo 3 · Depois de abrir</div>
+    <h2>Todo mês e <em>todo ano</em></h2>
+    <h3>Todo mês: pague o DAS</h3>
+    <p>É a sua contribuição fixa. Você gera o boleto ou o Pix pelo <b>app MEI</b> ou pelo Portal do Empreendedor. O vencimento costuma ser no dia 20.</p>
+    <h3>Todo ano: a declaração anual</h3>
+    <p>Uma vez por ano você informa quanto faturou, na <b>DASN-SIMEI</b>, também pelo portal. O prazo costuma ir até o fim de maio.</p>
+    <div class="caixa-dica"><b>Dica:</b> anote todo trabalho que você receber numa planilha simples, com data, marca e valor. Na hora da declaração, fica fácil.</div>` },
+  { html: `
+    <div class="cap">Capítulo 3 · Nota fiscal</div>
+    <h2>A sua <em>primeira nota</em></h2>
+    <p>O MEI emite nota pelo <b>Emissor Nacional de NFS-e</b>:</p>
+    <ol class="passos compacto">
+      <li><b>Entre</b>Use a sua conta gov.br e toque em "Nova NFS-e".</li>
+      <li><b>Quem pagou</b>Informe o CNPJ ou o CPF da marca ou da plataforma.</li>
+      <li><b>O serviço</b>Escolha o código e descreva: "Produção de 2 vídeos para a marca X".</li>
+      <li><b>Valor</b>Coloque o valor combinado e emita.</li>
+      <li><b>Envie</b>Baixe o PDF e mande para quem vai te pagar.</li>
+    </ol>
+    <div class="links"><a class="lk" href="https://www.nfse.gov.br/EmissorNacional" target="_blank" rel="noopener">Emissor Nacional de NFS-e</a></div>`,
+    postit: { t: "A primeira nota dá um frio na barriga, mas depois leva 2 minutinhos!", cor: "rosa" } },
 
-  // ---------------- 6. Nichos
+  // ---------------- 5. Nichos
   { id: "nichos", html: `
-    <div class="cap">Capítulo 5</div>
+    <div class="cap">Capítulo 4</div>
     <h2>Nichos e <em>subnichos</em></h2>
     <p>Nicho é a área do produto. Subnicho é o tipo de produto dentro dela.</p>
     <div class="nichos">
@@ -396,7 +614,7 @@ const PAGINAS = [
       <div><b>Pets</b>ração, petiscos, brinquedos, cuidados</div>
     </div>` },
   { html: `
-    <div class="cap">Capítulo 5 · Teste</div>
+    <div class="cap">Capítulo 4 · Teste</div>
     <h2>Qual é o seu <em>nicho?</em></h2>
     <p>Marque o que faz parte do seu dia a dia. Comece com <b>3 nichos</b>, para mostrar que você é versátil:</p>
     <div class="teste" id="testeNicho">
@@ -410,26 +628,41 @@ const PAGINAS = [
       <label><input type="checkbox" value="Pets">Tenho pet</label>
     </div>
     <div class="resultado" id="resNicho">Marque as opções para ver os seus nichos.</div>` },
+  { id: "ideias-1", html: `
+    <div class="cap">Capítulo 4 · Ideias</div>
+    <h2>Ideias de vídeo <em>por nicho</em></h2>
+    <div class="ideias">
+      <div data-nicho="Beleza"><b>Beleza</b>"Minha rotina de skincare da noite" · "Testei a base que todo mundo fala" · "Como eu finalizo meu cabelo"</div>
+      <div data-nicho="Fitness e bem-estar"><b>Fitness e bem-estar</b>"Arrume-se comigo para o treino" · "O que eu tomo antes de treinar" · "Look de academia que não marca"</div>
+      <div data-nicho="Lifestyle"><b>Lifestyle</b>"Meu café da manhã de todo dia" · "Receita rápida com 3 ingredientes" · "Um dia comigo"</div>
+      <div data-nicho="Tech"><b>Tech</b>"O app que organiza minha rotina" · "Acessórios que salvam meu celular" · "Comprei pelo app e chegou assim"</div>
+    </div>` },
+  { id: "ideias-2", html: `
+    <div class="cap">Capítulo 4 · Ideias</div>
+    <h2>Mais <em>ideias</em></h2>
+    <div class="ideias">
+      <div data-nicho="Casa"><b>Casa</b>"Organizei minha geladeira" · "O produto que deixa a casa cheirosa" · "Limpeza rápida de domingo"</div>
+      <div data-nicho="Moda"><b>Moda</b>"3 looks com a mesma calça" · "Provador: o que comprei" · "O sapato que combina com tudo"</div>
+      <div data-nicho="Maternidade"><b>Maternidade</b>"O que tem na bolsa do bebê" · "Rotina da manhã com criança" · "Produto que facilitou minha vida de mãe"</div>
+      <div data-nicho="Pets"><b>Pets</b>"Meu pet testou o petisco novo" · "Rotina de cuidados do meu pet" · "Brinquedo que ele não larga"</div>
+    </div>` },
 
-  // ---------------- 7. Formatos (exemplo: problema e solução)
+  // ---------------- 6. Formatos
   { id: "formatos", html: `
-    <div class="cap">Capítulo 6 · Formatos</div>
-    <h2>Problema e <em>solução</em></h2>
-    <p>Você apresenta uma dor real e mostra o produto resolvendo. É um dos formatos que mais convertem.</p>
-    <ol class="passos">
-      <li><b>Gancho com o problema</b>"Meu cabelo vivia arrepiado depois da chapinha..."</li>
-      <li><b>Apresente o produto</b>Mostre a embalagem e como usar.</li>
-      <li><b>Mostre o resultado</b>Antes e depois, textura, reação real.</li>
-      <li><b>Chamada para ação</b>"Corre testar, o link tá aqui."</li>
-    </ol>` },
-  { html: `
-    <div class="cap">Veja na prática</div>
-    <h2>Exemplos <em>reais</em></h2>
-    <p>Dois vídeos do TikTok de creators que usaram esse formato muito bem. Dá o play e repara na estrutura.</p>
-    <div class="celulares">
-      <div class="cel"><div class="play">${play}</div><em>Exemplo 1</em><small>aqui entra o vídeo do TikTok escolhido pela Lu</small></div>
-      <div class="cel"><div class="play">${play}</div><em>Exemplo 2</em><small>aqui entra o vídeo do TikTok escolhido pela Lu</small></div>
-    </div>`, postit: { t: "Comece por esse formato: é o mais fácil de roteirizar e um dos que mais vendem!" } },
+    <div class="cap">Capítulo 5</div>
+    <h2>Formatos de <em>vídeo</em></h2>
+    <p>Formato é a estrutura do vídeo. Toque em um para ver como fazer e os exemplos:</p>
+    <div class="formatos-lista">
+      <button data-ir="f-review">⭐ Review</button>
+      <button data-ir="f-problema">💡 Problema e solução</button>
+      <button data-ir="f-antes">✨ Antes e depois</button>
+      <button data-ir="f-story">📖 Storytelling</button>
+      <button data-ir="f-tutorial">🎬 Tutorial de uso</button>
+      <button data-ir="f-unboxing">📦 Unboxing</button>
+      <button data-ir="f-grwm">💄 Arrume-se comigo</button>
+      <button data-ir="f-motivos">🔢 3 motivos</button>
+    </div>` },
+  ...PAGINAS_FORMATOS,
 
   // ---------------- 12. Portfólio (chamada)
   { id: "portfolio", html: `
@@ -595,10 +828,36 @@ function ligarTeste() {
     const top = Object.entries(cont).sort((a, b) => b[1] - a[1]).map(e => e[0]);
     const extra = ["Lifestyle", "Casa", "Beleza"].filter(x => !top.includes(x));
     const lista = top.concat(extra).slice(0, 3);
-    res.innerHTML = top.length ? `Seus 3 nichos para começar:<br><b>${lista.join(" · ")}</b>` : "Marque as opções para ver os seus nichos.";
+    res.innerHTML = top.length ? `Seus 3 nichos para começar (toque para ver ideias):<br>${lista.map(n => `<button data-nicho-ir="${n}">${n} →</button>`).join("")}` : "Marque as opções para ver os seus nichos.";
+    res.querySelectorAll("[data-nicho-ir]").forEach(b => b.onclick = e => { e.stopPropagation(); irNicho(b.dataset.nichoIr); });
   });
 }
+function irNicho(n) {
+  const alvo = [...document.querySelectorAll(".ideias [data-nicho]")].find(d => d.dataset.nicho === n);
+  const pg = PAGINAS.findIndex(p => p.html && p.html.includes(`data-nicho="${n}"`));
+  if (pg < 0) return;
+  irPagina(pg);
+  document.querySelectorAll(".ideias .brilha").forEach(d => d.classList.remove("brilha"));
+  setTimeout(() => document.querySelectorAll(`.ideias [data-nicho="${n}"]`).forEach(d => d.classList.add("brilha")), 500);
+}
+// tutorial passo a passo
+let tutAtual = null, tutPasso = 0;
+function abrirTutorial(chave) { tutAtual = TUTORIAIS[chave]; tutPasso = 0; mostrarPasso(); document.getElementById("tut").classList.add("aberto"); esconderPostit(); }
+function mostrarPasso() {
+  const p = tutAtual.passos[tutPasso], n = tutAtual.passos.length;
+  document.getElementById("tutCont").textContent = `Passo ${tutPasso + 1} de ${n}`;
+  document.getElementById("tutTit").textContent = tutAtual.t;
+  document.getElementById("tutTela").innerHTML = p.img ? `<img src="${p.img}" alt="">` : "print do passo em breve";
+  document.getElementById("tutTexto").innerHTML = p.tx;
+  document.getElementById("tutAnt").style.visibility = tutPasso ? "visible" : "hidden";
+  document.getElementById("tutProx").textContent = tutPasso === n - 1 ? "Concluir" : "Próximo";
+}
+document.getElementById("tutProx").onclick = () => { if (tutPasso < tutAtual.passos.length - 1) { tutPasso++; mostrarPasso(); } else document.getElementById("tut").classList.remove("aberto"); };
+document.getElementById("tutAnt").onclick = () => { if (tutPasso > 0) { tutPasso--; mostrarPasso(); } };
+document.getElementById("tutFechar").onclick = () => document.getElementById("tut").classList.remove("aberto");
+document.getElementById("tut").addEventListener("click", e => { if (e.target.id === "tut") e.currentTarget.classList.remove("aberto"); });
 function ligarLinks() {
+  document.querySelectorAll("[data-tutorial]").forEach(b => b.onclick = e => { e.stopPropagation(); abrirTutorial(b.dataset.tutorial); });
   document.querySelectorAll("[data-ir]").forEach(b => b.onclick = e => { e.stopPropagation(); irPagina(PAG_DO_ID[b.dataset.ir]); });
   document.querySelectorAll(".sumario li[data-pag]").forEach(li => li.onclick = e => { e.stopPropagation(); irPagina(+li.dataset.pag); });
 }
