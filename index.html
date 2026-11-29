@@ -160,7 +160,7 @@
   .cap-item.breve{opacity:.5;cursor:default}
   .cap-item.breve:hover{background:none}
   #fecharIndice{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;border:0;background:#F4EFF1;font:700 18px Mulish,sans-serif;color:var(--suave);cursor:pointer}
-  @media (max-width:760px){ .postit{width:185px;font-size:19px;padding:18px 16px 12px} .postit .assina{font-size:18px;margin-top:4px} .barra .marca{display:none} .barra{padding:0 12px;gap:10px} #btnIndice span{display:none} }  /* celular: uma página por vez */
+  @media (max-width:760px){ .barra{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--creme)} .grain{display:none} .postit{width:185px;font-size:19px;padding:18px 16px 12px} .postit .assina{font-size:18px;margin-top:4px} .barra .marca{display:none} .barra{padding:0 12px;gap:10px} #btnIndice span{display:none} }  /* celular: uma página por vez */
   .livro.mobile{width:450px}
   .livro.mobile .folha{left:0;width:100%}
   .livro.mobile .folha.virada{opacity:0;transition:transform .8s cubic-bezier(.645,.045,.355,1),opacity .2s .6s}
@@ -1279,17 +1279,29 @@ function montar(m) {
   folhas.forEach((f, i) => { if (i < atual) f.classList.add("virada"); });
   empilhar(); ligarCalc(); ligarTeste(); ligarPermuta(); ligarTarefas(); ligarLinks(); atualizar();
 }
-function empilhar() { const n = folhas.length; folhas.forEach((f, i) => f.style.zIndex = f.classList.contains("virada") ? i + 1 : n - i + 1); }
+function empilhar() { const n = folhas.length; folhas.forEach((f, i) => f.style.zIndex = f.classList.contains("virada") ? i + 1 : n - i + 1); janela(); }
+function janela() { folhas.forEach((f, i) => { const perto = i >= atual - 2 && i <= atual + 1; f.style.display = perto ? "" : "none"; }); }
 function ir(alvo) {
   alvo = Math.max(0, Math.min(folhas.length, alvo));
   if (alvo === atual || animando) return;
-  esconderPostit(); animando = true;
+  esconderPostit();
+  if (Math.abs(alvo - atual) > 2) { // salto longo (índice, sumário): vai direto, com um esmaecer rápido
+    livro.style.transition = "opacity .18s"; livro.style.opacity = 0;
+    setTimeout(() => {
+      atual = alvo; folhas.forEach((f, i) => { f.style.transition = "none"; f.classList.toggle("virada", i < atual); });
+      empilhar(); atualizar(); void livro.offsetWidth;
+      folhas.forEach(f => f.style.transition = ""); livro.style.opacity = 1;
+      setTimeout(() => { livro.style.transition = ""; mostrarPostit(); }, 200);
+    }, 180);
+    return;
+  }
+  animando = true;
   const dir = alvo > atual ? 1 : -1, f = dir > 0 ? folhas[atual] : folhas[atual - 1];
   const rapido = Math.abs(alvo - atual) > 1;
   f.style.zIndex = 999; f.classList.add("mexendo");
   if (rapido) f.style.transitionDuration = ".35s";
   f.classList.toggle("virada", dir > 0);
-  atual += dir; atualizar();
+  atual += dir; janela(); atualizar();
   setTimeout(() => { f.classList.remove("mexendo"); f.style.transitionDuration = ""; empilhar(); animando = false; if (atual !== alvo) ir(alvo); else mostrarPostit(); }, rapido ? 360 : 900);
 }
 const avancar = () => ir(atual + 1), voltar = () => ir(atual - 1);
