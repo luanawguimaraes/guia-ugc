@@ -178,7 +178,16 @@
   <h4>Índice</h4><p class="sub">Toque no capítulo para ir direto até ele.</p>
   <div id="indiceLista"></div>
 </div></div><style>
-  .verde-t{color:#3F6B45!important}
+  .formatos-lista button.destaque{border-color:var(--rosa);background:var(--rosa-bg);color:var(--rosa-esc)}
+  .formatos-lista button small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+  .estilos{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}
+  .estilos div{border-radius:13px;padding:7px 10px;background:#F7F2F4;font-size:12px;line-height:1.4;color:var(--suave)}
+  .estilos div b{display:block;font-size:13px;color:var(--tinta);margin-bottom:2px}
+  .pag.carta{background:linear-gradient(transparent 31px,rgba(222,63,128,.12) 32px) 0 120px/100% 32px,var(--papel)}
+  .carta p{font-size:13.5px;line-height:1.6} .carta h2{font-size:42px}
+  .assinatura{font-family:Caveat,cursive;font-size:30px!important;color:var(--rosa-esc)!important;text-align:right;margin-top:10px}
+  .prompt{margin-top:8px;border-radius:14px;padding:12px 14px;background:#F7F2F4;font-size:12.5px;line-height:1.55;color:var(--tinta);border-left:0;font-style:italic}
+  .prompt+.lk{margin-top:8px}  .verde-t{color:#3F6B45!important}
   .plat{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:9px 12px;margin-top:7px;border-radius:14px;background:#F7F2F4;font-size:13px}
   .plat b{font-size:14px}
   .plat span{color:var(--suave)}
@@ -314,7 +323,7 @@ const FORMATOS = [
   { id: "f-review", t: "Review", d: "A sua opinião sincera sobre um produto: o que você achou, o que sentiu usando e para quem indica.",
     p: ["Gancho com a primeira impressão", "Mostre o produto e a embalagem", "Use na frente da câmera e conte o que sentiu", "Diga para quem você indica"],
     f: "\"Usei esse hidratante por 7 dias e vou ser bem sincera com vocês...\"", postit: "Review sincero vende mais que review perfeito. Fale do jeito que você falaria para uma amiga!" },
-  { id: "f-problema", t: "Problema e solução", d: "Você apresenta uma dor real e mostra o produto resolvendo. É um dos formatos que mais vendem.",
+  { id: "f-problema", t: "Problema e solução", d: "Você apresenta uma dor real e mostra o produto resolvendo. É o formato mais fácil para começar e um dos que mais vendem.",
     p: ["Gancho com o problema", "Apresente o produto", "Mostre o resultado", "Chamada para ação"],
     f: "\"Meu cabelo vivia arrepiado depois da chapinha, até eu encontrar isso aqui.\"", postit: "Comece por esse formato: é o mais fácil de roteirizar e um dos que mais vendem!" },
   { id: "f-antes", t: "Antes e depois", d: "Mostra a transformação: como estava e como ficou depois de usar o produto.",
@@ -654,7 +663,7 @@ const PAGINAS = [
     <p>Formato é a estrutura do vídeo. Toque em um para ver como fazer e os exemplos:</p>
     <div class="formatos-lista">
       <button data-ir="f-review">⭐ Review</button>
-      <button data-ir="f-problema">💡 Problema e solução</button>
+      <button data-ir="f-problema" class="destaque">💡 Problema e solução<small>comece por aqui</small></button>
       <button data-ir="f-antes">✨ Antes e depois</button>
       <button data-ir="f-story">📖 Storytelling</button>
       <button data-ir="f-tutorial">🎬 Tutorial de uso</button>
@@ -663,17 +672,197 @@ const PAGINAS = [
       <button data-ir="f-motivos">🔢 3 motivos</button>
     </div>` },
   ...PAGINAS_FORMATOS,
+  // ---------------- 7. Estilos de gravação
+  { id: "estilos", html: `
+    <div class="cap">Capítulo 6</div>
+    <h2>Estilos de <em>gravação</em></h2>
+    <p>O <b>formato</b> é a estrutura do vídeo. O <b>estilo</b> é o jeito de gravar: se você aparece falando, se narra por cima, se mostra só as mãos.</p>
+    <p>O mesmo formato pode ser gravado em vários estilos. Um review, por exemplo, pode ser você falando para a câmera ou só as suas mãos com uma narração.</p>
+    <div class="caixa-dica"><b>Por que isso importa:</b> no portfólio, misture estilos. A marca quer ver que você sabe falar para a câmera, narrar e editar. Principalmente: <b>tenha pelo menos um vídeo seu falando</b>, porque é assim que a marca avalia a sua presença e a qualidade do seu áudio.</div>` },
+  { html: `
+    <div class="cap">Capítulo 6</div>
+    <h2>Os estilos <em>mais usados</em></h2>
+    <div class="estilos">
+      <div><b>🗣️ Falando para a câmera</b>Você olha para a lente e conversa. Mostra presença, dicção e áudio.</div>
+      <div><b>🎙️ Narração</b>Imagens do produto com a sua voz por cima. Bom para quem tem vergonha no começo.</div>
+      <div><b>🔤 Só texto na tela</b>Sem fala: imagens, música e textos. Mostra a sua edição.</div>
+      <div><b>🤲 Mãos e produto</b>Close nas mãos usando o produto. Muito pedido em beleza e skincare.</div>
+      <div><b>👀 POV</b>A câmera é o olhar de quem assiste: "POV: você achou o shampoo perfeito".</div>
+      <div><b>📱 Vlog do dia a dia</b>O produto aparece na sua rotina, de forma natural.</div>
+      <div><b>🟩 Tela verde</b>Você na frente de um print do site, do app ou de um comentário.</div>
+      <div><b>🎧 ASMR</b>O foco é o som: abrir a embalagem, a textura, o spray.</div>
+    </div>`, postit: { t: "Pelo menos um vídeo seu falando, sempre! É o que a marca mais olha.", cor: "rosa" } },
+
+  // ---------------- 8. Como gravar e editar
+  { id: "gravar", html: `
+    <div class="cap">Capítulo 7</div>
+    <h2>Antes de apertar o <em>REC</em></h2>
+    <p>Todo vídeo UGC que funciona tem estas 4 partes:</p>
+    <ol class="passos compacto">
+      <li><b>Gancho (3 primeiros segundos)</b>A frase ou a imagem que faz a pessoa parar de rolar.</li>
+      <li><b>Contexto</b>Quem é você, qual é o problema ou a situação.</li>
+      <li><b>Produto</b>Como ele resolve, mostrando de perto e usando de verdade.</li>
+      <li><b>Chamada para ação</b>O que a pessoa deve fazer: testar, clicar, comprar.</li>
+    </ol>
+    <div class="fala"><b>Ganchos que funcionam</b>"Ninguém me contou isso antes..." · "Parei de gastar com X depois que achei isso" · "Se o seu cabelo é assim, esse vídeo é para você"</div>` },
+  { html: `
+    <div class="cap">Capítulo 7 · Equipamento</div>
+    <h2>Eu comecei <em>com o celular</em></h2>
+    <p>Quando eu comecei, gravava tudo no <b>celular</b>, e os vídeos já ficavam bons. Depois passei a usar uma <b>Canon EOS Rebel SL2</b>, uma câmera muito simples de mexer, ótima para quem nunca usou câmera e quer um resultado melhor.</p>
+    <p>Hoje eu uso uma câmera mais profissional, mas ela <b>não é necessária</b> para começar. As marcas contratam pelo conteúdo, não pela câmera.</p>
+    <div class="ordem">
+      <div><b>1</b>Celular<br><small>para começar</small></div>
+      <div><b>2</b>Câmera simples<br><small>quando quiser evoluir</small></div>
+      <div><b>3</b>Câmera profissional<br><small>só se fizer sentido</small></div>
+    </div>`,
+    postit: { t: "Meus primeiros trabalhos pagos foram gravados no celular. Não espere a câmera perfeita!" } },
+  { html: `
+    <div class="cap">Capítulo 7 · Gravando</div>
+    <h2>Na hora de <em>gravar</em></h2>
+    <ul class="itens">
+      <li><b>Sempre na vertical (9:16),</b> o formato do TikTok, do Reels e dos anúncios.</li>
+      <li><b>Grave em partes curtas.</b> Errou? Respira e repete só aquele trecho. Na edição você junta.</li>
+      <li><b>Grave imagens de apoio:</b> o produto de perto, a textura, a aplicação, a embalagem. Elas deixam o vídeo dinâmico.</li>
+      <li><b>Deixe o celular perto de você</b> para o áudio ficar claro.</li>
+      <li><b>Grave cada parte duas vezes.</b> Na edição você escolhe a melhor.</li>
+    </ul>` },
+  { html: `
+    <div class="cap">Capítulo 7 · CapCut</div>
+    <h2>Editando no <em>CapCut</em></h2>
+    <p>Eu edito quase tudo no <b>CapCut</b>, que é gratuito e funciona no celular. O básico que você precisa saber:</p>
+    <ol class="passos compacto">
+      <li><b>Corte as pausas</b>Tire os silêncios e os "é...". Vídeo UGC é ágil.</li>
+      <li><b>Legenda automática</b>Em Texto › Legendas automáticas. Revise as palavras erradas.</li>
+      <li><b>Texto na tela</b>Destaque o gancho e os benefícios com textos curtos.</li>
+      <li><b>Capa</b>No começo da linha do tempo, toque em "Capa" e escolha um quadro bonito.</li>
+    </ol>
+    <div class="links"><a class="lk" href="https://www.capcut.com/" target="_blank" rel="noopener">Baixar o CapCut</a></div>` },
+  { html: `
+    <div class="cap">Capítulo 7 · CapCut</div>
+    <h2>O escudinho do <em>uso comercial</em></h2>
+    <p>Em textos, efeitos e sons, o CapCut mostra um <b>escudinho</b>. Com ele ativado, aparecem só os recursos liberados para <b>uso comercial</b>. Por isso muitos modelos virais somem.</p>
+    <div class="caixa-dica"><b>Atenção:</b> vídeo de UGC é uso comercial, porque a marca vai postar e até anunciar. Nos vídeos para marcas, <b>deixe o escudo ativado</b>. Desative só nos vídeos do seu perfil pessoal.</div>
+    <h3>Efeitos sonoros que dão ritmo</h3>
+    <p>Use pouco e com intenção: um <b>"pop"</b> quando o texto aparece, um <b>"whoosh"</b> na troca de cena, um <b>clique</b> ao mostrar um detalhe. Procure por esses nomes em Áudio › Efeitos sonoros.</p>` },
+  { html: `
+    <div class="cap">Capítulo 7 · Edição</div>
+    <h2>Detalhes que deixam o vídeo <em>profissional</em></h2>
+    <ul class="itens">
+      <li><b>Comece no meio da ação:</b> nada de "oi, gente" nos primeiros segundos.</li>
+      <li><b>Legenda longe das bordas:</b> o Instagram e o TikTok cobrem a parte de baixo e a lateral direita.</li>
+      <li><b>Zoom suave</b> para destacar o produto ou uma fala importante.</li>
+      <li><b>Música baixinha</b> e só da biblioteca liberada para uso comercial.</li>
+      <li><b>Áudio limpo:</b> passe pelo Adobe Podcast antes de finalizar.</li>
+      <li><b>Exporte em 1080p e 30 fps,</b> o padrão que as marcas pedem.</li>
+    </ul>
+    <div class="links"><button class="lk escuro" data-tutorial="adobe">Tutorial do Adobe Podcast</button></div>` },
+
+  // ---------------- 9. Um recado meu
+  { id: "recado", cls: "carta", html: `
+    <div class="cap">Um recado meu</div>
+    <h2>Antes de montar o seu <em>portfólio</em></h2>
+    <p>Eu também sou creator, e vou te contar: <b>a cobrança existe, e vem para todo mundo.</b> Eu mesma olho o trabalho de outras creators e penso "por que o meu ainda não está assim?".</p>
+    <p>Mas ninguém começa pronta. A creator que você admira também teve um primeiro vídeo tremido, uma luz ruim, uma fala travada. A diferença é que ela não parou ali.</p>
+    <p>O seu primeiro portfólio não precisa ser perfeito. Ele precisa <b>existir</b>. Daqui a alguns meses, você vai olhar para esses vídeos e ver o quanto evoluiu.</p>
+    <p>Vai com calma: aprende uma ferramenta de cada vez, grava, erra, ajusta e grava de novo. O resto a gente melhora no caminho.</p>
+    <p class="assinatura">Com carinho, Lu</p>` },
+
+  // ---------------- 10. Grave em casa
+  { id: "em-casa", html: `
+    <div class="cap">Capítulo 8</div>
+    <h2>Ainda não fechou com <em>nenhuma marca?</em></h2>
+    <p>Não tem problema nenhum. Você vai montar o seu portfólio com o que já tem em casa.</p>
+    <ul class="itens">
+      <li>Escolha produtos que você usa de verdade.</li>
+      <li><b>Uma marca por vídeo,</b> do começo ao fim.</li>
+      <li>Grave como se a marca tivesse te contratado.</li>
+    </ul>
+    <div class="fala"><b>Exemplo</b>Tenho o shampoo e o condicionador da <b>Seda</b> em casa. Vou gravar um vídeo de produtos para cabelo falando só desses dois.</div>` },
+  { html: `
+    <div class="cap">Capítulo 8 · Passo a passo</div>
+    <h2>Do produto ao <em>roteiro</em></h2>
+    <ol class="passos compacto">
+      <li><b>Escolha o produto</b>Um ou dois da mesma marca. Ex.: shampoo e condicionador Seda.</li>
+      <li><b>Escolha o formato</b>Se é o seu primeiro vídeo, comece pelo <b>problema e solução</b>, que é o mais fácil.</li>
+      <li><b>Escreva o gancho</b>A primeira frase, que faz a pessoa parar.</li>
+      <li><b>Monte o roteiro com ajuda</b>Use o ChatGPT como parceiro, do jeito que eu mostro na próxima página.</li>
+      <li><b>Grave e edite</b>Seguindo o capítulo 7.</li>
+    </ol>` },
+  { html: `
+    <div class="cap">Capítulo 8 · ChatGPT</div>
+    <h2>Roteiro com o ChatGPT, <em>do jeito certo</em></h2>
+    <p><b>Não peça para ele fazer do zero.</b> Conte coisas reais sobre você e sobre o produto. É isso que deixa o roteiro verdadeiro.</p>
+    <div class="prompt" id="prompt1">Quero gravar um vídeo UGC no formato problema e solução para o shampoo e o condicionador da Seda. Sobre mim: meu cabelo é danificado, faço muitas transformações durante o ano e essa linha está ajudando a recuperar os fios. Já vi resultado no brilho e na queda. Escreva um roteiro de até 40 segundos, com um gancho forte, do jeito que eu falaria com uma amiga.</div>
+    <button class="lk escuro" data-copiar="prompt1">Copiar esse exemplo</button>
+    <p style="margin-top:10px">Depois, <b>reescreva com as suas palavras</b>. Leia em voz alta: se não parece você falando, ajuste.</p>`,
+    postit: { t: "Se o roteiro ficou com 'cara de robô', a marca percebe. Fale do seu jeito!" } },
+  { html: `
+    <div class="cap">Capítulo 8</div>
+    <h2>Pense em <em>quem assiste</em></h2>
+    <p>Um bom vídeo UGC não fala só de você. Ele mostra <b>o que a pessoa ganha</b> com aquele produto.</p>
+    <div class="compara">
+      <div class="a"><strong>Sem graça</strong>"3 looks para ir trabalhar"</div>
+      <div class="b"><strong>Prende na hora</strong>"3 looks com cara de rica gastando só R$ 300"</div>
+    </div>
+    <p style="margin-top:12px">O segundo funciona porque fala com um desejo de quem assiste: <b>se vestir bem gastando pouco</b>. E o vídeo entrega a solução.</p>
+    <div class="caixa-dica"><b>Pergunte sempre:</b> "por que alguém pararia para ver isso?". Se a resposta for "porque fala de mim", reescreva o gancho.</div>` },
+
+  // ---------------- 11. Portfólio
+  { id: "portfolio", html: `
+    <div class="cap">Capítulo 9</div>
+    <h2>Seu portfólio <em>passo a passo</em></h2>
+    <ol class="passos compacto">
+      <li><b>Defina 3 nichos</b>Os que você mais gosta e mais tem a ver com a sua vida.</li>
+      <li><b>Grave 3 vídeos por nicho</b>São 9 vídeos, em formatos e estilos diferentes.</li>
+      <li><b>Escolha boas fotos</b>Elas são a primeira impressão.</li>
+      <li><b>Escreva sobre você</b>Informações pessoais que ajudam a marca a te conhecer.</li>
+      <li><b>Coloque o contato</b>E-mail, WhatsApp e redes, fáceis de achar.</li>
+    </ol>
+    <div class="caixa-dica"><b>3 × 3 é o mínimo para começar.</b></div>` },
+  { html: `
+    <div class="cap">Capítulo 9 · Sobre você</div>
+    <h2>Conte quem <em>você é</em></h2>
+    <p>Informações pessoais ajudam a marca a imaginar você nos vídeos dela:</p>
+    <div class="exemplos">
+      <div>🎂 Sua idade</div>
+      <div>📍 Onde você mora</div>
+      <div>🎓 Sua formação</div>
+      <div>🌎 Idiomas que você fala</div>
+      <div>🎨 Seus hobbies</div>
+      <div>🐶 Pets, filhos, rotina</div>
+    </div>
+    <p style="margin-top:12px">Tudo isso vira história. Fala inglês? Pode gravar para marcas de fora. Faz trilha? Vira vídeo de protetor solar. Tem pet? Abre o nicho pet.</p>` },
+  { html: `
+    <div class="cap">Capítulo 9 · Fotos</div>
+    <h2>As fotos do <em>portfólio</em></h2>
+    <ul class="itens">
+      <li><b>Rosto bem iluminado,</b> sorrindo e olhando para a câmera.</li>
+      <li><b>Corpo inteiro,</b> com uma roupa lisa e neutra.</li>
+      <li><b>Segurando um produto,</b> como se estivesse gravando.</li>
+      <li><b>Bastidores:</b> você com o celular, o tripé e a luz.</li>
+    </ul>
+    <div class="caixa-dica"><b>Como tirar em casa:</b> luz de janela, fundo limpo (uma parede clara) e a câmera traseira com o temporizador.</div>` },
+  { html: `
+    <div class="cap">Capítulo 9 · Valores</div>
+    <h2>Coloco os meus <em>valores?</em></h2>
+    <p>Não é obrigatório. Algumas plataformas pedem para <b>não colocar</b>, porque o valor já vem definido pela marca na campanha. Você só escolhe se quer participar.</p>
+    <h3>Duas soluções simples</h3>
+    <ul class="itens">
+      <li><b>Duas versões do portfólio:</b> uma com valores, para negociar direto com a marca, e outra sem, para as plataformas.</li>
+      <li><b>Ocultar a página de valores:</b> no Canva, dá para esconder a página na hora de enviar.</li>
+    </ul>` },
 
   // ---------------- 12. Portfólio (chamada)
-  { id: "portfolio", html: `
-    <div class="cap">Seu portfólio</div>
+  { html: `
+    <div class="cap">Capítulo 9</div>
     <h2>Pronta para o <em>próximo passo</em>?</h2>
     <p>O portfólio é o que faz a marca dizer sim. Escolha o melhor caminho para você:</p>
     <div class="compara" style="margin-top:14px">
       <div class="b"><strong>Personalizado</strong>Criado comigo, do zero, com a sua cara.</div>
       <div class="a"><strong>Pronto</strong>Modelos mais simples para editar e usar já.</div>
     </div>
-    <a class="cta" href="#" onclick="return false">Quero o meu portfólio →</a>` },
+    <div class="links" style="margin-top:16px"><a class="lk grande escuro" href="https://wa.me/5511963604439?text=Oi%2C%20Luana!%20Vi%20o%20Guia%20UGC%20e%20quero%20o%20meu%20portf%C3%B3lio%20personalizado." target="_blank" rel="noopener">Quero o personalizado</a><a class="lk grande" href="#" onclick="return false">Ver os modelos prontos</a></div>
+    <p class="aviso">Link dos modelos prontos em breve.</p>` },
 
   // ---------------- 13. Quanto cobrar
   { id: "cobrar", html: `
@@ -857,6 +1046,7 @@ document.getElementById("tutAnt").onclick = () => { if (tutPasso > 0) { tutPasso
 document.getElementById("tutFechar").onclick = () => document.getElementById("tut").classList.remove("aberto");
 document.getElementById("tut").addEventListener("click", e => { if (e.target.id === "tut") e.currentTarget.classList.remove("aberto"); });
 function ligarLinks() {
+  document.querySelectorAll("[data-copiar]").forEach(b => b.onclick = e => { e.stopPropagation(); const t = document.getElementById(b.dataset.copiar).innerText; const ok = () => { b.textContent = "Copiado!"; setTimeout(() => b.textContent = "Copiar esse exemplo", 1800); }; try { navigator.clipboard.writeText(t).then(ok, () => {}); } catch (err) {} });
   document.querySelectorAll("[data-tutorial]").forEach(b => b.onclick = e => { e.stopPropagation(); abrirTutorial(b.dataset.tutorial); });
   document.querySelectorAll("[data-ir]").forEach(b => b.onclick = e => { e.stopPropagation(); irPagina(PAG_DO_ID[b.dataset.ir]); });
   document.querySelectorAll(".sumario li[data-pag]").forEach(li => li.onclick = e => { e.stopPropagation(); irPagina(+li.dataset.pag); });
