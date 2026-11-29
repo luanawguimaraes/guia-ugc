@@ -190,8 +190,13 @@
   .prompt+.lk{margin-top:8px}  .diferenciais{display:grid;gap:7px;margin-top:8px}
   .diferenciais div{border-radius:13px;padding:9px 12px;background:#F7F2F4;font-size:12.5px;line-height:1.45;color:var(--suave)}
   .diferenciais div b{display:block;font-size:13.5px;color:var(--tinta);margin-bottom:1px}
-  .verde-t{color:#3F6B45!important}
-  .plat{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:9px 12px;margin-top:7px;border-radius:14px;background:#F7F2F4;font-size:13px}
+  .marcas{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+  .marcas a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:#F7F2F4;color:var(--tinta);text-decoration:none;font-weight:700;font-size:13px}
+  .marcas a span{color:var(--rosa);font-weight:900}
+  .marcas a:hover{background:var(--rosa-bg);color:var(--rosa-esc)}
+  .teste.uma{grid-template-columns:1fr}
+  .prompt{white-space:pre-line}  .verde-t{color:#3F6B45!important}
+  .plat{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;padding:8px 12px;margin-top:6px;border-radius:14px;background:#F7F2F4;font-size:13px}
   .plat b{font-size:14px}
   .plat span{color:var(--suave)}
   .plat .links{flex-basis:100%;margin-top:2px}
@@ -362,6 +367,61 @@ const PAGINAS_FORMATOS = FORMATOS.map((x, i) => ({
     </div>
     <button class="voltar-fmt" data-ir="formatos">← ver todos os formatos</button>`
 }));
+
+// marcas que fecham permuta (links testados) — 12 por página
+const MARCAS_PERMUTA = [
+  ["ADCOS", "https://adcos.pilea.app/influencers"],
+  ["Alva Creator", "https://inbazz.com.br/alvacreators"],
+  ["B.O.B", "https://usebob.pilea.app/afiliados"],
+  ["Bella Oggi", "https://www.bellaoggi.com.br/pages/influencers"],
+  ["Beleza Brasileira", "https://docs.google.com/forms/d/e/1FAIpQLSfeUpXGyL_7HDTjRrswvQA1NkYXj4eZqCDQCw-W_WDAR3MM-Lw/viewform"],
+  ["Beyoung", "https://beyoung.pilea.app/influencers"],
+  ["BioBio", "https://biobio.pilea.app/afiliados"],
+  ["Bisyou", "https://bisyou.pilea.app/influencers"],
+  ["Blessy", "https://painel.useblessy.com/cadastro_creator"],
+  ["Bo.Bô", "https://bobo.pilea.app/afiliados"],
+  ["Caderno Inteligente", "https://cadernointeligente.pilea.app/influencers"],
+  ["Caju Brasil", "https://cajubrasil.pilea.app/influencers"],
+  ["Creamy", "https://www.creamy.com.br/creamy-creators"],
+  ["Dafiti", "https://m.dafiti.com.br/fashion-creators/"],
+  ["Dermage", "https://dermage.pilea.app/afiliados"],
+  ["Fita Up", "https://fitaup.pilea.app/afiliados"],
+  ["Gocase", "https://docs.google.com/forms/d/e/1FAIpQLSdzXJL9hQ7AExEpK3z9bVfzCoK2lUorsIKZwEm-HtYF7m0ABxQ/viewform"],
+  ["Guava Skin", "https://guavaskin.pilea.app/influencers"],
+  ["Gummy", "https://gummy.pilea.app/influencers"],
+  ["Hidratei", "https://parcerias.hidratei.com.br/hidratei-loja/register"],
+  ["Inoar", "https://inoar.pilea.app/influencers"],
+  ["Irreal Snacks", "https://irrealsnacks.pilea.app/influencers"],
+  ["Kokeshi", "https://inbazz.com.br/kokeshi"],
+  ["Kouda", "https://kouda.pilea.app/afiliados"],
+  ["Lavie Sports", "https://laviesports.pilea.app/afiliados"],
+  ["Linus", "https://linus.pilea.app/influencers"],
+  ["Liquidz", "https://liquidz.pilea.app/afiliados"],
+  ["Mash", "https://mash.pilea.app/afiliados"],
+  ["Oásis Semijoias", "https://forms.gle/uNiEixrLVyc55KF6"],
+  ["Ollie", "https://ollie.pilea.app/afiliados"],
+  ["Pink Cheeks", "https://pinkcheeks.pilea.app/afiliados"],
+  ["Pipoca do Johnny", "https://pipocadojohnny.pilea.app/influencers"],
+  ["Rosa Selvagem", "https://ugc.rosaselvagemoficial.com.br"],
+  ["Salão 99", "https://salao99.pilea.app/influencers"],
+  ["Sallve", "https://sallve.pilea.app/influencers"],
+  ["True Source", "https://truesource.pilea.app/influencers/cadastro"],
+  ["Tuyo", "https://tuyo.pilea.app/afiliados"],
+  ["Vic Beauté", "https://vicbeaute.pilea.app/afiliados"],
+  ["Vizzela", "https://vizzela.pilea.app/afiliados"]
+];
+// links que não abriram no teste ficam de fora até a Lu conferir
+const MARCAS_FORA = ["Beleza Brasileira", "Blessy", "Creamy", "Gocase", "Hidratei", "Oásis Semijoias"];
+MARCAS_PERMUTA.splice(0, MARCAS_PERMUTA.length, ...MARCAS_PERMUTA.filter(([n]) => !MARCAS_FORA.includes(n)));
+const PAGINAS_MARCAS = [];
+for (let i = 0; i < MARCAS_PERMUTA.length; i += 12) {
+  const n = PAGINAS_MARCAS.length, grupo = MARCAS_PERMUTA.slice(i, i + 12);
+  PAGINAS_MARCAS.push({ id: n ? undefined : "marcas", html: `
+    <div class="cap">Marcas de permuta · ${n + 1}</div>
+    ${n ? "<h2>Mais <em>marcas</em></h2>" : "<h2>Marcas que fecham <em>permuta</em></h2><p>Toque na marca para abrir a página de cadastro de creators.</p>"}
+    <div class="marcas">${grupo.map(([nome, url]) => `<a href="${url}" target="_blank" rel="noopener">${nome}<span>↗</span></a>`).join("")}</div>
+    ${n === 0 ? '<p class="aviso">Links testados em novembro de 2026. As marcas podem encerrar os programas a qualquer momento.</p>' : ""}` });
+}
 
 // tutoriais passo a passo (as imagens entram quando a Lu mandar os prints)
 const TUTORIAIS = {
@@ -913,6 +973,153 @@ const PAGINAS = [
     <p class="aviso">Valores de referência do mercado. Ajuste para a sua realidade.</p>`,
     postit: { t: "Sempre coloque o prazo de uso por escrito, tá? Sem prazo, a marca pode usar para sempre." } },
 
+  // ---------------- 14. Permuta
+  { id: "permuta", html: `
+    <div class="cap">Permuta</div>
+    <h2>O que é <em>permuta?</em></h2>
+    <p>Permuta é quando a marca paga o seu trabalho <b>com o produto</b>, e não com dinheiro. Ela te envia o item e, em troca, você grava o vídeo combinado.</p>
+    <h3>Quando vale muito a pena</h3>
+    <p>No começo. Se você ainda não tem vídeos para mostrar, principalmente se nunca criou conteúdo para as redes, é difícil fechar trabalhos pagos logo de cara.</p>
+    <p>A permuta resolve isso: você grava para marcas de verdade e <span class="marca-texto">monta o portfólio que vai te ajudar a fechar os trabalhos pagos</span>.</p>` },
+  { html: `
+    <div class="cap">Permuta</div>
+    <h2>E depois que os <em>pagos chegam?</em></h2>
+    <p>Quando os trabalhos pagos ficam frequentes, a permuta só faz sentido se:</p>
+    <ul class="itens">
+      <li><b>Você realmente precisa daquele produto,</b> ou queria muito ter.</li>
+      <li><b>Você não compraria</b> aquele item por conta própria.</li>
+      <li><b>O valor do produto compensa</b> o seu tempo de gravar e editar.</li>
+    </ul>
+    <p style="margin-top:8px">Se não for o caso, recuse com educação e ofereça os seus pacotes.</p>
+    <div class="caixa-dica"><b>Combine tudo por escrito:</b> quantos vídeos, prazo e uso em anúncio.</div>`,
+    postit: { t: "Permuta é para construir o portfólio, não para virar regra. Quando os pagos chegarem, seja seletiva!", cor: "rosa" } },
+  { html: `
+    <div class="cap">Permuta · Teste</div>
+    <h2>Essa permuta é <em>para mim?</em></h2>
+    <p>Marque o que for verdade:</p>
+    <div class="teste uma" id="testePermuta">
+      <label><input type="checkbox" value="portfolio">Ainda preciso de vídeos para o meu portfólio</label>
+      <label><input type="checkbox" value="uso">Eu usaria esse produto de verdade</label>
+      <label><input type="checkbox" value="compraria">Eu não compraria esse produto sozinha</label>
+      <label><input type="checkbox" value="valor">O valor do produto compensa o meu tempo</label>
+    </div>
+    <div class="resultado" id="resPermuta">Marque as opções para ver o resultado.</div>` },
+
+  // ---------------- 15. Marcas de permuta
+  ...PAGINAS_MARCAS,
+
+  // ---------------- 16. Plataformas e agências
+  { id: "plataformas", html: `
+    <div class="cap">Plataformas e agências</div>
+    <h2>Onde as campanhas <em>aparecem</em></h2>
+    <p>As plataformas fazem a ponte entre marcas e creators. A marca publica a campanha, e você se inscreve e diz por que é a creator certa.</p>
+    <div class="compara" style="margin-top:8px">
+      <div class="a"><strong>🌱 Gratuitas</strong>Você se cadastra sem pagar. Mais creators disputando as mesmas vagas.</div>
+      <div class="b"><strong>💎 Pagas</strong>Mensalidade ou curso. Elas vão atrás das marcas e trazem mais campanhas.</div>
+    </div>
+    <div class="caixa-dica"><b>Na inscrição,</b> não escreva só "tenho interesse". Conte por que você combina com a marca: o seu nicho, um vídeo parecido e o seu diferencial.</div>` },
+  { html: `
+    <div class="cap">Plataformas · Gratuitas</div>
+    <h2>Para começar <em>sem pagar</em></h2>
+    <div class="plat"><b>MIS</b> <span>app de campanhas com marcas</span>
+      <div class="links"><a class="lk" href="https://www.instagram.com/miscreators/" target="_blank" rel="noopener">Instagram</a><a class="lk" href="https://apps.apple.com/app/id1586854761" target="_blank" rel="noopener">App Store</a><a class="lk" href="https://play.google.com/store/apps/details?id=com.misnative" target="_blank" rel="noopener">Google Play</a></div></div>
+    <div class="plat"><b>Creator Ads</b> <span>antiga Brandlovers</span><div class="links"><a class="lk" href="https://www.brandlovers.ai/" target="_blank" rel="noopener">Site</a></div></div>
+    <div class="plat"><b>Bloomer</b> <span>campanhas de UGC, pagamento por Pix</span><div class="links"><a class="lk" href="https://bloomer.pro/" target="_blank" rel="noopener">Site</a></div></div>
+    <div class="plat"><b>AchaPubli</b> <span>vagas de UGC e publi</span><div class="links"><a class="lk" href="https://achapubli.com.br/" target="_blank" rel="noopener">Site</a></div></div>
+    <div class="plat"><b>Publipost</b> <span>campanhas pagas e de permuta</span><div class="links"><a class="lk" href="https://publipost.com.br/" target="_blank" rel="noopener">Site</a></div></div>` },
+  { html: `
+    <div class="cap">Plataformas · Pagas e internacionais</div>
+    <h2>Para <em>acelerar</em></h2>
+    <div class="plat"><b>Insight</b> <span>plataforma de UGC (paga)</span><div class="links"><a class="lk" href="https://www.instagram.com/ugcinsight/" target="_blank" rel="noopener">Instagram</a></div></div>
+    <div class="plat"><b>Seu Influencer</b> <span>plataforma de UGC e creators (paga)</span><div class="links"><a class="lk" href="https://seuinfluencer.com/" target="_blank" rel="noopener">Site</a></div></div>
+    <h3>Plataformas de fora com campanhas no Brasil</h3>
+    <div class="plat"><b>Influee</b> <span>analisa o perfil antes de aprovar</span><div class="links"><a class="lk" href="https://influee.co/br/para-creators" target="_blank" rel="noopener">Site</a></div></div>
+    <div class="plat"><b>Insense</b> <span>bom para marcas de fora</span><div class="links"><a class="lk" href="https://insense.pro/" target="_blank" rel="noopener">Site</a></div></div>
+    <div class="plat"><b>Creatify</b> <span>pagamento liberado após a aprovação</span><div class="links"><a class="lk" href="https://creatify.com.br/" target="_blank" rel="noopener">Site</a></div></div>` },
+
+  // ---------------- 17. Como abordar marcas
+  { id: "abordar", html: `
+    <div class="cap">Como abordar marcas</div>
+    <h2>Antes de mandar <em>mensagem</em></h2>
+    <ol class="passos compacto">
+      <li><b>Escolha marcas que combinam com você</b>De preferência, marcas que você já usa e que trabalham com creators.</li>
+      <li><b>Pesquise a marca</b>Veja o perfil, os vídeos que ela posta e com quem ela já trabalhou.</li>
+      <li><b>Ache o contato certo</b>E-mail na bio, a página "Contato" ou "Parcerias" do site, ou alguém de marketing no LinkedIn.</li>
+      <li><b>Tenha um vídeo de exemplo</b>Grave um vídeo com o produto da marca. É o que mais chama a atenção.</li>
+    </ol>
+    <div class="caixa-dica"><b>Dica de ouro:</b> mandar um vídeo pronto com o produto da marca vale mais do que qualquer texto.</div>` },
+  { html: `
+    <div class="cap">Como abordar marcas · Direct</div>
+    <h2>Modelo de <em>direct</em></h2>
+    <p>Curto, educado e com o motivo de você combinar com a marca:</p>
+    <div class="prompt" id="msgDirect">Oi, tudo bem? Sou a [seu nome], creator UGC de [seu nicho]. Uso o [produto] há [tempo] e gravei um vídeo mostrando como ele [benefício]. Adoraria criar conteúdos para vocês! Posso enviar o vídeo e o meu portfólio por e-mail? 💕</div>
+    <button class="lk escuro" data-copiar="msgDirect">Copiar mensagem</button>
+    <h3>O que evitar</h3>
+    <ul class="itens">
+      <li>Mensagem igual para todas as marcas.</li>
+      <li>Pedir produto de graça sem mostrar o que você entrega.</li>
+      <li>Textos longos demais.</li>
+    </ul>` },
+  { html: `
+    <div class="cap">Como abordar marcas · E-mail</div>
+    <h2>Modelo de <em>e-mail</em></h2>
+    <div class="prompt" id="msgEmail">Assunto: Conteúdo UGC para a [marca]
+
+Olá, equipe [marca]! Meu nome é [seu nome] e sou creator UGC de [nicho]. Sou cliente de vocês e gravei um vídeo com o [produto], no formato [formato], que pode ser usado nas redes e em anúncios: [link do vídeo].
+
+Meu portfólio: [link]. Trabalho com vídeos para orgânico e anúncios, com entrega em até [prazo].
+
+Fico à disposição para uma conversa!
+[seu nome] · [WhatsApp]</div>
+    <button class="lk escuro" data-copiar="msgEmail">Copiar e-mail</button>` },
+  { html: `
+    <div class="cap">Como abordar marcas</div>
+    <h2>E se a marca <em>não responder?</em></h2>
+    <p>É normal. As marcas recebem muitas mensagens.</p>
+    <ul class="itens">
+      <li><b>Espere de 5 a 7 dias</b> e mande uma mensagem curta de retorno: "Oi! Passando para saber se vocês viram o vídeo que enviei 😊".</li>
+      <li><b>Mande no máximo dois retornos.</b> Depois disso, siga para a próxima marca.</li>
+      <li><b>Faça uma planilha</b> com a marca, a data do contato e a resposta.</li>
+      <li><b>Pense em volume:</b> mande para várias marcas por semana. Algumas vão responder.</li>
+    </ul>`, postit: { t: "Um 'não' ou um silêncio não é sobre você. É só uma marca. Bora para a próxima!" } },
+
+  // ---------------- 18. Seu Instagram
+  { id: "instagram", html: `
+    <div class="cap">Seu Instagram</div>
+    <h2>O seu perfil como <em>vitrine</em></h2>
+    <p>Com o tempo, o seu Instagram pode trabalhar por você: as marcas encontram o seu perfil, gostam do que veem e <b>vêm até você</b>, sem você precisar correr atrás.</p>
+    <h3>Preciso de dois Instagrams?</h3>
+    <ul class="itens">
+      <li><b>Posta pouco e só fotos bonitas?</b> Pode usar o seu mesmo.</li>
+      <li><b>Posta muito da vida pessoal ou de outro trabalho?</b> Vale criar um perfil só para o UGC.</li>
+    </ul>
+    <div class="caixa-dica"><b>Na bio:</b> "Creator UGC · [seus nichos]", o seu e-mail e o link do portfólio.</div>` },
+  { html: `
+    <div class="cap">Seu Instagram</div>
+    <h2>O que <em>postar</em></h2>
+    <div class="exemplos">
+      <div>🎬 Bastidores das gravações</div>
+      <div>📱 Vlog do seu dia de creator</div>
+      <div>✨ Antes e depois de um vídeo</div>
+      <div>💬 Feedbacks das marcas</div>
+      <div>📦 Recebidos e unboxings</div>
+      <div>🎥 Os vídeos que você criou*</div>
+    </div>
+    <p class="aviso">*Antes de postar um vídeo feito para uma marca, confira se o combinado permite.</p>
+    <h3>Fale da sua experiência</h3>
+    <p>"Quanto eu cobrei no meu primeiro trabalho", "quantas marcas fecharam comigo este ano", "como eu fechei a minha primeira parceria". Experiência real conecta.</p>` },
+  { html: `
+    <div class="cap">Seu Instagram</div>
+    <h2>Fale do que <em>você viveu</em></h2>
+    <p>Muitas creators iniciantes começam a ensinar UGC, e acaba todo mundo falando a mesma coisa. Ensinar algo que você ainda não domina fica genérico e pode passar insegurança.</p>
+    <p>Prefira contar <b>a sua experiência</b>:</p>
+    <ul class="itens">
+      <li>O equipamento que você usa e que fez diferença.</li>
+      <li>A plataforma em que você mais fechou trabalho.</li>
+      <li>Os erros que você cometeu no começo.</li>
+      <li>A sua evolução: o primeiro vídeo e o de agora.</li>
+    </ul>`, postit: { t: "Ninguém tem a sua história. É ela que faz o seu perfil ser diferente!", cor: "rosa" } },
+
   { cls: "contracapa", html: `
     <p style="color:#fff;font-family:'Instrument Serif',serif;font-size:44px;line-height:1">Guia <em>UGC</em><br>do zero</p>
     <p style="color:#fff;margin-top:18px;opacity:.9">Luana Guimarães</p>` }
@@ -957,7 +1164,7 @@ function montar(m) {
     livro.appendChild(f); return f;
   });
   folhas.forEach((f, i) => { if (i < atual) f.classList.add("virada"); });
-  empilhar(); ligarCalc(); ligarTeste(); ligarLinks(); atualizar();
+  empilhar(); ligarCalc(); ligarTeste(); ligarPermuta(); ligarLinks(); atualizar();
 }
 function empilhar() { const n = folhas.length; folhas.forEach((f, i) => f.style.zIndex = f.classList.contains("virada") ? i + 1 : n - i + 1); }
 function ir(alvo) {
@@ -1060,8 +1267,19 @@ document.getElementById("tutProx").onclick = () => { if (tutPasso < tutAtual.pas
 document.getElementById("tutAnt").onclick = () => { if (tutPasso > 0) { tutPasso--; mostrarPasso(); } };
 document.getElementById("tutFechar").onclick = () => document.getElementById("tut").classList.remove("aberto");
 document.getElementById("tut").addEventListener("click", e => { if (e.target.id === "tut") e.currentTarget.classList.remove("aberto"); });
+function ligarPermuta() {
+  const box = document.getElementById("testePermuta"); if (!box) return;
+  const res = document.getElementById("resPermuta");
+  box.addEventListener("change", () => {
+    const v = [...box.querySelectorAll("input:checked")].map(i => i.value);
+    if (!v.length) { res.textContent = "Marque as opções para ver o resultado."; return; }
+    if (v.includes("portfolio") && v.includes("uso")) res.innerHTML = "<b>Vale a pena!</b><br>Essa permuta ajuda a construir o seu portfólio.";
+    else if (v.includes("uso") && v.includes("compraria") && v.includes("valor")) res.innerHTML = "<b>Pode fazer sentido.</b><br>Você quer o produto e ele compensa o seu tempo.";
+    else res.innerHTML = "<b>Talvez não seja para você agora.</b><br>Ofereça os seus pacotes pagos.";
+  });
+}
 function ligarLinks() {
-  document.querySelectorAll("[data-copiar]").forEach(b => b.onclick = e => { e.stopPropagation(); const t = document.getElementById(b.dataset.copiar).innerText; const ok = () => { b.textContent = "Copiado!"; setTimeout(() => b.textContent = "Copiar esse exemplo", 1800); }; try { navigator.clipboard.writeText(t).then(ok, () => {}); } catch (err) {} });
+  document.querySelectorAll("[data-copiar]").forEach(b => b.onclick = e => { e.stopPropagation(); const t = document.getElementById(b.dataset.copiar).innerText; const orig = b.dataset.orig || (b.dataset.orig = b.textContent); const ok = () => { b.textContent = "Copiado!"; setTimeout(() => b.textContent = orig, 1800); }; try { navigator.clipboard.writeText(t).then(ok, () => {}); } catch (err) {} });
   document.querySelectorAll("[data-tutorial]").forEach(b => b.onclick = e => { e.stopPropagation(); abrirTutorial(b.dataset.tutorial); });
   document.querySelectorAll("[data-ir]").forEach(b => b.onclick = e => { e.stopPropagation(); irPagina(PAG_DO_ID[b.dataset.ir]); });
   document.querySelectorAll(".sumario li[data-pag]").forEach(li => li.onclick = e => { e.stopPropagation(); irPagina(+li.dataset.pag); });
