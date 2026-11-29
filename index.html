@@ -195,7 +195,20 @@
   .marcas a span{color:var(--rosa);font-weight:900}
   .marcas a:hover{background:var(--rosa-bg);color:var(--rosa-esc)}
   .teste.uma{grid-template-columns:1fr}
-  .prompt{white-space:pre-line}  .verde-t{color:#3F6B45!important}
+  .prompt{white-space:pre-line}  .semana{margin-top:10px;border-radius:16px;padding:11px 13px;background:#F7F2F4;display:grid;gap:5px}
+  .semana b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa-esc)}
+  .semana label{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;cursor:pointer}
+  .semana input{accent-color:var(--rosa);width:17px;height:17px;flex:none}
+  .progresso{margin-top:14px;height:12px;border-radius:999px;background:#F4EFF1;overflow:hidden}
+  .progresso div{height:100%;width:0;background:var(--grad);transition:width .4s}
+  .apps{display:grid;gap:8px;margin-top:8px}
+  .apps div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;border-radius:14px;padding:10px 12px;background:#F7F2F4}
+  .apps b{font-size:14px}
+  .apps span{grid-column:1;font-size:12.5px;color:var(--suave);line-height:1.4}
+  .apps .lk{grid-column:2;grid-row:1/3}
+  .glossario{margin-top:6px}
+  .glossario dt{font-weight:800;font-size:14px;color:var(--rosa-esc);margin-top:8px}
+  .glossario dd{margin:1px 0 0;font-size:13px;line-height:1.45;color:#4A4447}  .verde-t{color:#3F6B45!important}
   .plat{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;padding:8px 12px;margin-top:6px;border-radius:14px;background:#F7F2F4;font-size:13px}
   .plat b{font-size:14px}
   .plat span{color:var(--suave)}
@@ -1120,6 +1133,106 @@ Fico à disposição para uma conversa!
       <li>A sua evolução: o primeiro vídeo e o de agora.</li>
     </ul>`, postit: { t: "Ninguém tem a sua história. É ela que faz o seu perfil ser diferente!", cor: "rosa" } },
 
+  // ---------------- 19. Primeiros 30 dias
+  { id: "30-dias", html: `
+    <div class="cap">Primeiros 30 dias</div>
+    <h2>O seu plano do <em>primeiro mês</em></h2>
+    <p>Marque cada tarefa quando concluir. O guia guarda o seu progresso neste aparelho.</p>
+    <div class="semana"><b>Semana 1 · Base</b>
+      <label><input type="checkbox" data-tarefa="s1a">Escolher os seus 3 nichos</label>
+      <label><input type="checkbox" data-tarefa="s1b">Criar ou ajustar o Instagram e a bio</label>
+      <label><input type="checkbox" data-tarefa="s1c">Separar os produtos que você tem em casa</label>
+    </div>
+    <div class="semana"><b>Semana 2 · Gravação</b>
+      <label><input type="checkbox" data-tarefa="s2a">Gravar os 3 vídeos do primeiro nicho</label>
+      <label><input type="checkbox" data-tarefa="s2b">Gravar os 3 vídeos do segundo nicho</label>
+      <label><input type="checkbox" data-tarefa="s2c">Tirar as fotos do portfólio</label>
+    </div>` },
+  { html: `
+    <div class="cap">Primeiros 30 dias</div>
+    <h2>Mãos <em>à obra</em></h2>
+    <div class="semana"><b>Semana 3 · Portfólio</b>
+      <label><input type="checkbox" data-tarefa="s3a">Gravar os 3 vídeos do terceiro nicho</label>
+      <label><input type="checkbox" data-tarefa="s3b">Montar o portfólio com vídeos, fotos e diferenciais</label>
+      <label><input type="checkbox" data-tarefa="s3c">Abrir o MEI</label>
+    </div>
+    <div class="semana"><b>Semana 4 · Primeiros contatos</b>
+      <label><input type="checkbox" data-tarefa="s4a">Se cadastrar em 3 plataformas</label>
+      <label><input type="checkbox" data-tarefa="s4b">Se inscrever em 5 campanhas ou permutas</label>
+      <label><input type="checkbox" data-tarefa="s4c">Mandar mensagem para 10 marcas</label>
+    </div>
+    <div class="progresso"><div id="barraProgresso"></div></div>
+    <p class="aviso" id="txtProgresso">0 de 12 tarefas concluídas</p>`,
+    postit: { t: "Não precisa fazer tudo perfeito. Precisa fazer! Um passinho por dia.", cor: "rosa" } },
+  { html: `
+    <div class="cap">Primeiros 30 dias</div>
+    <h2>Erros que <em>atrasam</em> o começo</h2>
+    <ul class="itens">
+      <li><b>Esperar ter equipamento caro</b> para começar. O celular resolve.</li>
+      <li><b>Misturar marcas diferentes</b> no mesmo vídeo.</li>
+      <li><b>Copiar o roteiro do ChatGPT</b> sem colocar o seu jeito de falar.</li>
+      <li><b>Cobrar muito pouco</b> para "conseguir o primeiro trabalho".</li>
+      <li><b>Não combinar o uso em anúncio</b> por escrito.</li>
+      <li><b>Mandar a mesma mensagem genérica</b> para todas as marcas.</li>
+      <li><b>Desistir depois dos primeiros "nãos".</b> Faz parte do processo.</li>
+    </ul>` },
+
+  // ---------------- 20. Apps para creators
+  { id: "apps", html: `
+    <div class="cap">Apps para creators</div>
+    <h2>Os apps que <em>facilitam</em></h2>
+    <div class="apps">
+      <div><b>CapCut</b><span>Edição de vídeo, legendas automáticas e efeitos.</span><a class="lk" href="https://www.capcut.com/" target="_blank" rel="noopener">Abrir</a></div>
+      <div><b>Canva</b><span>Portfólio, capas, artes e carrosséis.</span><a class="lk" href="https://www.canva.com/" target="_blank" rel="noopener">Abrir</a></div>
+      <div><b>Adobe Podcast</b><span>Deixa a voz limpa, sem eco e sem barulho.</span><a class="lk" href="https://podcast.adobe.com/enhance" target="_blank" rel="noopener">Abrir</a></div>
+      <div><b>ChatGPT</b><span>Ajuda com ideias, ganchos e roteiros.</span><a class="lk" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir</a></div>
+    </div>
+    <div class="links"><button class="lk escuro" data-tutorial="adobe">Tutorial do Adobe Podcast</button></div>` },
+  { html: `
+    <div class="cap">Apps para creators</div>
+    <h2>Para se <em>organizar</em></h2>
+    <div class="apps">
+      <div><b>Pinterest</b><span>Referências de cenário, luz e enquadramento.</span><a class="lk" href="https://br.pinterest.com/" target="_blank" rel="noopener">Abrir</a></div>
+      <div><b>Google Planilhas</b><span>Controle de marcas, contatos, prazos e pagamentos.</span><a class="lk" href="https://docs.google.com/spreadsheets/" target="_blank" rel="noopener">Abrir</a></div>
+      <div><b>Google Agenda</b><span>Datas de gravação e de entrega de cada trabalho.</span><a class="lk" href="https://calendar.google.com/" target="_blank" rel="noopener">Abrir</a></div>
+      <div><b>App MEI</b><span>Pagar o DAS e acompanhar o seu CNPJ.</span><a class="lk" href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor" target="_blank" rel="noopener">Abrir</a></div>
+    </div>` },
+
+  // ---------------- 21. Glossário
+  { id: "glossario", html: `
+    <div class="cap">Glossário</div>
+    <h2>Palavras do <em>mundo UGC</em></h2>
+    <dl class="glossario">
+      <dt>Briefing</dt><dd>O documento com o que a marca quer no vídeo.</dd>
+      <dt>CTA</dt><dd>A chamada para ação do final: "corre testar", "link aqui".</dd>
+      <dt>Direito de uso</dt><dd>Por quanto tempo e onde a marca pode usar o vídeo.</dd>
+      <dt>Exclusividade</dt><dd>Período sem gravar para marcas concorrentes.</dd>
+      <dt>Gancho</dt><dd>Os primeiros segundos, que fazem a pessoa parar de rolar.</dd>
+      <dt>Imagens de apoio</dt><dd>Cenas extras do produto que deixam o vídeo dinâmico.</dd>
+      <dt>Nicho</dt><dd>A área dos produtos com que você trabalha.</dd>
+      <dt>Permuta</dt><dd>Quando a marca paga com o produto, e não com dinheiro.</dd>
+    </dl>` },
+  { html: `
+    <div class="cap">Glossário</div>
+    <h2>Mais <em>palavras</em></h2>
+    <dl class="glossario">
+      <dt>Portfólio</dt><dd>A sua vitrine com vídeos, fotos, diferenciais e contato.</dd>
+      <dt>POV</dt><dd>"Ponto de vista": a câmera mostra o olhar de quem assiste.</dd>
+      <dt>Roteiro</dt><dd>O passo a passo do que você vai falar e mostrar.</dd>
+      <dt>Seeding</dt><dd>Quando a marca envia produtos para creators testarem.</dd>
+      <dt>UGC</dt><dd>Conteúdo gerado pelo usuário: vídeos com cara de gente de verdade.</dd>
+      <dt>Vídeo bruto</dt><dd>Os arquivos originais, sem edição.</dd>
+      <dt>Whitelisting</dt><dd>Quando a marca anuncia usando o seu perfil como se fosse você postando.</dd>
+    </dl>` },
+  { html: `
+    <div class="cap">Até logo</div>
+    <h2>Agora é com <em>você!</em></h2>
+    <p>Você chegou ao fim do guia, e isso já mostra o quanto quer fazer acontecer.</p>
+    <p>Volte aqui sempre que precisar. Grave o primeiro vídeo, monte o portfólio, mande a primeira mensagem. Cada passinho conta.</p>
+    <p>E se quiser um portfólio com a sua cara para começar com o pé direito, eu vou amar te ajudar. 💕</p>
+    <div class="links" style="margin-top:14px"><a class="lk grande escuro" href="https://wa.me/5511963604439?text=Oi%2C%20Luana!%20Terminei%20o%20Guia%20UGC%20e%20quero%20o%20meu%20portf%C3%B3lio." target="_blank" rel="noopener">Falar com a Lu</a></div>
+    <p class="assinatura">Com carinho, Lu</p>` },
+
   { cls: "contracapa", html: `
     <p style="color:#fff;font-family:'Instrument Serif',serif;font-size:44px;line-height:1">Guia <em>UGC</em><br>do zero</p>
     <p style="color:#fff;margin-top:18px;opacity:.9">Luana Guimarães</p>` }
@@ -1164,7 +1277,7 @@ function montar(m) {
     livro.appendChild(f); return f;
   });
   folhas.forEach((f, i) => { if (i < atual) f.classList.add("virada"); });
-  empilhar(); ligarCalc(); ligarTeste(); ligarPermuta(); ligarLinks(); atualizar();
+  empilhar(); ligarCalc(); ligarTeste(); ligarPermuta(); ligarTarefas(); ligarLinks(); atualizar();
 }
 function empilhar() { const n = folhas.length; folhas.forEach((f, i) => f.style.zIndex = f.classList.contains("virada") ? i + 1 : n - i + 1); }
 function ir(alvo) {
@@ -1277,6 +1390,18 @@ function ligarPermuta() {
     else if (v.includes("uso") && v.includes("compraria") && v.includes("valor")) res.innerHTML = "<b>Pode fazer sentido.</b><br>Você quer o produto e ele compensa o seu tempo.";
     else res.innerHTML = "<b>Talvez não seja para você agora.</b><br>Ofereça os seus pacotes pagos.";
   });
+}
+function ligarTarefas() {
+  const caixas = document.querySelectorAll("[data-tarefa]"); if (!caixas.length) return;
+  let salvo = {}; try { salvo = JSON.parse(localStorage.getItem("ebook-tarefas") || "{}"); } catch (e) {}
+  const atualizarBarra = () => {
+    const feitas = Object.values(salvo).filter(Boolean).length, total = new Set([...caixas].map(c => c.dataset.tarefa)).size;
+    const b = document.getElementById("barraProgresso"), t = document.getElementById("txtProgresso");
+    if (b) b.style.width = (feitas / total * 100) + "%";
+    if (t) t.textContent = feitas === total ? "Primeiro mês concluído! 🎉" : `${feitas} de ${total} tarefas concluídas`;
+  };
+  caixas.forEach(c => { c.checked = !!salvo[c.dataset.tarefa]; c.addEventListener("change", () => { salvo[c.dataset.tarefa] = c.checked; try { localStorage.setItem("ebook-tarefas", JSON.stringify(salvo)); } catch (e) {} atualizarBarra(); }); });
+  atualizarBarra();
 }
 function ligarLinks() {
   document.querySelectorAll("[data-copiar]").forEach(b => b.onclick = e => { e.stopPropagation(); const t = document.getElementById(b.dataset.copiar).innerText; const orig = b.dataset.orig || (b.dataset.orig = b.textContent); const ok = () => { b.textContent = "Copiado!"; setTimeout(() => b.textContent = orig, 1800); }; try { navigator.clipboard.writeText(t).then(ok, () => {}); } catch (err) {} });
