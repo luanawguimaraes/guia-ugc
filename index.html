@@ -251,7 +251,7 @@
   .formatos-lista button{border:1.5px solid #EED3DE;background:#fff;border-radius:14px;padding:10px 12px;text-align:left;font:800 13.5px Mulish,sans-serif;color:var(--tinta);cursor:pointer}
   .formatos-lista button:hover{border-color:var(--rosa);color:var(--rosa-esc)}
   .fmt p{font-size:13px;line-height:1.5} .fmt h2{font-size:42px;margin:10px 0 10px} .fmt .passos.compacto li{padding:5px 0 5px 40px}
-  .fala{margin-top:8px;border-radius:14px;padding:10px 12px;background:#FFF6D6;font-size:13px;line-height:1.45;color:#5A4A22}
+  .email-ex{margin-top:8px;border-radius:14px;background:#fff;border:1.5px solid #EED3DE;padding:11px 13px;font-size:12.5px;line-height:1.45;max-height:285px;overflow-y:auto;overscroll-behavior:contain} .email-ex p{margin:0 0 8px} .email-ex .et{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--rosa);border-radius:99px;padding:2px 8px;margin:0 6px 2px 0}border-radius:14px;padding:10px 12px;background:#FFF6D6;font-size:13px;line-height:1.45;color:#5A4A22}
   .fala > b:first-child{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
   .celulares.mini{gap:12px;margin-top:10px}
   .celulares.mini .cel{width:86px;height:128px;border-radius:18px;border-width:4px;padding:8px}
@@ -1239,7 +1239,21 @@ Antes de entregar, revise: o gancho fala com quem assiste e promete um benefíci
       <li><b>Escreva do seu jeito,</b> sem cara de ChatGPT, no tom da marca.</li>
       <li><b>Feche com uma pergunta</b> que convida para conversar.</li>
     </ul>
-    <div class="links"><a class="lk" href="https://www.tiktok.com/@itchallo/video/7663080616430144786" target="_blank" rel="noopener">Ver um exemplo real no TikTok</a></div>` },
+    <p style="margin-top:10px">Na próxima página tem um exemplo pronto, com cada parte explicada.</p>` },
+  { html: `
+    <div class="cap">Como abordar marcas · E-mail</div>
+    <h2>Um e-mail que <em>funciona</em></h2>
+    <p>Exemplo com cada parte explicada (role a caixa para ler tudo):</p>
+    <div class="email-ex">
+      <p><span class="et">1 · Assunto curioso</span><b>Uma ideia de vídeo que o seu público vai salvar</b></p>
+      <p><span class="et">2 · Conexão real</span>Oi, equipe [Marca]! Sou a Ana, creator UGC de skincare. Uso o sérum de vocês há 2 meses e ele virou o primeiro passo da minha rotina da noite.</p>
+      <p><span class="et">3 · Ideia de vídeo</span>Pensei em um vídeo "3 erros que eu cometia antes de usar sérum", com o produto entrando como a solução.</p>
+      <p><span class="et">4 · Prova</span>Um vídeo meu nesse formato passou de 80 mil visualizações: [link].</p>
+      <p><span class="et">5 · Para quem</span>Falo com mulheres de 25 a 35 anos, de pele oleosa, que querem uma rotina simples.</p>
+      <p><span class="et">6 · Portfólio</span>Meu portfólio vai em anexo e também neste link: [link].</p>
+      <p style="margin:0"><span class="et">7 · Pergunta final</span>Bora tirar essa ideia do papel? Posso mandar um roteiro ainda esta semana.<br>Ana · (00) 00000-0000</p>
+    </div>
+    <p class="aviso" style="margin-top:8px">Escreva do seu jeito e no tom da marca. Um toque de humor ou personalidade ajuda o e-mail a ser lembrado.</p>` },
   { html: `
     <div class="cap">Como abordar marcas · E-mail</div>
     <h2>Modelo de <em>e-mail</em></h2>
@@ -1250,7 +1264,7 @@ Olá, equipe [marca]!
 
 Sou a [seu nome], creator UGC de [nicho]. Uso o [produto] há [tempo] e acho que ele tem tudo a ver com [o que você e a marca têm em comum].
 
-Tenho uma ideia de vídeo para vocês: [ideia em 1 ou 2 frases, ex.: um problema e solução mostrando como ele resolveu X na minha rotina]. Gravei um exemplo: [link do vídeo].
+Tenho uma ideia de vídeo para vocês: [ideia em 1 ou 2 frases, ex.: um problema e solução mostrando como ele resolveu X na minha rotina]. Um vídeo meu nesse formato teve [resultado]: [link do vídeo].
 
 Meu portfólio: [link] (também vai em anexo). Faço vídeos para orgânico e anúncios.
 
@@ -1458,7 +1472,7 @@ function montar(m) {
     const face = (p, lado) => `<div class="face ${lado}"><div class="pag ${p && p.cls || ""}">${p ? p.html : ""}</div><div class="sombra-folha"></div></div>`;
     f.innerHTML = face(a, "frente") + face(b, "verso");
     f.addEventListener("click", e => {
-      if (e.target.closest("input,select,label,a,button,.sumario li,.prompt")) return;
+      if (e.target.closest("input,select,label,a,button,.sumario li,.prompt,.email-ex")) return;
       f.classList.contains("virada") ? voltar() : avancar();
     });
     livro.appendChild(f); return f;
