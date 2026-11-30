@@ -447,7 +447,7 @@ const MARCAS_PERMUTA = [
   ["Dafiti", "https://m.dafiti.com.br/fashion-creators/"],
   ["Dermage", "https://dermage.pilea.app/afiliados"],
   ["Fita Up", "https://fitaup.pilea.app/afiliados"],
-  ["Gocase", "https://docs.google.com/forms/d/e/1FAIpQLSdzXJL9hQ7AExEpK3z9bVfzCoK2lUorsIKZwEm-HtYF7m0ABxQ/viewform"],
+  ["Gocase", "https://gocreators.gogroup.com.br/embaixador-gogroup/gocase"],
   ["Guava Skin", "https://guavaskin.pilea.app/influencers"],
   ["Gummy", "https://gummy.pilea.app/influencers"],
   ["Hidratei", "https://parcerias.hidratei.com.br/hidratei-loja/register"],
@@ -456,6 +456,7 @@ const MARCAS_PERMUTA = [
   ["Kokeshi", "https://inbazz.com.br/kokeshi"],
   ["Kouda", "https://kouda.pilea.app/afiliados"],
   ["Lavie Sports", "https://laviesports.pilea.app/afiliados"],
+  ["L'Oréalistar (Grupo L'Oréal)", "https://br.lorealistar.com/"],
   ["Linus", "https://linus.pilea.app/influencers"],
   ["Liquidz", "https://liquidz.pilea.app/afiliados"],
   ["Mash", "https://mash.pilea.app/afiliados"],
@@ -472,7 +473,7 @@ const MARCAS_PERMUTA = [
   ["Vizzela", "https://vizzela.pilea.app/afiliados"]
 ];
 // links que não abriram no teste ficam de fora até a Lu conferir
-const MARCAS_FORA = ["Beleza Brasileira", "Blessy", "Creamy", "Gocase", "Hidratei", "Oásis Semijoias"];
+const MARCAS_FORA = ["Beleza Brasileira", "Blessy", "Creamy", "Hidratei", "Oásis Semijoias"];
 MARCAS_PERMUTA.splice(0, MARCAS_PERMUTA.length, ...MARCAS_PERMUTA.filter(([n]) => !MARCAS_FORA.includes(n)));
 const PAGINAS_MARCAS = [];
 for (let i = 0; i < MARCAS_PERMUTA.length; i += 12) {
@@ -648,9 +649,10 @@ const PAGINAS = [
     <div class="cap">💎 Investindo · 1 de 4</div>
     <h2>Plataformas que <em>trazem as marcas</em></h2>
     <p>Algumas plataformas cobram mensalidade ou curso. Em troca, <b>elas fazem a parte mais difícil</b>: vão atrás das marcas, fecham as parcerias e publicam as campanhas prontas.</p>
-    <p>O seu trabalho é se inscrever e escrever <b>por que a marca deveria escolher você</b>: o seu nicho, o seu estilo e os vídeos que combinam com ela.</p>
+    <p>O seu trabalho é se inscrever e mostrar <b>por que a marca deveria escolher você</b>.</p>
     <div class="plat"><b>Insight</b> <span>plataforma de UGC</span><div class="links"><a class="lk" href="https://www.instagram.com/ugcinsight/" target="_blank" rel="noopener">Instagram</a></div></div>
     <div class="plat"><b>Seu Influencer</b> <span>plataforma de UGC e creators</span><div class="links"><a class="lk" href="https://seuinfluencer.com/" target="_blank" rel="noopener">Site</a></div></div>
+    <div class="plat"><b>UGControl</b> <span>gestão para creators, com mensalidade</span><div class="links"><a class="lk" href="https://www.instagram.com/ugcontrole/" target="_blank" rel="noopener">Instagram</a><a class="lk" href="https://ugcontrol.com.br/" target="_blank" rel="noopener">Site</a></div></div>
     <p class="aviso">Os valores mudam com frequência. Confira o preço atual antes de assinar.</p>` },
   { html: `
     <div class="cap">💎 Investindo · 2 de 4</div>
@@ -1175,6 +1177,7 @@ Antes de entregar, revise: o gancho fala com quem assiste e promete um benefíci
     <h2>Para <em>acelerar</em></h2>
     <div class="plat"><b>Insight</b> <span>plataforma de UGC</span><div class="links"><a class="lk" href="https://www.instagram.com/ugcinsight/" target="_blank" rel="noopener">Instagram</a></div></div>
     <div class="plat"><b>Seu Influencer</b> <span>plataforma de UGC e creators</span><div class="links"><a class="lk" href="https://seuinfluencer.com/" target="_blank" rel="noopener">Site</a></div></div>
+    <div class="plat"><b>UGControl</b> <span>gestão para creators, com mensalidade</span><div class="links"><a class="lk" href="https://www.instagram.com/ugcontrole/" target="_blank" rel="noopener">Instagram</a><a class="lk" href="https://ugcontrol.com.br/" target="_blank" rel="noopener">Site</a></div></div>
     <p style="margin-top:12px">Elas cobram mensalidade ou curso e, em troca, trazem mais campanhas e orientação.</p>
     <div class="caixa-dica"><b>Antes de assinar,</b> confira o preço atual, o que está incluso e se dá para cancelar quando quiser.</div>` },
   { html: `
