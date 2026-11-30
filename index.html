@@ -209,7 +209,14 @@
   .apps .lk{grid-column:2;grid-row:1/3}
   .glossario{margin-top:6px}
   .glossario dt{font-weight:800;font-size:14px;color:var(--rosa-esc);margin-top:8px}
-  .glossario dd{margin:1px 0 0;font-size:13px;line-height:1.45;color:#4A4447}  .verde-t{color:#3F6B45!important}
+  .glossario dd{margin:1px 0 0;font-size:13px;line-height:1.45;color:#4A4447}  .cat-caixa{width:min(520px,100%)!important}
+  .cat-sub{font-size:13px;color:var(--suave);margin:2px 0 6px}
+  .cat-grupo{margin-top:14px}
+  .cat-grupo h5{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--rosa);margin:0 0 4px}
+  .cat-item{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 8px;border-radius:10px;font:600 13px/1.4 Mulish,sans-serif;color:var(--suave)}
+  .cat-item b{color:var(--tinta);font-weight:800;margin-right:4px}
+  .cat-item.pri{background:var(--rosa-bg);cursor:pointer;margin-top:3px}
+  .cat-item.pri b{color:var(--rosa-esc)}  .verde-t{color:#3F6B45!important}
   .plat{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;padding:8px 12px;margin-top:6px;border-radius:14px;background:#F7F2F4;font-size:13px}
   .plat b{font-size:14px}
   .plat span{color:var(--suave)}
@@ -269,7 +276,13 @@
   <div class="texto" id="tutTexto"></div>
   <div class="nav"><button class="ant" id="tutAnt">Voltar</button><button class="prox" id="tutProx">Próximo</button></div>
 </div></div>
-<div class="dica-inicial" id="dica">clique na capa para abrir ✨</div>
+<div class="tut" id="cat" role="dialog" aria-modal="true" aria-label="Catálogo de formatos"><div class="caixa cat-caixa">
+  <button class="x" id="catFechar" aria-label="Fechar catálogo">×</button>
+  <div class="contador">Catálogo</div>
+  <h4>Os 34 formatos UGC</h4>
+  <p class="cat-sub">Os marcados com ⭐ são os prioritários, que têm página no guia. Toque neles para ir até a página.</p>
+  <div id="catLista"></div>
+</div></div><div class="dica-inicial" id="dica">clique na capa para abrir ✨</div>
 <div class="palco"><div class="escala" id="escala">
   <div class="livro fechado" id="livro"></div>
 </div></div>
@@ -342,30 +355,45 @@ const NOME_CURTO = { "boas-vindas": "Início", "plataformas": "Agências" };
 
 // formatos de vídeo: uma página para cada (estrutura, exemplo de fala e 2 vídeos de exemplo)
 const FORMATOS = [
-  { id: "f-review", t: "Review", d: "A sua opinião sincera sobre um produto: o que você achou, o que sentiu usando e para quem indica.",
-    p: ["Gancho com a primeira impressão", "Mostre o produto e a embalagem", "Use na frente da câmera e conte o que sentiu", "Diga para quem você indica"],
-    f: "\"Usei esse hidratante por 7 dias e vou ser bem sincera com vocês...\"", postit: "Review sincero vende mais que review perfeito. Fale do jeito que você falaria para uma amiga!" },
   { id: "f-problema", t: "Problema e solução", d: "Você apresenta uma dor real e mostra o produto resolvendo. É o formato mais fácil para começar e um dos que mais vendem.",
     p: ["Gancho com o problema", "Apresente o produto", "Mostre o resultado", "Chamada para ação"],
     f: "\"Meu cabelo vivia arrepiado depois da chapinha, até eu encontrar isso aqui.\"", postit: "Comece por esse formato: é o mais fácil de roteirizar e um dos que mais vendem!" },
+  { id: "f-review", t: "Review", d: "A sua opinião sincera sobre um produto: o que você achou, o que sentiu usando e para quem indica.",
+    p: ["Gancho com a primeira impressão", "Mostre o produto e a embalagem", "Use na frente da câmera e conte o que sentiu", "Diga para quem você indica"],
+    f: "\"Usei esse hidratante por 7 dias e vou ser bem sincera com vocês...\"", postit: "Review sincero vende mais que review perfeito. Fale do jeito que você falaria para uma amiga!" },
+  { id: "f-unboxing", t: "Unboxing", d: "Você abre a embalagem na frente da câmera, mostra o que veio dentro e os detalhes do produto.",
+    p: ["Mostre a caixa fechada e crie curiosidade", "Abra com calma, mostrando os detalhes", "Reaja de verdade", "Teste rapidinho"],
+    f: "\"Chegou! Vem abrir comigo, que eu estou muito curiosa.\"" },
+  { id: "f-demo", t: "Demonstração", d: "Mostra o produto funcionando na prática, para a pessoa ver que ele cumpre o que promete.",
+    p: ["Mostre o produto e para que ele serve", "Use de verdade, na frente da câmera", "Destaque o detalhe que mais impressiona", "Mostre o resultado"],
+    f: "\"Olha como esse mop limpa o chão inteiro em uma passada só.\"" },
+  { id: "f-tutorial", t: "Tutorial", d: "Ensina o passo a passo de como usar o produto, de um jeito simples de acompanhar.",
+    p: ["Diga o que você vai ensinar", "Mostre cada passo de perto", "Dê uma dica que pouca gente sabe", "Mostre o resultado final"],
+    f: "\"Você está usando o sérum errado. Vem que eu te mostro como aplicar.\"" },
   { id: "f-antes", t: "Antes e depois", d: "Mostra a transformação: como estava e como ficou depois de usar o produto.",
     p: ["Mostre o \"antes\" logo no começo", "Use ou aplique o produto", "Revele o \"depois\" com a mesma luz e ângulo", "Diga o que fez a diferença"],
     f: "\"Olha como estava a minha pele há um mês... e olha agora.\"" },
-  { id: "f-story", t: "Storytelling", d: "Você conta uma história real, e o produto aparece de forma natural no meio dela.",
-    p: ["Comece com uma situação que prende", "Mostre o conflito ou a dificuldade", "O produto entra como parte da solução", "Feche com o resultado ou a lição"],
-    f: "\"Eu quase cancelei a minha viagem por causa disso...\"" },
-  { id: "f-tutorial", t: "Tutorial de uso", d: "Ensina a usar o produto, passo a passo, mostrando tudo de perto.",
-    p: ["Diga o que você vai ensinar", "Mostre cada passo de perto", "Dê uma dica que pouca gente sabe", "Mostre o resultado final"],
-    f: "\"Você está usando o sérum errado. Vem que eu te mostro como aplicar.\"" },
-  { id: "f-unboxing", t: "Unboxing", d: "Abrir a embalagem na frente da câmera e mostrar a primeira reação.",
-    p: ["Mostre a caixa fechada e crie curiosidade", "Abra com calma, mostrando os detalhes", "Reaja de verdade", "Teste rapidinho"],
-    f: "\"Chegou! Vem abrir comigo, que eu estou muito curiosa.\"" },
-  { id: "f-grwm", t: "Arrume-se comigo", d: "Você se arruma enquanto conversa com a câmera e usa os produtos no processo.",
+  { id: "f-primeira", t: "Primeira impressão", d: "Você testa o produto pela primeira vez, na frente da câmera, e mostra a sua reação real.",
+    p: ["Conte que é a primeira vez", "Abra e teste na hora", "Reaja com sinceridade", "Dê a sua primeira opinião"],
+    f: "\"Nunca usei essa base. Vamos testar juntas?\"" },
+  { id: "f-depoimento", t: "Depoimento", d: "Você conta a sua experiência depois de usar o produto por um tempo e como ele te ajudou.",
+    p: ["Diga há quanto tempo você usa", "Conte qual era a sua necessidade", "Mostre o que mudou", "Indique para quem tem a mesma necessidade"],
+    f: "\"Uso esse sérum há 30 dias e preciso contar o que aconteceu com a minha pele.\"" },
+  { id: "f-grwm", t: "Arrume-se comigo", d: "GRWM (Get Ready With Me): você se arruma enquanto conversa com a câmera e usa os produtos no processo.",
     p: ["Conte para onde você vai", "Use os produtos em ordem", "Converse como se fosse com uma amiga", "Mostre o resultado final"],
     f: "\"Arrume-se comigo para um jantar usando só produtos da marca X.\"" },
-  { id: "f-motivos", t: "3 motivos", d: "Uma lista rápida de motivos para usar o produto. Funciona muito bem em vídeos curtos.",
-    p: ["Gancho com o número", "Motivo 1, com imagem", "Motivo 2", "Motivo 3 e chamada para ação"],
-    f: "\"3 motivos para eu não largar esse protetor solar.\"" }
+  { id: "f-tryon", t: "Provador", d: "Try-on haul: você experimenta roupas ou acessórios e mostra como ficam no corpo.",
+    p: ["Mostre as peças antes de vestir", "Vista uma de cada vez", "Mostre tecido, detalhes e caimento", "Diga o tamanho e como combinar"],
+    f: "\"Comprei 4 looks da marca X. Vem provar comigo!\"" }
+];
+
+// catálogo completo (abre numa janela); ⭐ = prioritários, que têm página própria no livro
+const CATALOGO = [
+  ["Apresentação do produto", [["⭐ Unboxing", "Abre a embalagem e mostra o que veio dentro."], ["⭐ Review", "A sua opinião sobre o produto."], ["⭐ Demonstração", "O produto funcionando na prática."], ["⭐ Tutorial", "O passo a passo de como usar."], ["⭐ Antes e depois", "A transformação depois do uso."], ["Comparação", "Dois produtos, ou com e sem a solução."], ["⭐ Primeira impressão", "A reação ao testar pela primeira vez."]]],
+  ["Narrativa e conexão", [["Storytelling", "Uma história pessoal com o produto no meio."], ["Falando para a câmera", "Conversa direta com quem assiste (veja Estilos)."], ["POV", "A cena pelo olhar de quem vive a situação."], ["⭐ Arrume-se comigo", "Você se arruma e usa os produtos."], ["Um dia na minha vida", "O produto aparece na sua rotina."], ["⭐ Depoimento", "Como o produto te ajudou."], ["Vlog com produto", "Parte do seu dia, com o produto nas cenas."]]],
+  ["Persuasão e venda", [["⭐ Problema e solução", "Uma dor real e o produto resolvendo."], ["Lista", "\"3 motivos para conhecer esse produto\"."], ["Tela verde", "Você fala na frente de uma imagem ou comentário."], ["Resposta a comentário", "Uma dúvida vira o ponto de partida."], ["Estilo podcast", "Como se fosse uma conversa num podcast."], ["Reação", "A sua reação a um produto ou situação."], ["Encenação", "Uma cena curta mostrando o problema ou o uso."], ["Oferta direta", "Benefícios, diferenciais e chamada para comprar."]]],
+  ["Visuais e estéticos", [["ASMR", "Os sons reais do produto."], ["Cinematográfico", "Cenas bonitas de apoio (veja Estilos)."], ["Sem mostrar o rosto", "Só mãos, produto e cenas."], ["Flat lay", "O produto numa composição organizada."], ["Textura de perto", "Detalhes, acabamento e aplicação."], ["Vídeo satisfatório", "Movimentos que dá gosto de assistir."]]],
+  ["Moda, lifestyle e experiência", [["⭐ Provador", "Experimenta roupas e mostra no corpo."], ["Combinações", "Formas diferentes de usar uma peça."], ["Compre comigo", "Uma experiência de compra."], ["Experiência", "Sensações e momentos usando o produto ou serviço."], ["Receita", "Uma receita ou o uso de um alimento."], ["Produto na rotina", "Como ele entra no seu dia a dia."]]]
 ];
 const PAGINAS_FORMATOS = FORMATOS.map((x, i) => ({
   id: x.id, cls: "fmt", postit: x.postit ? { t: x.postit, cor: i % 2 ? "rosa" : "" } : undefined,
@@ -739,17 +767,20 @@ const PAGINAS = [
   { id: "formatos", html: `
     <div class="cap">Capítulo 5</div>
     <h2>Formatos de <em>vídeo</em></h2>
-    <p>Formato é a estrutura do vídeo. Toque em um para ver como fazer e os exemplos:</p>
+    <p>Formato é a estrutura do vídeo. Estes são os <b>10 mais usados</b>, os melhores para o primeiro portfólio. Toque em um para ver como fazer:</p>
     <div class="formatos-lista">
-      <button data-ir="f-review">⭐ Review</button>
       <button data-ir="f-problema" class="destaque">💡 Problema e solução<small>comece por aqui</small></button>
-      <button data-ir="f-antes">✨ Antes e depois</button>
-      <button data-ir="f-story">📖 Storytelling</button>
-      <button data-ir="f-tutorial">🎬 Tutorial de uso</button>
+      <button data-ir="f-review">⭐ Review</button>
       <button data-ir="f-unboxing">📦 Unboxing</button>
+      <button data-ir="f-demo">🧪 Demonstração</button>
+      <button data-ir="f-tutorial">🎬 Tutorial</button>
+      <button data-ir="f-antes">✨ Antes e depois</button>
+      <button data-ir="f-primeira">😮 Primeira impressão</button>
+      <button data-ir="f-depoimento">💬 Depoimento</button>
       <button data-ir="f-grwm">💄 Arrume-se comigo</button>
-      <button data-ir="f-motivos">🔢 3 motivos</button>
-    </div>` },
+      <button data-ir="f-tryon">👗 Provador</button>
+    </div>
+    <div class="links"><button class="lk escuro" data-catalogo>Ver todos os 34 formatos</button></div>` },
   ...PAGINAS_FORMATOS,
   // ---------------- 7. Estilos de gravação
   { id: "estilos", html: `
@@ -768,7 +799,7 @@ const PAGINAS = [
       <div><b>🤲 Mãos e produto</b>Close nas mãos usando o produto. Muito pedido em beleza e skincare.</div>
       <div><b>👀 POV</b>A câmera é o olhar de quem assiste: "POV: você achou o shampoo perfeito".</div>
       <div><b>📱 Vlog do dia a dia</b>O produto aparece na sua rotina, de forma natural.</div>
-      <div><b>🟩 Tela verde</b>Você na frente de um print do site, do app ou de um comentário.</div>
+      <div><b>🎞️ Cinematográfico</b>Cenas bonitas de apoio: detalhes do produto, ambiente, textura.</div>
       <div><b>🎧 ASMR</b>O foco é o som: abrir a embalagem, a textura, o spray.</div>
     </div>`, postit: { t: "Pelo menos um vídeo seu falando, sempre! É o que a marca mais olha.", cor: "rosa" } },
 
@@ -1431,8 +1462,14 @@ function ligarTarefas() {
   caixas.forEach(c => { c.checked = !!salvo[c.dataset.tarefa]; c.addEventListener("change", () => { salvo[c.dataset.tarefa] = c.checked; try { localStorage.setItem("ebook-tarefas", JSON.stringify(salvo)); } catch (e) {} atualizarBarra(); }); });
   atualizarBarra();
 }
+// catálogo dos 34 formatos
+const MAPA_FMT = { "⭐ Unboxing": "f-unboxing", "⭐ Review": "f-review", "⭐ Demonstração": "f-demo", "⭐ Tutorial": "f-tutorial", "⭐ Antes e depois": "f-antes", "⭐ Primeira impressão": "f-primeira", "⭐ Arrume-se comigo": "f-grwm", "⭐ Depoimento": "f-depoimento", "⭐ Problema e solução": "f-problema", "⭐ Provador": "f-tryon" };
+document.getElementById("catLista").innerHTML = CATALOGO.map(([g, itens]) => `<div class="cat-grupo"><h5>${g}</h5>${itens.map(([n, d]) => `<button class="cat-item${MAPA_FMT[n] ? " pri" : ""}" ${MAPA_FMT[n] ? `data-fmt="${MAPA_FMT[n]}"` : "disabled"}><b>${n}</b>${d}</button>`).join("")}</div>`).join("");
+document.querySelectorAll("[data-fmt]").forEach(b => b.onclick = () => { document.getElementById("cat").classList.remove("aberto"); irPagina(PAG_DO_ID[b.dataset.fmt]); });
+document.getElementById("catFechar").onclick = () => document.getElementById("cat").classList.remove("aberto");
+document.getElementById("cat").addEventListener("click", e => { if (e.target.id === "cat") e.currentTarget.classList.remove("aberto"); });
 function ligarLinks() {
-  document.querySelectorAll("[data-copiar]").forEach(b => b.onclick = e => { e.stopPropagation(); const t = document.getElementById(b.dataset.copiar).innerText; const orig = b.dataset.orig || (b.dataset.orig = b.textContent); const ok = () => { b.textContent = "Copiado!"; setTimeout(() => b.textContent = orig, 1800); }; try { navigator.clipboard.writeText(t).then(ok, () => {}); } catch (err) {} });
+  document.querySelectorAll("[data-catalogo]").forEach(b => b.onclick = e => { e.stopPropagation(); esconderPostit(); document.getElementById("cat").classList.add("aberto"); });  document.querySelectorAll("[data-copiar]").forEach(b => b.onclick = e => { e.stopPropagation(); const t = document.getElementById(b.dataset.copiar).innerText; const orig = b.dataset.orig || (b.dataset.orig = b.textContent); const ok = () => { b.textContent = "Copiado!"; setTimeout(() => b.textContent = orig, 1800); }; try { navigator.clipboard.writeText(t).then(ok, () => {}); } catch (err) {} });
   document.querySelectorAll("[data-tutorial]").forEach(b => b.onclick = e => { e.stopPropagation(); abrirTutorial(b.dataset.tutorial); });
   document.querySelectorAll("[data-ir]").forEach(b => b.onclick = e => { e.stopPropagation(); irPagina(PAG_DO_ID[b.dataset.ir]); });
   document.querySelectorAll(".sumario li[data-pag]").forEach(li => li.onclick = e => { e.stopPropagation(); irPagina(+li.dataset.pag); });
