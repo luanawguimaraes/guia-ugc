@@ -187,7 +187,7 @@
   .carta p{font-size:13.5px;line-height:1.6} .carta h2{font-size:42px}
   .assinatura{font-family:Caveat,cursive;font-size:30px!important;color:var(--rosa-esc)!important;text-align:right;margin-top:10px}
   .prompt{margin-top:8px;border-radius:14px;padding:12px 14px;background:#F7F2F4;font-size:12.5px;line-height:1.55;color:var(--tinta);border-left:0;font-style:italic}
-  .prompt+.lk{margin-top:8px}  .diferenciais{display:grid;gap:7px;margin-top:8px}
+  .prompt+.lk{margin-top:8px}  .prompt.longo{max-height:220px;overflow-y:auto;font-style:normal;font-size:12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}  .diferenciais{display:grid;gap:7px;margin-top:8px}
   .diferenciais div{border-radius:13px;padding:9px 12px;background:#F7F2F4;font-size:12.5px;line-height:1.45;color:var(--suave)}
   .diferenciais div b{display:block;font-size:13.5px;color:var(--tinta);margin-bottom:1px}
   .marcas{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
@@ -918,9 +918,56 @@ const PAGINAS = [
   { html: `
     <div class="cap">Capítulo 8 · ChatGPT</div>
     <h2>Roteiro com o ChatGPT, <em>do jeito certo</em></h2>
-    <p><b>Não peça para ele fazer do zero.</b> Conte coisas reais sobre você e sobre o produto. É isso que deixa o roteiro verdadeiro.</p>
-    <div class="prompt" id="prompt1">Quero gravar um vídeo UGC no formato problema e solução para o shampoo e o condicionador da Seda. Sobre mim: meu cabelo é danificado, faço muitas transformações durante o ano e essa linha está ajudando a recuperar os fios. Já vi resultado no brilho e na queda. Escreva um roteiro de até 40 segundos, com um gancho forte, do jeito que eu falaria com uma amiga.</div>
-    <button class="lk escuro" data-copiar="prompt1">Copiar esse exemplo</button>
+    <p><b>Não peça para ele fazer do zero.</b> Copie o modelo, cole no ChatGPT e troque tudo o que está entre <b>[colchetes]</b> por informações reais suas e do produto.</p>
+    <div class="prompt longo" id="prompt1">Você é roteirista especialista em vídeos UGC que geram identificação e vendas.
+
+Escreva um roteiro de vídeo UGC de até [tempo] segundos (máximo de [≈2,5 palavras por segundo — ex.: 100 palavras para 40s] faladas, frases curtas) para [Reels/TikTok/anúncio], no formato problema e solução, para [marca + nome do produto ou serviço].
+
+Público: [quem vai assistir e qual a dor ou desejo dessa pessoa — ex.: mães que trabalham fora e não têm tempo de cozinhar].
+
+Sobre mim: [qual era o seu problema ou necessidade antes do produto/serviço]. Uso há [tempo] e o resultado que eu percebi foi [resultados reais]. [Detalhe concreto: cheiro, textura, sensação, algo que mudou na sua rotina.]
+
+Gancho: crie 4 opções de gancho para os 3 primeiros segundos. O gancho NÃO pode ser egoísta (nada de "vem comigo", "olha o que eu comprei"). Ele precisa falar direto com a dor ou desejo de quem assiste e prometer um benefício claro para ela, para que queira ver até o final.
+Exemplo de gancho egoísta: "Arrume-se comigo montando 3 looks."
+Exemplo de gancho inteligente: "Venha montar 3 looks de rica gastando pouco."
+
+Tom: como se eu estivesse falando com uma amiga. Natural, leve e sem cara de propaganda.
+
+Estrutura: gancho → problema (contado como experiência minha, para gerar identificação) → solução (apresentação do produto/serviço) → quebra de objeção ([a principal dúvida do público — ex.: "será que funciona mesmo?", "vale o preço?", "dá trabalho?"]) → resultado → CTA para [ação: testar, comprar, clicar no link, agendar].
+
+Inclua: as falas divididas por tempo, indicações do que mostrar na câmera em cada parte e sugestão de texto na tela para quem assiste sem som.
+
+Evite: [restrições da marca — ex.: citar preços, prometer resultados exagerados, falar de concorrentes]. Fale dos resultados sempre como experiência pessoal.
+
+Antes de entregar, revise: o gancho fala com quem assiste e promete um benefício? O roteiro cabe no tempo pedido?</div>
+    <button class="lk escuro" data-copiar="prompt1">Copiar o modelo</button>`,
+    postit: { t: "Quanto mais coisas reais você contar, menos 'cara de robô' o roteiro vai ter." } },
+  { html: `
+    <div class="cap">Capítulo 8 · ChatGPT</div>
+    <h2>O modelo <em>preenchido</em></h2>
+    <p>Veja como fica com o shampoo e o condicionador da <b>Seda</b>. Só falta trocar o tempo de uso e o detalhe real:</p>
+    <div class="prompt longo" id="prompt2">Você é roteirista especialista em vídeos UGC que geram identificação e vendas.
+
+Escreva um roteiro de vídeo UGC de até 40 segundos (máximo de 100 palavras faladas, frases curtas) para Reels/TikTok, no formato problema e solução, para o shampoo e condicionador Seda Colágeno + Vitamina C – Regeneração Intensa.
+
+Público: meninas que descolorem, pintam e mudam o cabelo com frequência e sofrem com fios opacos, ressecados e caindo.
+
+Sobre mim: meu cabelo é danificado porque faço muitas transformações químicas e de cor durante o ano. Uso essa linha há [tempo] e percebi mais brilho e menos fios caindo no banho e na escova. [Detalhe real: cheiro, textura, algo que mudou na sua rotina.]
+
+Gancho: crie 4 opções de gancho para os 3 primeiros segundos. O gancho NÃO pode ser egoísta (nada de "vem comigo", "olha o que eu comprei"). Ele precisa falar direto com a dor de quem assiste e prometer um benefício claro para ela, para que queira ver até o final.
+Exemplo de gancho egoísta: "Arrume-se comigo montando 3 looks."
+Exemplo de gancho inteligente: "Venha montar 3 looks de rica gastando pouco."
+
+Tom: como se eu estivesse falando com uma amiga. Natural, leve e sem cara de propaganda.
+
+Estrutura: gancho → problema (contado como experiência minha, para gerar identificação) → solução (apresentação do produto) → quebra de objeção (ex.: "shampoo de mercado funciona?") → resultado → CTA convidando a pessoa a testar.
+
+Inclua: as falas divididas por tempo, indicações do que mostrar na câmera em cada parte e sugestão de texto na tela para quem assiste sem som.
+
+Evite: citar preços, prometer tratamento ou resultados exagerados (ex.: "acaba com a queda"). Fale dos resultados sempre como experiência pessoal.
+
+Antes de entregar, revise: o gancho fala com quem assiste e promete um benefício? O roteiro cabe em 40 segundos?</div>
+    <button class="lk escuro" data-copiar="prompt2">Copiar esse exemplo</button>
     <p style="margin-top:10px">Depois, <b>reescreva com as suas palavras</b>. Leia em voz alta: se não parece você falando, ajuste.</p>`,
     postit: { t: "Se o roteiro ficou com 'cara de robô', a marca percebe. Fale do seu jeito!" } },
   { html: `
@@ -1350,7 +1397,7 @@ function montar(m) {
     const face = (p, lado) => `<div class="face ${lado}"><div class="pag ${p && p.cls || ""}">${p ? p.html : ""}</div><div class="sombra-folha"></div></div>`;
     f.innerHTML = face(a, "frente") + face(b, "verso");
     f.addEventListener("click", e => {
-      if (e.target.closest("input,select,label,a,button,.sumario li")) return;
+      if (e.target.closest("input,select,label,a,button,.sumario li,.prompt")) return;
       f.classList.contains("virada") ? voltar() : avancar();
     });
     livro.appendChild(f); return f;
