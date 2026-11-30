@@ -1301,6 +1301,21 @@ Fico à disposição para uma conversa!
     <p style="color:#fff;font-family:'Instrument Serif',serif;font-size:44px;line-height:1">Guia <em>UGC</em><br>do zero</p>
     <p style="color:#fff;margin-top:18px;opacity:.9">Luana Guimarães</p>` }
 ];
+// capítulos desativados temporariamente: as páginas continuam no código, só não aparecem.
+// Para reativar, tire o id da lista (ex.: CAPS_OFF = []).
+const CAPS_OFF = ["gravar"];
+{
+  const idsCap = new Set(CAPITULOS.map(c => c.id));
+  const cortados = CAPS_OFF.map(id => CAPITULOS.findIndex(c => c.id === id)).filter(i => i >= 0);
+  let fora = false;
+  for (let i = 0; i < PAGINAS.length; i++) {
+    const p = PAGINAS[i];
+    if (p.id && idsCap.has(p.id)) fora = CAPS_OFF.includes(p.id);
+    if (fora) { PAGINAS.splice(i, 1); i--; continue; }
+    if (p.html) p.html = p.html.replace(/Capítulo (\d+)/g, (m, n) => `Capítulo ${n - cortados.filter(c => c < +n).length}`);
+  }
+  for (let i = CAPITULOS.length - 1; i >= 0; i--) if (CAPS_OFF.includes(CAPITULOS[i].id)) CAPITULOS.splice(i, 1);
+}
 // o livro precisa de um número par de páginas: se faltar uma, entra uma página de anotações antes da contracapa
 if (PAGINAS.length % 2) PAGINAS.splice(PAGINAS.length - 1, 0, { html: `<div class="cap">Anotações</div><h2>Suas <em>ideias</em></h2><p>Use este espaço para anotar ideias de vídeos, marcas e metas.</p>` });
 
