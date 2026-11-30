@@ -216,7 +216,13 @@
   .cat-item{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 8px;border-radius:10px;font:600 13px/1.4 Mulish,sans-serif;color:var(--suave)}
   .cat-item b{color:var(--tinta);font-weight:800;margin-right:4px}
   .cat-item.pri{background:var(--rosa-bg);cursor:pointer;margin-top:3px}
-  .cat-item.pri b{color:var(--rosa-esc)}  .verde-t{color:#3F6B45!important}
+  .cat-item.pri b{color:var(--rosa-esc)}  .cel.com-video{background-size:cover;background-position:center;cursor:pointer;padding:0;font:inherit}
+  .cel.com-video .play{margin:0;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+  .celulares.mini .cel.com-video{width:96px;height:150px}
+  .player{position:fixed;inset:0;z-index:950;background:rgba(20,10,14,.85);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .player.aberto{opacity:1;pointer-events:auto}
+  .player video{max-height:calc(100vh - 90px);max-width:100%;border-radius:22px;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .player .x{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top, 0px));width:42px;height:42px;border-radius:50%;border:0;background:#fff;font:700 22px Mulish,sans-serif;color:var(--tinta);cursor:pointer}  .verde-t{color:#3F6B45!important}
   .plat{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;padding:8px 12px;margin-top:6px;border-radius:14px;background:#F7F2F4;font-size:13px}
   .plat b{font-size:14px}
   .plat span{color:var(--suave)}
@@ -240,8 +246,8 @@
   .ideias div b{display:block;font-size:14px;color:var(--tinta);margin-bottom:2px}
   .ideias div.brilha{background:var(--rosa-bg);box-shadow:0 0 0 2px var(--rosa)}
   .resultado button{border:0;background:#fff;color:var(--rosa-esc);font:800 13px Mulish,sans-serif;border-radius:999px;padding:7px 12px;margin:6px 6px 0 0;cursor:pointer}
-  .formatos-lista{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-  .formatos-lista button{border:1.5px solid #EED3DE;background:#fff;border-radius:14px;padding:13px 12px;text-align:left;font:800 13.5px Mulish,sans-serif;color:var(--tinta);cursor:pointer}
+  .formatos-lista{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+  .formatos-lista button{border:1.5px solid #EED3DE;background:#fff;border-radius:14px;padding:10px 12px;text-align:left;font:800 13.5px Mulish,sans-serif;color:var(--tinta);cursor:pointer}
   .formatos-lista button:hover{border-color:var(--rosa);color:var(--rosa-esc)}
   .fmt p{font-size:13px;line-height:1.5} .fmt h2{font-size:42px;margin:10px 0 10px} .fmt .passos.compacto li{padding:5px 0 5px 40px}
   .fala{margin-top:8px;border-radius:14px;padding:10px 12px;background:#FFF6D6;font-size:13px;line-height:1.45;color:#5A4A22}
@@ -260,6 +266,7 @@
   .tut .contador{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--rosa)}
   .tut .tela{margin:14px 0 12px;border-radius:18px;background:repeating-linear-gradient(135deg,#F7F2F4 0 12px,#F2EAEE 12px 24px);aspect-ratio:9/12;max-height:300px;display:grid;place-items:center;text-align:center;color:#B9AEB2;font-weight:800;font-size:13px}
   .tut .tela img{width:100%;height:100%;object-fit:contain;border-radius:18px}
+  .tut-video{display:block;margin:8px auto 0;padding:7px 14px;border:0;border-radius:99px;background:#FCE4EE;color:#C2185B;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
   .tut .texto{font-size:15px;line-height:1.55;color:var(--tinta)}
   .tut .texto b{color:var(--rosa-esc)}
   .tut .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
@@ -272,6 +279,7 @@
   <button class="x" id="tutFechar" aria-label="Fechar tutorial">×</button>
   <div class="contador" id="tutCont"></div>
   <h4 id="tutTit"></h4>
+  <button class="tut-video" id="tutVideo">▶ Prefere ver em vídeo? Assistir</button>
   <div class="tela" id="tutTela"></div>
   <div class="texto" id="tutTexto"></div>
   <div class="nav"><button class="ant" id="tutAnt">Voltar</button><button class="prox" id="tutProx">Próximo</button></div>
@@ -282,7 +290,8 @@
   <h4>Os 34 formatos UGC</h4>
   <p class="cat-sub">Os marcados com ⭐ são os prioritários, que têm página no guia. Toque neles para ir até a página.</p>
   <div id="catLista"></div>
-</div></div><div class="dica-inicial" id="dica">clique na capa para abrir ✨</div>
+</div></div><div class="player" id="player" role="dialog" aria-modal="true" aria-label="Vídeo de exemplo"><button class="x" id="playerFechar" aria-label="Fechar vídeo">×</button><video id="playerVideo" controls playsinline preload="none"></video></div>
+<div class="dica-inicial" id="dica">clique na capa para abrir ✨</div>
 <div class="palco"><div class="escala" id="escala">
   <div class="livro fechado" id="livro"></div>
 </div></div>
@@ -355,42 +364,52 @@ const NOME_CURTO = { "boas-vindas": "Início", "plataformas": "Agências" };
 
 // formatos de vídeo: uma página para cada (estrutura, exemplo de fala e 2 vídeos de exemplo)
 const FORMATOS = [
-  { id: "f-problema", t: "Problema e solução", d: "Você apresenta uma dor real e mostra o produto resolvendo. É o formato mais fácil para começar e um dos que mais vendem.",
+  { id: "f-problema", t: "Problema e solução", d: "Você apresenta uma dor real e mostra o produto resolvendo. É o formato mais fácil para começar.",
     p: ["Gancho com o problema", "Apresente o produto", "Mostre o resultado", "Chamada para ação"],
-    f: "\"Meu cabelo vivia arrepiado depois da chapinha, até eu encontrar isso aqui.\"", postit: "Comece por esse formato: é o mais fácil de roteirizar e um dos que mais vendem!" },
+    v: ["problema-1", "problema-2"], f: "\"Meu cabelo vivia arrepiado depois da chapinha, até eu encontrar isso aqui.\"", postit: "Comece por esse formato: é o mais fácil de roteirizar e um dos que mais vendem!" },
   { id: "f-review", t: "Review", d: "A sua opinião sincera sobre um produto: o que você achou, o que sentiu usando e para quem indica.",
     p: ["Gancho com a primeira impressão", "Mostre o produto e a embalagem", "Use na frente da câmera e conte o que sentiu", "Diga para quem você indica"],
+    v: ["review-1"],
     f: "\"Usei esse hidratante por 7 dias e vou ser bem sincera com vocês...\"", postit: "Review sincero vende mais que review perfeito. Fale do jeito que você falaria para uma amiga!" },
   { id: "f-unboxing", t: "Unboxing", d: "Você abre a embalagem na frente da câmera, mostra o que veio dentro e os detalhes do produto.",
     p: ["Mostre a caixa fechada e crie curiosidade", "Abra com calma, mostrando os detalhes", "Reaja de verdade", "Teste rapidinho"],
-    f: "\"Chegou! Vem abrir comigo, que eu estou muito curiosa.\"" },
+    v: ["unboxing-1", "unboxing-2"], f: "\"Chegou! Vem abrir comigo, que eu estou muito curiosa.\"" },
   { id: "f-demo", t: "Demonstração", d: "Mostra o produto funcionando na prática, para a pessoa ver que ele cumpre o que promete.",
     p: ["Mostre o produto e para que ele serve", "Use de verdade, na frente da câmera", "Destaque o detalhe que mais impressiona", "Mostre o resultado"],
+    v: ["demo-1"],
     f: "\"Olha como esse mop limpa o chão inteiro em uma passada só.\"" },
   { id: "f-tutorial", t: "Tutorial", d: "Ensina o passo a passo de como usar o produto, de um jeito simples de acompanhar.",
     p: ["Diga o que você vai ensinar", "Mostre cada passo de perto", "Dê uma dica que pouca gente sabe", "Mostre o resultado final"],
+    v: ["tutorial-1"],
     f: "\"Você está usando o sérum errado. Vem que eu te mostro como aplicar.\"" },
   { id: "f-antes", t: "Antes e depois", d: "Mostra a transformação: como estava e como ficou depois de usar o produto.",
     p: ["Mostre o \"antes\" logo no começo", "Use ou aplique o produto", "Revele o \"depois\" com a mesma luz e ângulo", "Diga o que fez a diferença"],
-    f: "\"Olha como estava a minha pele há um mês... e olha agora.\"" },
+    v: ["antes-1", "antes-2"], f: "\"Olha como estava a minha pele há um mês... e olha agora.\"" },
   { id: "f-primeira", t: "Primeira impressão", d: "Você testa o produto pela primeira vez, na frente da câmera, e mostra a sua reação real.",
     p: ["Conte que é a primeira vez", "Abra e teste na hora", "Reaja com sinceridade", "Dê a sua primeira opinião"],
     f: "\"Nunca usei essa base. Vamos testar juntas?\"" },
   { id: "f-depoimento", t: "Depoimento", d: "Você conta a sua experiência depois de usar o produto por um tempo e como ele te ajudou.",
     p: ["Diga há quanto tempo você usa", "Conte qual era a sua necessidade", "Mostre o que mudou", "Indique para quem tem a mesma necessidade"],
+    v: ["depoimento-1"],
     f: "\"Uso esse sérum há 30 dias e preciso contar o que aconteceu com a minha pele.\"" },
+  { id: "f-story", t: "Storytelling", d: "Você conta uma história real, e o produto aparece de forma natural no meio dela.",
+    p: ["Comece com uma situação que prende", "Mostre o conflito ou a dificuldade", "O produto entra como parte da solução", "Feche com o resultado ou a lição"],
+    v: ["story-1", "story-2"], f: "\"Abaixe um dedo se você insistiu em algo que não funcionava... calma, é o meu antigo desodorante.\"" },
   { id: "f-grwm", t: "Arrume-se comigo", d: "GRWM (Get Ready With Me): você se arruma enquanto conversa com a câmera e usa os produtos no processo.",
     p: ["Conte para onde você vai", "Use os produtos em ordem", "Converse como se fosse com uma amiga", "Mostre o resultado final"],
-    f: "\"Arrume-se comigo para um jantar usando só produtos da marca X.\"" },
+    v: ["grwm-2"], f: "\"Arrume-se comigo para um jantar usando só produtos da marca X.\"" },
+  { id: "f-vlog", t: "Vlog com produto", d: "Você mostra um momento do seu dia, e o produto ou serviço aparece de forma natural nas cenas.",
+    p: ["Abra mostrando onde você está ou o que vai fazer", "Grave vários trechos curtos, sem pressa", "Mostre o produto ou serviço sendo usado de verdade", "Feche com o resultado ou como você se sentiu"],
+    v: ["vlog-1", "vlog-2"], f: "\"Vem comigo levar a minha mãe para um dia especial.\"" },
   { id: "f-tryon", t: "Provador", d: "Try-on haul: você experimenta roupas ou acessórios e mostra como ficam no corpo.",
     p: ["Mostre as peças antes de vestir", "Vista uma de cada vez", "Mostre tecido, detalhes e caimento", "Diga o tamanho e como combinar"],
-    f: "\"Comprei 4 looks da marca X. Vem provar comigo!\"" }
+    v: ["grwm-1"], f: "\"Comprei 4 looks da marca X. Vem provar comigo!\"" }
 ];
 
 // catálogo completo (abre numa janela); ⭐ = prioritários, que têm página própria no livro
 const CATALOGO = [
   ["Apresentação do produto", [["⭐ Unboxing", "Abre a embalagem e mostra o que veio dentro."], ["⭐ Review", "A sua opinião sobre o produto."], ["⭐ Demonstração", "O produto funcionando na prática."], ["⭐ Tutorial", "O passo a passo de como usar."], ["⭐ Antes e depois", "A transformação depois do uso."], ["Comparação", "Dois produtos, ou com e sem a solução."], ["⭐ Primeira impressão", "A reação ao testar pela primeira vez."]]],
-  ["Narrativa e conexão", [["Storytelling", "Uma história pessoal com o produto no meio."], ["Falando para a câmera", "Conversa direta com quem assiste (veja Estilos)."], ["POV", "A cena pelo olhar de quem vive a situação."], ["⭐ Arrume-se comigo", "Você se arruma e usa os produtos."], ["Um dia na minha vida", "O produto aparece na sua rotina."], ["⭐ Depoimento", "Como o produto te ajudou."], ["Vlog com produto", "Parte do seu dia, com o produto nas cenas."]]],
+  ["Narrativa e conexão", [["⭐ Storytelling", "Uma história pessoal com o produto no meio."], ["Falando para a câmera", "Conversa direta com quem assiste (veja Estilos)."], ["POV", "A cena pelo olhar de quem vive a situação."], ["⭐ Arrume-se comigo", "Você se arruma e usa os produtos."], ["Um dia na minha vida", "O produto aparece na sua rotina."], ["⭐ Depoimento", "Como o produto te ajudou."], ["⭐ Vlog com produto", "Parte do seu dia, com o produto nas cenas."]]],
   ["Persuasão e venda", [["⭐ Problema e solução", "Uma dor real e o produto resolvendo."], ["Lista", "\"3 motivos para conhecer esse produto\"."], ["Tela verde", "Você fala na frente de uma imagem ou comentário."], ["Resposta a comentário", "Uma dúvida vira o ponto de partida."], ["Estilo podcast", "Como se fosse uma conversa num podcast."], ["Reação", "A sua reação a um produto ou situação."], ["Encenação", "Uma cena curta mostrando o problema ou o uso."], ["Oferta direta", "Benefícios, diferenciais e chamada para comprar."]]],
   ["Visuais e estéticos", [["ASMR", "Os sons reais do produto."], ["Cinematográfico", "Cenas bonitas de apoio (veja Estilos)."], ["Sem mostrar o rosto", "Só mãos, produto e cenas."], ["Flat lay", "O produto numa composição organizada."], ["Textura de perto", "Detalhes, acabamento e aplicação."], ["Vídeo satisfatório", "Movimentos que dá gosto de assistir."]]],
   ["Moda, lifestyle e experiência", [["⭐ Provador", "Experimenta roupas e mostra no corpo."], ["Combinações", "Formas diferentes de usar uma peça."], ["Compre comigo", "Uma experiência de compra."], ["Experiência", "Sensações e momentos usando o produto ou serviço."], ["Receita", "Uma receita ou o uso de um alimento."], ["Produto na rotina", "Como ele entra no seu dia a dia."]]]
@@ -404,8 +423,7 @@ const PAGINAS_FORMATOS = FORMATOS.map((x, i) => ({
     <ol class="passos compacto">${x.p.map(s => `<li>${s}</li>`).join("")}</ol>
     <div class="fala"><b>Exemplo de fala</b>${x.f}</div>
     <div class="celulares mini">
-      <div class="cel"><div class="play">${play}</div><small>exemplo 1 em breve</small></div>
-      <div class="cel"><div class="play">${play}</div><small>exemplo 2 em breve</small></div>
+      ${[0, 1].map(k => x.v && x.v[k] ? `<button class="cel com-video" data-video="${x.v[k]}.mp4" style="background-image:url(${x.v[k]}.jpg)" aria-label="Assistir exemplo ${k + 1}"><div class="play">${play}</div></button>` : `<div class="cel"><div class="play">${play}</div><small>exemplo ${k + 1} em breve</small></div>`).join("")}
     </div>
     <button class="voltar-fmt" data-ir="formatos">← ver todos os formatos</button>`
 }));
@@ -467,14 +485,16 @@ for (let i = 0; i < MARCAS_PERMUTA.length; i += 12) {
 
 // tutoriais passo a passo (as imagens entram quando a Lu mandar os prints)
 const TUTORIAIS = {
-  adobe: { t: "Melhorando o áudio", passos: [
-    { tx: "<b>Separe o áudio do seu vídeo.</b> Na versão gratuita, o Adobe Podcast aceita só arquivo de áudio. O print mostra como salvar o áudio no CapCut." },
-    { tx: "Abra o site <b>podcast.adobe.com/enhance</b> no navegador do celular ou do computador." },
-    { tx: "Entre com a sua <b>conta Google</b> ou crie uma conta Adobe gratuita." },
-    { tx: "Toque no botão para <b>escolher o arquivo</b> e envie o áudio que você salvou." },
-    { tx: "Espere processar e <b>ouça o resultado</b>. A diferença costuma ser enorme." },
-    { tx: "Toque em <b>Download</b> para baixar o áudio melhorado." },
-    { tx: "No CapCut, <b>silencie o áudio original</b> do vídeo e adicione o áudio que você baixou, alinhando o começo dos dois." }
+  adobe: { t: "Áudio limpo de graça", video: "tutorial-adobe.mp4", passos: [
+    { img: "adobe-1.jpg", tx: "<b>No CapCut, exporte o vídeo na menor qualidade.</b> Aqui só importa o áudio, então o arquivo fica leve e rápido de enviar." },
+    { img: "adobe-2.jpg", tx: "Abra o site <a href=\"https://cloudconvert.com/mp4-to-mp3\" target=\"_blank\" rel=\"noopener\"><b>CloudConvert</b></a>, envie o vídeo, escolha <b>MP3</b> e toque em <b>Convert</b>. Depois, baixe o arquivo." },
+    { img: "adobe-3.jpg", tx: "Abra os Downloads, toque no áudio, depois em <b>compartilhar</b> e em <b>Salvar em Arquivos</b>." },
+    { img: "adobe-4.jpg", tx: "Abra o <a href=\"https://podcast.adobe.com/enhance\" target=\"_blank\" rel=\"noopener\"><b>Adobe Podcast</b></a> e entre com a sua <b>conta Google</b>. Se a página estiver em inglês, dá para traduzir pelo navegador." },
+    { img: "adobe-5.jpg", tx: "Toque em <b>Choose files</b> e escolha o áudio que você salvou." },
+    { img: "adobe-6.jpg", tx: "Espere carregar e <b>baixe o áudio melhorado</b>." },
+    { img: "adobe-7.jpg", tx: "Salve o áudio limpo em Arquivos com um <b>nome fácil de achar</b>, como \"limpo\"." },
+    { img: "adobe-8.jpg", tx: "No CapCut, abra o seu vídeo, vá em <b>Sons</b>, depois em <b>Dispositivo</b>, e escolha o áudio novo." },
+    { img: "adobe-9.jpg", tx: "<b>Silencie o áudio original</b> do vídeo, alinhe o áudio novo com o começo e exporte. Pronto: o seu áudio está limpo!" }
   ] }
 };
 
@@ -619,7 +639,7 @@ const PAGINAS = [
       <li>Na versão grátis, você envia <b>só o áudio</b> (até 30 minutos).</li>
       <li>Criar a conta é gratuito, com e-mail ou conta Google.</li>
     </ul>
-    <div class="links" style="margin-top:14px"><a class="lk grande" href="https://podcast.adobe.com/enhance" target="_blank" rel="noopener">Abrir o Adobe Podcast</a><button class="lk grande escuro" data-tutorial="adobe">Ver tutorial passo a passo</button></div>`,
+    <div class="links" style="margin-top:14px"><a class="lk grande" href="https://podcast.adobe.com/enhance" target="_blank" rel="noopener">Abrir o Adobe Podcast</a><button class="lk grande escuro" data-tutorial="adobe">Ver tutorial passo a passo</button><button class="lk grande" data-video="tutorial-adobe.mp4">▶ Tutorial em vídeo</button></div>`,
     postit: { t: "Faz o tutorial com calma, uma vez só. Depois vira automático!" } },
 
   // 💎 investindo
@@ -767,7 +787,7 @@ const PAGINAS = [
   { id: "formatos", html: `
     <div class="cap">Capítulo 5</div>
     <h2>Formatos de <em>vídeo</em></h2>
-    <p>Formato é a estrutura do vídeo. Estes são os <b>10 mais usados</b>, os melhores para o primeiro portfólio. Toque em um para ver como fazer:</p>
+    <p>Formato é a estrutura do vídeo. Estes são os <b>12 mais usados</b>, ótimos para o primeiro portfólio. Toque em um:</p>
     <div class="formatos-lista">
       <button data-ir="f-problema" class="destaque">💡 Problema e solução<small>comece por aqui</small></button>
       <button data-ir="f-review">⭐ Review</button>
@@ -777,8 +797,10 @@ const PAGINAS = [
       <button data-ir="f-antes">✨ Antes e depois</button>
       <button data-ir="f-primeira">😮 Primeira impressão</button>
       <button data-ir="f-depoimento">💬 Depoimento</button>
+      <button data-ir="f-story">📖 Storytelling</button>
       <button data-ir="f-grwm">💄 Arrume-se comigo</button>
       <button data-ir="f-tryon">👗 Provador</button>
+      <button data-ir="f-vlog">📱 Vlog com produto</button>
     </div>
     <div class="links"><button class="lk escuro" data-catalogo>Ver todos os 34 formatos</button></div>` },
   ...PAGINAS_FORMATOS,
@@ -1430,6 +1452,7 @@ function mostrarPasso() {
   const p = tutAtual.passos[tutPasso], n = tutAtual.passos.length;
   document.getElementById("tutCont").textContent = `Passo ${tutPasso + 1} de ${n}`;
   document.getElementById("tutTit").textContent = tutAtual.t;
+  document.getElementById("tutVideo").style.display = tutAtual.video ? "block" : "none";
   document.getElementById("tutTela").innerHTML = p.img ? `<img src="${p.img}" alt="">` : "print do passo em breve";
   document.getElementById("tutTexto").innerHTML = p.tx;
   document.getElementById("tutAnt").style.visibility = tutPasso ? "visible" : "hidden";
@@ -1438,6 +1461,7 @@ function mostrarPasso() {
 document.getElementById("tutProx").onclick = () => { if (tutPasso < tutAtual.passos.length - 1) { tutPasso++; mostrarPasso(); } else document.getElementById("tut").classList.remove("aberto"); };
 document.getElementById("tutAnt").onclick = () => { if (tutPasso > 0) { tutPasso--; mostrarPasso(); } };
 document.getElementById("tutFechar").onclick = () => document.getElementById("tut").classList.remove("aberto");
+document.getElementById("tutVideo").onclick = () => { document.getElementById("tut").classList.remove("aberto"); pv.src = tutAtual.video; player.classList.add("aberto"); pv.play().catch(() => {}); };
 document.getElementById("tut").addEventListener("click", e => { if (e.target.id === "tut") e.currentTarget.classList.remove("aberto"); });
 function ligarPermuta() {
   const box = document.getElementById("testePermuta"); if (!box) return;
@@ -1463,13 +1487,18 @@ function ligarTarefas() {
   atualizarBarra();
 }
 // catálogo dos 34 formatos
-const MAPA_FMT = { "⭐ Unboxing": "f-unboxing", "⭐ Review": "f-review", "⭐ Demonstração": "f-demo", "⭐ Tutorial": "f-tutorial", "⭐ Antes e depois": "f-antes", "⭐ Primeira impressão": "f-primeira", "⭐ Arrume-se comigo": "f-grwm", "⭐ Depoimento": "f-depoimento", "⭐ Problema e solução": "f-problema", "⭐ Provador": "f-tryon" };
+const MAPA_FMT = { "⭐ Unboxing": "f-unboxing", "⭐ Review": "f-review", "⭐ Demonstração": "f-demo", "⭐ Tutorial": "f-tutorial", "⭐ Antes e depois": "f-antes", "⭐ Primeira impressão": "f-primeira", "⭐ Arrume-se comigo": "f-grwm", "⭐ Depoimento": "f-depoimento", "⭐ Problema e solução": "f-problema", "⭐ Provador": "f-tryon", "⭐ Storytelling": "f-story", "⭐ Vlog com produto": "f-vlog" };
 document.getElementById("catLista").innerHTML = CATALOGO.map(([g, itens]) => `<div class="cat-grupo"><h5>${g}</h5>${itens.map(([n, d]) => `<button class="cat-item${MAPA_FMT[n] ? " pri" : ""}" ${MAPA_FMT[n] ? `data-fmt="${MAPA_FMT[n]}"` : "disabled"}><b>${n}</b>${d}</button>`).join("")}</div>`).join("");
 document.querySelectorAll("[data-fmt]").forEach(b => b.onclick = () => { document.getElementById("cat").classList.remove("aberto"); irPagina(PAG_DO_ID[b.dataset.fmt]); });
 document.getElementById("catFechar").onclick = () => document.getElementById("cat").classList.remove("aberto");
 document.getElementById("cat").addEventListener("click", e => { if (e.target.id === "cat") e.currentTarget.classList.remove("aberto"); });
+// player dos vídeos de exemplo
+const player = document.getElementById("player"), pv = document.getElementById("playerVideo");
+function fecharPlayer() { pv.pause(); pv.removeAttribute("src"); pv.load(); player.classList.remove("aberto"); }
+document.getElementById("playerFechar").onclick = fecharPlayer;
+player.addEventListener("click", e => { if (e.target === player) fecharPlayer(); });
 function ligarLinks() {
-  document.querySelectorAll("[data-catalogo]").forEach(b => b.onclick = e => { e.stopPropagation(); esconderPostit(); document.getElementById("cat").classList.add("aberto"); });  document.querySelectorAll("[data-copiar]").forEach(b => b.onclick = e => { e.stopPropagation(); const t = document.getElementById(b.dataset.copiar).innerText; const orig = b.dataset.orig || (b.dataset.orig = b.textContent); const ok = () => { b.textContent = "Copiado!"; setTimeout(() => b.textContent = orig, 1800); }; try { navigator.clipboard.writeText(t).then(ok, () => {}); } catch (err) {} });
+  document.querySelectorAll("[data-video]").forEach(b => b.onclick = e => { e.stopPropagation(); esconderPostit(); pv.src = b.dataset.video; player.classList.add("aberto"); pv.play().catch(() => {}); });  document.querySelectorAll("[data-catalogo]").forEach(b => b.onclick = e => { e.stopPropagation(); esconderPostit(); document.getElementById("cat").classList.add("aberto"); });  document.querySelectorAll("[data-copiar]").forEach(b => b.onclick = e => { e.stopPropagation(); const t = document.getElementById(b.dataset.copiar).innerText; const orig = b.dataset.orig || (b.dataset.orig = b.textContent); const ok = () => { b.textContent = "Copiado!"; setTimeout(() => b.textContent = orig, 1800); }; try { navigator.clipboard.writeText(t).then(ok, () => {}); } catch (err) {} });
   document.querySelectorAll("[data-tutorial]").forEach(b => b.onclick = e => { e.stopPropagation(); abrirTutorial(b.dataset.tutorial); });
   document.querySelectorAll("[data-ir]").forEach(b => b.onclick = e => { e.stopPropagation(); irPagina(PAG_DO_ID[b.dataset.ir]); });
   document.querySelectorAll(".sumario li[data-pag]").forEach(li => li.onclick = e => { e.stopPropagation(); irPagina(+li.dataset.pag); });
@@ -1506,7 +1535,7 @@ function marcarAtual() {
 
 document.getElementById("prox").onclick = avancar;
 document.getElementById("ant").onclick = voltar;
-addEventListener("keydown", e => { if (e.key === "ArrowRight") avancar(); if (e.key === "ArrowLeft") voltar(); if (e.key === "Escape") fecharIndice(); });
+addEventListener("keydown", e => { if (e.key === "ArrowRight") avancar(); if (e.key === "ArrowLeft") voltar(); if (e.key === "Escape") { fecharIndice(); fecharPlayer(); } });
 let toqueX = null;
 addEventListener("touchstart", e => toqueX = e.touches[0].clientX, { passive: true });
 addEventListener("touchend", e => { if (toqueX === null) return; const dx = e.changedTouches[0].clientX - toqueX; if (Math.abs(dx) > 50 && !e.target.closest("#chips")) dx < 0 ? avancar() : voltar(); toqueX = null; });
