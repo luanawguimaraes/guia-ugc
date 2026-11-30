@@ -552,7 +552,7 @@ const PAGINAS = [
     <h2>Começar sem gastar ou <em>investindo?</em></h2>
     <p>Os dois caminhos funcionam. A diferença está em <b>quem vai atrás das marcas</b>:</p>
     <div class="compara" style="margin-top:10px">
-      <div class="a"><strong>🌱 Sem investir</strong>Você mesma procura as marcas: manda e-mail, chama no direct, se cadastra nas plataformas gratuitas. Dá certo, mas exige mais tempo e insistência, e no começo aparecem menos oportunidades.</div>
+      <div class="a"><strong>🌱 Sem investir</strong>Você mesma procura as marcas: manda e-mail e se cadastra nas plataformas gratuitas. Dá certo, mas exige mais tempo e insistência, e no começo aparecem menos oportunidades.</div>
       <div class="b"><strong>💎 Investindo</strong>Você paga uma plataforma que já faz a ponte com as marcas. Ela traz as campanhas prontas, e você só se inscreve e mostra por que é a creator certa.</div>
     </div>
     <p style="margin-top:12px">Escolha o seu caminho na próxima página. Cada um tem o passo a passo completo.</p>` },
@@ -573,7 +573,7 @@ const PAGINAS = [
     <p>Dá para começar sem gastar nada. Só é importante saber o que esperar:</p>
     <ul class="itens verde">
       <li><b>Menos oportunidades no começo:</b> as plataformas gratuitas têm muitas creators disputando as mesmas campanhas.</li>
-      <li><b>Você corre atrás:</b> parte do trabalho é encontrar as marcas e mandar mensagem, e-mail ou direct.</li>
+      <li><b>Você corre atrás:</b> parte do trabalho é encontrar as marcas e mandar e-mail.</li>
       <li><b>Mais tempo até o primeiro trabalho pago:</b> constância é o que faz a diferença.</li>
     </ul>
     <p style="margin-top:10px">Nas próximas páginas: onde encontrar trabalho, como montar o portfólio, como gravar e como deixar o áudio bonito, tudo de graça.</p>` },
@@ -1198,44 +1198,49 @@ Antes de entregar, revise: o gancho fala com quem assiste e promete um benefíci
   // ---------------- 17. Como abordar marcas
   { id: "abordar", html: `
     <div class="cap">Como abordar marcas</div>
-    <h2>Antes de mandar <em>mensagem</em></h2>
+    <h2>Antes de mandar o <em>e-mail</em></h2>
     <ol class="passos compacto">
       <li><b>Escolha marcas que combinam com você</b>De preferência, marcas que você já usa e que trabalham com creators.</li>
       <li><b>Pesquise a marca</b>Veja o perfil, os vídeos que ela posta e com quem ela já trabalhou.</li>
-      <li><b>Ache o contato certo</b>E-mail na bio, a página "Contato" ou "Parcerias" do site, ou alguém de marketing no LinkedIn.</li>
+      <li><b>Ache o e-mail certo</b>Na bio, na página "Contato" ou "Parcerias" do site, ou de alguém de marketing no LinkedIn.</li>
       <li><b>Tenha um vídeo de exemplo</b>Grave um vídeo com o produto da marca. É o que mais chama a atenção.</li>
     </ol>
     <div class="caixa-dica"><b>Dica de ouro:</b> mandar um vídeo pronto com o produto da marca vale mais do que qualquer texto.</div>` },
   { html: `
-    <div class="cap">Como abordar marcas · Direct</div>
-    <h2>Modelo de <em>direct</em></h2>
-    <p>Curto, educado e com o motivo de você combinar com a marca:</p>
-    <div class="prompt" id="msgDirect">Oi, tudo bem? Sou a [seu nome], creator UGC de [seu nicho]. Uso o [produto] há [tempo] e gravei um vídeo mostrando como ele [benefício]. Adoraria criar conteúdos para vocês! Posso enviar o vídeo e o meu portfólio por e-mail? 💕</div>
-    <button class="lk escuro" data-copiar="msgDirect">Copiar mensagem</button>
-    <h3>O que evitar</h3>
+    <div class="cap">Como abordar marcas · E-mail</div>
+    <h2>Prefira o <em>e-mail</em></h2>
+    <p>No direct, a mensagem se perde entre centenas de outras. O e-mail chega a quem decide. Para ele ser respondido:</p>
     <ul class="itens">
-      <li>Mensagem igual para todas as marcas.</li>
-      <li>Pedir produto de graça sem mostrar o que você entrega.</li>
-      <li>Textos longos demais.</li>
-    </ul>` },
+      <li><b>Assunto que dá curiosidade.</b> Evite "Mídia kit" ou "Proposta".</li>
+      <li><b>Mostre que conhece a marca</b> e leve uma ideia de vídeo para o público dela.</li>
+      <li><b>Mande links:</b> um vídeo seu que funcionou e o portfólio.</li>
+      <li><b>Escreva do seu jeito,</b> sem cara de ChatGPT, no tom da marca.</li>
+      <li><b>Feche com uma pergunta</b> que convida para conversar.</li>
+    </ul>
+    <div class="links"><a class="lk" href="https://www.tiktok.com/@itchallo/video/7663080616430144786" target="_blank" rel="noopener">Ver um exemplo real no TikTok</a></div>` },
   { html: `
     <div class="cap">Como abordar marcas · E-mail</div>
     <h2>Modelo de <em>e-mail</em></h2>
-    <div class="prompt" id="msgEmail">Assunto: Conteúdo UGC para a [marca]
+    <p>Troque o que está entre [colchetes] e adapte ao seu jeito de falar:</p>
+    <div class="prompt longo" id="msgEmail">Assunto: Uma ideia de vídeo para o [produto]
 
-Olá, equipe [marca]! Meu nome é [seu nome] e sou creator UGC de [nicho]. Sou cliente de vocês e gravei um vídeo com o [produto], no formato [formato], que pode ser usado nas redes e em anúncios: [link do vídeo].
+Olá, equipe [marca]!
 
-Meu portfólio: [link]. Trabalho com vídeos para orgânico e anúncios, com entrega em até [prazo].
+Sou a [seu nome], creator UGC de [nicho]. Uso o [produto] há [tempo] e acho que ele tem tudo a ver com [o que você e a marca têm em comum].
 
-Fico à disposição para uma conversa!
-[seu nome] · [WhatsApp]</div>
-    <button class="lk escuro" data-copiar="msgEmail">Copiar e-mail</button>` },
-  { html: `
+Tenho uma ideia de vídeo para vocês: [ideia em 1 ou 2 frases, ex.: um problema e solução mostrando como ele resolveu X na minha rotina]. Gravei um exemplo: [link do vídeo].
+
+Meu portfólio: [link] (também vai em anexo). Faço vídeos para orgânico e anúncios.
+
+Vamos conversar sobre essa parceria?
+[seu nome] · [WhatsApp] · [@instagram]</div>
+    <button class="lk escuro" data-copiar="msgEmail">Copiar e-mail</button>
+    <div class="caixa-dica"><b>E o direct?</b> Use só se não achar nenhum e-mail, e de forma curta: peça o contato do time de marketing.</div>` },  { html: `
     <div class="cap">Como abordar marcas</div>
     <h2>E se a marca <em>não responder?</em></h2>
     <p>É normal. As marcas recebem muitas mensagens.</p>
     <ul class="itens">
-      <li><b>Espere de 5 a 7 dias</b> e mande uma mensagem curta de retorno: "Oi! Passando para saber se vocês viram o vídeo que enviei 😊".</li>
+      <li><b>Espere de 5 a 7 dias</b> e responda o mesmo e-mail com um retorno curto: "Oi! Passando para saber se vocês viram o vídeo que enviei 😊".</li>
       <li><b>Mande no máximo dois retornos.</b> Depois disso, siga para a próxima marca.</li>
       <li><b>Faça uma planilha</b> com a marca, a data do contato e a resposta.</li>
       <li><b>Pense em volume:</b> mande para várias marcas por semana. Algumas vão responder.</li>
