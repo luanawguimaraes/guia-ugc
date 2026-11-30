@@ -397,13 +397,13 @@ const FORMATOS = [
     v: ["story-1", "story-2"], f: "\"Abaixe um dedo se você insistiu em algo que não funcionava... calma, é o meu antigo desodorante.\"" },
   { id: "f-grwm", t: "Arrume-se comigo", d: "GRWM (Get Ready With Me): você se arruma enquanto conversa com a câmera e usa os produtos no processo.",
     p: ["Conte para onde você vai", "Use os produtos em ordem", "Converse como se fosse com uma amiga", "Mostre o resultado final"],
-    v: ["grwm-2"], f: "\"Arrume-se comigo para um jantar usando só produtos da marca X.\"" },
+    v: ["grwm-2", "grwm-1"], f: "\"Arrume-se comigo para um jantar usando só produtos da marca X.\"" },
   { id: "f-vlog", t: "Vlog com produto", d: "Você mostra um momento do seu dia, e o produto ou serviço aparece de forma natural nas cenas.",
     p: ["Abra mostrando onde você está ou o que vai fazer", "Grave vários trechos curtos, sem pressa", "Mostre o produto ou serviço sendo usado de verdade", "Feche com o resultado ou como você se sentiu"],
     v: ["vlog-1", "vlog-2"], f: "\"Vem comigo levar a minha mãe para um dia especial.\"" },
   { id: "f-tryon", t: "Provador", d: "Try-on haul: você experimenta roupas ou acessórios e mostra como ficam no corpo.",
     p: ["Mostre as peças antes de vestir", "Vista uma de cada vez", "Mostre tecido, detalhes e caimento", "Diga o tamanho e como combinar"],
-    v: ["grwm-1"], f: "\"Comprei 4 looks da marca X. Vem provar comigo!\"" }
+    f: "\"Comprei 4 looks da marca X. Vem provar comigo!\"" }
 ];
 
 // catálogo completo (abre numa janela); ⭐ = prioritários, que têm página própria no livro
@@ -423,7 +423,7 @@ const PAGINAS_FORMATOS = FORMATOS.map((x, i) => ({
     <ol class="passos compacto">${x.p.map(s => `<li>${s}</li>`).join("")}</ol>
     <div class="fala"><b>Exemplo de fala</b>${x.f}</div>
     <div class="celulares mini">
-      ${[0, 1].map(k => x.v && x.v[k] ? `<button class="cel com-video" data-video="${x.v[k]}.mp4" style="background-image:url(${x.v[k]}.jpg)" aria-label="Assistir exemplo ${k + 1}"><div class="play">${play}</div></button>` : `<div class="cel"><div class="play">${play}</div><small>exemplo ${k + 1} em breve</small></div>`).join("")}
+      ${(x.v && x.v.length === 1 ? [0] : [0, 1]).map(k => x.v && x.v[k] ? `<button class="cel com-video" data-video="${x.v[k]}.mp4" style="background-image:url(${x.v[k]}.jpg)" aria-label="Assistir exemplo ${k + 1}"><div class="play">${play}</div></button>` : `<div class="cel"><div class="play">${play}</div><small>exemplo ${k + 1} em breve</small></div>`).join("")}
     </div>
     <button class="voltar-fmt" data-ir="formatos">← ver todos os formatos</button>`
 }));
