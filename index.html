@@ -88,7 +88,7 @@
   .passos{counter-reset:p;list-style:none;margin-top:10px}
   .passos li{counter-increment:p;position:relative;padding:10px 0 10px 46px;font-size:14px;line-height:1.5;border-bottom:1px dashed #EADDE2}
   .passos li::before{content:counter(p);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
-  .passos b{display:block}
+  .passos li > b:first-child{display:block}
   .celulares{display:flex;gap:18px;justify-content:center;margin-top:14px}
   .cel{width:150px;height:268px;border-radius:24px;border:5px solid #2B2B2B;background:linear-gradient(160deg,#F7E9EF,#FCE4EE);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;box-shadow:0 14px 24px -12px rgba(70,30,40,.5)}
   .cel::before{content:"";position:absolute;top:8px;width:46px;height:12px;border-radius:8px;background:#2B2B2B}
@@ -251,7 +251,7 @@
   .formatos-lista button:hover{border-color:var(--rosa);color:var(--rosa-esc)}
   .fmt p{font-size:13px;line-height:1.5} .fmt h2{font-size:42px;margin:10px 0 10px} .fmt .passos.compacto li{padding:5px 0 5px 40px}
   .fala{margin-top:8px;border-radius:14px;padding:10px 12px;background:#FFF6D6;font-size:13px;line-height:1.45;color:#5A4A22}
-  .fala b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
+  .fala > b:first-child{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
   .celulares.mini{gap:12px;margin-top:10px}
   .celulares.mini .cel{width:86px;height:128px;border-radius:18px;border-width:4px;padding:8px}
   .celulares.mini .cel::before{width:30px;height:8px;top:6px}
@@ -913,7 +913,7 @@ const PAGINAS = [
       <li><b>Escolha o formato</b>Se é o seu primeiro vídeo, comece pelo <b>problema e solução</b>, que é o mais fácil.</li>
       <li><b>Escreva o gancho</b>A primeira frase, que faz a pessoa parar.</li>
       <li><b>Monte o roteiro com ajuda</b>Use o ChatGPT como parceiro, do jeito que eu mostro na próxima página.</li>
-      <li><b>Grave e edite</b>Seguindo o capítulo 7.</li>
+      <li><b>Grave e edite</b>Grave em partes curtas e junte tudo no CapCut.</li>
     </ol>` },
   { html: `
     <div class="cap">Capítulo 8 · ChatGPT</div>
