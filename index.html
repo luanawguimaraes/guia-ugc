@@ -195,6 +195,7 @@
   .marcas a span{color:var(--rosa);font-weight:900}
   .marcas a:hover{background:var(--rosa-bg);color:var(--rosa-esc)}
   .teste.uma{grid-template-columns:1fr}
+  .marcas.com-desc{gap:6px} .marcas.com-desc a{flex-wrap:wrap;padding:6px 10px;gap:0 6px;font-size:12.5px} .marcas.com-desc small{order:3;flex-basis:100%;font-weight:600;font-size:11px;color:var(--suave)}
   .prompt{white-space:pre-line}  .semana{margin-top:10px;border-radius:16px;padding:11px 13px;background:#F7F2F4;display:grid;gap:5px}
   .semana b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa-esc)}
   .semana label{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;cursor:pointer}
@@ -657,11 +658,11 @@ const PAGINAS = [
       <li><b>Conta gov.br</b>Tenha uma conta gov.br. Se pedir, suba o nível para prata ou ouro no app gov.br.</li>
       <li><b>Portal do Empreendedor</b>Toque em "Quero ser MEI" e depois em "Formalize-se".</li>
       <li><b>Seus dados</b>Entre com o gov.br e confira dados e endereço.</li>
-      <li><b>Atividade</b>Não existe "UGC": escolha uma ligada a vídeo e conteúdo.</li>
-      <li><b>Declarações</b>Leia, marque as declarações e confirme.</li>
+      <li><b>Atividade</b>Não existe "UGC": escolha uma ligada a vídeo e conteúdo. Na dúvida, pergunte a um contador.</li>
       <li><b>Pronto!</b>Baixe o certificado (CCMEI) com o seu CNPJ. É gratuito.</li>
     </ol>
-    <p class="aviso">Na dúvida sobre a atividade, pergunte a um contador.</p>` },
+    <div class="links"><a class="lk escuro" href="https://youtu.be/87xR7WPno0g" target="_blank" rel="noopener">▶ Ver aula em vídeo</a></div>
+    <p class="aviso">Aula de Juliana Araujo (Renda no Digital).</p>` },
   { html: `
     <div class="cap">Capítulo 3 · Depois de abrir</div>
     <h2>Todo mês e <em>todo ano</em></h2>
@@ -1044,15 +1045,27 @@ const PAGINAS = [
     <div class="plat"><b>AchaPubli</b> <span>vagas de UGC e publi</span><div class="links"><a class="lk" href="https://achapubli.com.br/" target="_blank" rel="noopener">Site</a></div></div>
     <div class="plat"><b>Publipost</b> <span>campanhas pagas e de permuta</span><div class="links"><a class="lk" href="https://publipost.com.br/" target="_blank" rel="noopener">Site</a></div></div>` },
   { html: `
-    <div class="cap">Plataformas · Pagas e internacionais</div>
+    <div class="cap">Plataformas · Pagas</div>
     <h2>Para <em>acelerar</em></h2>
-    <div class="plat"><b>Insight</b> <span>plataforma de UGC (paga)</span><div class="links"><a class="lk" href="https://www.instagram.com/ugcinsight/" target="_blank" rel="noopener">Instagram</a></div></div>
-    <div class="plat"><b>Seu Influencer</b> <span>plataforma de UGC e creators (paga)</span><div class="links"><a class="lk" href="https://seuinfluencer.com/" target="_blank" rel="noopener">Site</a></div></div>
-    <h3>Plataformas de fora com campanhas no Brasil</h3>
+    <div class="plat"><b>Insight</b> <span>plataforma de UGC</span><div class="links"><a class="lk" href="https://www.instagram.com/ugcinsight/" target="_blank" rel="noopener">Instagram</a></div></div>
+    <div class="plat"><b>Seu Influencer</b> <span>plataforma de UGC e creators</span><div class="links"><a class="lk" href="https://seuinfluencer.com/" target="_blank" rel="noopener">Site</a></div></div>
+    <p style="margin-top:12px">Elas cobram mensalidade ou curso e, em troca, trazem mais campanhas e orientação.</p>
+    <div class="caixa-dica"><b>Antes de assinar,</b> confira o preço atual, o que está incluso e se dá para cancelar quando quiser.</div>` },
+  { html: `
+    <div class="cap">Plataformas · Mais opções no Brasil</div>
+    <h2>Mais <em>plataformas</em></h2>
+    <p>Confira as regras de cada uma antes de se cadastrar.</p>
+    <div class="marcas com-desc"><a href="https://squid.com.br/" target="_blank" rel="noopener">Squid<small>creators reais em campanhas</small><span>↗</span></a><a href="https://www.pikko.com.br/" target="_blank" rel="noopener">Pikko<small>missões, sem mínimo de seguidores</small><span>↗</span></a><a href="https://appconty.com/pt" target="_blank" rel="noopener">Conty<small>campanhas e missões</small><span>↗</span></a><a href="https://simmark.com.br/" target="_blank" rel="noopener">Simmark<small>UGC e influência</small><span>↗</span></a><a href="https://www.hypeapp.com.br/" target="_blank" rel="noopener">HypeApp<small>app de campanhas</small><span>↗</span></a><a href="https://sandwiche.com.br/" target="_blank" rel="noopener">Sandwiche<small>campanhas com creators</small><span>↗</span></a><a href="https://unfy.com.br/" target="_blank" rel="noopener">Unfy<small>plataforma de creators</small><span>↗</span></a><a href="https://www.playnest.com.br/" target="_blank" rel="noopener">PlayNest<small>marketing de influência</small><span>↗</span></a><a href="https://bfluence.ai/" target="_blank" rel="noopener">bfluence<small>foco em beleza</small><span>↗</span></a><a href="https://creatify.com.br/" target="_blank" rel="noopener">Creatify<small>paga após a aprovação</small><span>↗</span></a><a href="https://flip.net.br/" target="_blank" rel="noopener">Flip Net<small>vendas como afiliada</small><span>↗</span></a><a href="https://cocreators.com.br/" target="_blank" rel="noopener">Co Creators<small>agência de influência</small><span>↗</span></a><a href="https://www.turbopartners.com.br/" target="_blank" rel="noopener">Turbo Partners<small>agência de UGC</small><span>↗</span></a></div>` },
+  { html: `
+    <div class="cap">Plataformas · Internacionais</div>
+    <h2>Trabalhando para <em>fora</em></h2>
+    <p>Se você fala inglês, estas plataformas abrem portas para marcas de outros países:</p>
     <div class="plat"><b>Influee</b> <span>analisa o perfil antes de aprovar</span><div class="links"><a class="lk" href="https://influee.co/br/para-creators" target="_blank" rel="noopener">Site</a></div></div>
-    <div class="plat"><b>Insense</b> <span>bom para marcas de fora</span><div class="links"><a class="lk" href="https://insense.pro/" target="_blank" rel="noopener">Site</a></div></div>
-    <div class="plat"><b>Creatify</b> <span>pagamento liberado após a aprovação</span><div class="links"><a class="lk" href="https://creatify.com.br/" target="_blank" rel="noopener">Site</a></div></div>` },
-
+    <div class="plat"><b>Insense</b> <span>campanhas de UGC</span><div class="links"><a class="lk" href="https://insense.pro/" target="_blank" rel="noopener">Site</a></div></div>
+    <div class="plat"><b>Trybe</b> <span>paga pelo resultado dos vídeos</span><div class="links"><a class="lk" href="https://jointrybe.com/" target="_blank" rel="noopener">Site</a><a class="lk" href="https://apps.apple.com/app/id6759299465" target="_blank" rel="noopener">App Store</a></div></div>
+    <div class="plat"><b>SideShift</b> <span>marcas e creators</span><div class="links"><a class="lk" href="https://sideshift.app/" target="_blank" rel="noopener">Site</a></div></div>
+    <div class="plat"><b>Upwork</b> <span>vagas de freelancer em UGC</span><div class="links"><a class="lk" href="https://www.upwork.com/freelance-jobs/ugc/" target="_blank" rel="noopener">Site</a></div></div>
+    <div class="plat"><b>Reddit</b> <span>comunidade de creators UGC</span><div class="links"><a class="lk" href="https://www.reddit.com/r/UGCcreators/" target="_blank" rel="noopener">Abrir</a></div></div>` },
   // ---------------- 17. Como abordar marcas
   { id: "abordar", html: `
     <div class="cap">Como abordar marcas</div>
