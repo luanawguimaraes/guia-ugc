@@ -137,13 +137,13 @@
     background:rgba(254,248,231,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(222,63,128,.14)}
   .barra .marca{font-family:"Instrument Serif",serif;font-size:24px;white-space:nowrap}
   .barra .marca em{color:var(--rosa)}
-  #chips{flex:1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0}
+  #chips{display:none}
   #chips::-webkit-scrollbar{display:none}
   .chip-topo{flex:none;border:1.5px solid #EED3DE;background:#fff;color:var(--tinta);border-radius:999px;padding:8px 14px;font:700 13px Mulish,sans-serif;cursor:pointer;transition:all .2s}
   .chip-topo:hover{border-color:var(--rosa);color:var(--rosa-esc)}
   .chip-topo.ativo{background:var(--grad);border-color:transparent;color:#fff}
   .chip-topo.breve{opacity:.45;cursor:default}
-  #btnIndice{flex:none;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 16px;background:var(--grad);color:#fff;font:800 13px Mulish,sans-serif;cursor:pointer;box-shadow:0 8px 16px -8px rgba(199,45,103,.6)}
+  #btnIndice{flex:none;margin-left:auto;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 16px;background:var(--grad);color:#fff;font:800 13px Mulish,sans-serif;cursor:pointer;box-shadow:0 8px 16px -8px rgba(199,45,103,.6)}
   .indice{position:fixed;inset:0;z-index:800;background:rgba(43,30,34,.32);opacity:0;pointer-events:none;transition:opacity .25s}
   .indice.aberto{opacity:1;pointer-events:auto}
   .indice .caixa{position:absolute;right:18px;top:72px;width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 96px);overflow:auto;background:var(--papel);border-radius:22px;padding:22px 20px 16px;
@@ -165,6 +165,7 @@
   .livro.mobile .folha{left:0;width:100%}
   .livro.mobile .folha.virada{opacity:0;transition:transform .8s cubic-bezier(.645,.045,.355,1),opacity .2s .6s}
   .livro.mobile .abas{display:none}
+  @media (min-width:760px){ .controles{left:0;right:0;top:50%;bottom:auto;transform:translateY(-50%);justify-content:space-between;padding:0 22px;pointer-events:none} .controles button{pointer-events:auto;width:52px;height:52px} .controles span{position:fixed;left:50%;bottom:10px;transform:translateX(-50%)} }
 </style>
 </head>
 <body>
@@ -1091,6 +1092,15 @@ Antes de entregar, revise: o gancho fala com quem assiste e promete um benefíci
     <p style="margin-top:10px">Valor de referência: <span class="marca-texto">cerca de R$ 50 por gancho ou CTA extra</span>.</p>`,
     postit: { t: "Gancho extra é dinheiro fácil: são só alguns segundos a mais de gravação!", cor: "rosa" } },
   { html: `
+    <div class="cap">Quanto cobrar</div>
+    <h2>Gancho e CTA <em>na prática</em></h2>
+    <p>Mesmo trabalho, com <b>gancho e CTA extras</b>: o meio é igual, só o começo e o final mudam.</p>
+    <div class="celulares">
+      <button class="cel com-video" data-video="gancho-1.mp4" style="background-image:url(gancho-1.jpg)" aria-label="Assistir versão 1"><div class="play">${play}</div></button>
+      <button class="cel com-video" data-video="gancho-2.mp4" style="background-image:url(gancho-2.jpg)" aria-label="Assistir versão 2"><div class="play">${play}</div></button>
+    </div>
+    <p style="margin-top:10px">A marca testa as versões nos anúncios e fica com a que vende mais.</p>` },
+  { html: `
     <div class="cap">Ferramenta</div>
     <h2>Calcule o seu <em>orçamento</em></h2>
     <div class="calc" id="calc">
@@ -1625,8 +1635,9 @@ function ajustar() {
     montar(m);
   }
   const w = m === "mobile" ? 450 : 1000, h = 620;
-  escala.style.transform = `scale(${Math.min((innerWidth - 24) / w, (innerHeight - 200) / h, 1.25)})`;
-  escala.style.marginTop = m === "mobile" ? "50px" : "6px";
+  const s = m === "mobile" ? Math.min((innerWidth - 24) / w, (innerHeight - 200) / h, 1.25) : Math.min((innerWidth - 190) / w, (innerHeight - 120) / h, 1.6);
+  escala.style.transform = `scale(${s})`;
+  escala.style.marginTop = m === "mobile" ? "50px" : "26px";
   esconderPostit();
 }
 try { atual = +localStorage.getItem("ebook-pagina") || 0; } catch (e) {}
