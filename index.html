@@ -363,7 +363,7 @@ const CAPITULOS = [
   { t: "Marcas de permuta", id: "marcas" },
   { t: "Plataformas e agências", id: "plataformas" },
   { t: "Como abordar marcas", id: "abordar" },
-  { t: "Como entregar o material", id: "entrega" },
+  { t: "Contrato e entrega", id: "entrega" },
   { t: "Seu Instagram", id: "instagram" },
   { t: "Primeiros 30 dias", id: "30-dias", parte: "Parte 6 · Próximos passos" },
   { t: "Apps para creators", id: "apps" },
@@ -714,14 +714,13 @@ const PAGINAS = [
     <div class="cap">Capítulo 3 · Passo a passo</div>
     <h2>Abrindo o seu <em>MEI</em></h2>
     <ol class="passos compacto">
-      <li><b>Conta gov.br</b>Tenha uma conta gov.br. Se pedir, suba o nível para prata ou ouro no app gov.br.</li>
-      <li><b>Portal do Empreendedor</b>Toque em "Quero ser MEI" e depois em "Formalize-se".</li>
-      <li><b>Seus dados</b>Entre com o gov.br e confira dados e endereço.</li>
-      <li><b>Atividade</b>Não existe "UGC": escolha uma ligada a vídeo e conteúdo. Na dúvida, pergunte a um contador.</li>
-      <li><b>Pronto!</b>Baixe o certificado (CCMEI) com o seu CNPJ. É gratuito.</li>
+      <li><b>Conta gov.br</b>Tenha uma conta gov.br nível prata ou ouro. Dá para subir o nível no próprio app gov.br.</li>
+      <li><b>Portal do Empreendedor</b>Entre no site, toque em "Quero ser MEI" e depois em "Formalize-se".</li>
+      <li><b>Seus dados</b>Faça login com o gov.br e confira nome, endereço e contato.</li>
+      <li><b>Atividade</b>Não existe "UGC" na lista: escolha uma de produção de vídeo e conteúdo. Na dúvida, pergunte a um contador.</li>
+      <li><b>Pronto!</b>Marque as declarações, conclua e baixe o certificado (CCMEI) com o seu CNPJ. É gratuito.</li>
     </ol>
-    <div class="links"><a class="lk escuro" href="https://youtu.be/87xR7WPno0g" target="_blank" rel="noopener">▶ Ver aula em vídeo</a></div>
-    <p class="aviso">Aula de Juliana Araujo (Renda no Digital).</p>` },
+    <div class="links"><a class="lk" href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor" target="_blank" rel="noopener">Portal do Empreendedor</a></div>` },
   { html: `
     <div class="cap">Capítulo 3 · Depois de abrir</div>
     <h2>Todo mês e <em>todo ano</em></h2>
@@ -734,16 +733,25 @@ const PAGINAS = [
   { html: `
     <div class="cap">Capítulo 3 · Nota fiscal</div>
     <h2>A sua <em>primeira nota</em></h2>
-    <p>O MEI emite nota pelo <b>Emissor Nacional de NFS-e</b>:</p>
+    <p>O MEI emite nota de serviço pelo <b>Emissor Nacional de NFS-e</b>, do governo. É gratuito:</p>
     <ol class="passos compacto">
-      <li><b>Entre</b>Use a sua conta gov.br e toque em "Nova NFS-e".</li>
-      <li><b>Quem pagou</b>Informe o CNPJ ou o CPF da marca ou da plataforma.</li>
-      <li><b>O serviço</b>Escolha o código e descreva: "Produção de 2 vídeos para a marca X".</li>
-      <li><b>Valor</b>Coloque o valor combinado e emita.</li>
-      <li><b>Envie</b>Baixe o PDF e mande para quem vai te pagar.</li>
+      <li><b>Entre no Emissor</b>Abra o site do Emissor Nacional e entre com a sua conta gov.br.</li>
+      <li><b>Nova nota</b>Toque em "Nova NFS-e" (ou "Emissão completa").</li>
+      <li><b>Data</b>Em "Data de competência", coloque o dia em que você fez o trabalho.</li>
+      <li><b>Quem vai pagar</b>Em "Tomador", digite o CNPJ da marca ou da plataforma. Os dados aparecem sozinhos.</li>
     </ol>
     <div class="links"><a class="lk" href="https://www.nfse.gov.br/EmissorNacional" target="_blank" rel="noopener">Emissor Nacional de NFS-e</a></div>`,
     postit: { t: "A primeira nota dá um frio na barriga, mas depois leva 2 minutinhos!", cor: "rosa" } },
+  { html: `
+    <div class="cap">Capítulo 3 · Nota fiscal</div>
+    <h2>Terminando a <em>nota</em></h2>
+    <ol class="passos compacto" start="5">
+      <li><b>O serviço</b>Informe a sua cidade e o código do serviço de produção de vídeo e conteúdo. Na primeira vez, confirme com um contador.</li>
+      <li><b>Descrição</b>Escreva o que foi feito, por exemplo: "Produção de 2 vídeos UGC para a marca X, campanha de março".</li>
+      <li><b>Valor</b>Coloque o valor combinado. Como MEI, você não paga imposto por nota: ele já está no DAS do mês.</li>
+      <li><b>Emita e envie</b>Confira tudo, toque em "Emitir", baixe o PDF e mande para quem vai te pagar.</li>
+    </ol>
+    <div class="caixa-dica"><b>Guarde todas as notas:</b> elas ajudam na declaração anual do MEI.</div>` },
 
   // ---------------- 5. Nichos
   { id: "nichos", html: `
@@ -1329,9 +1337,30 @@ Pensei em um vídeo para vocês: [gancho ou ideia em 1 ou 2 frases]. Posso manda
       <li><b>Pense em volume:</b> mande para várias marcas por semana. Algumas vão responder.</li>
     </ul>`, postit: { t: "Um 'não' ou um silêncio não é sobre você. É só uma marca. Bora para a próxima!" } },
 
-  // ---------------- Entregando o material
+  // ---------------- Contrato e entrega
   { id: "entrega", html: `
-    <div class="cap">Entregando o material</div>
+    <div class="cap">Contrato e entrega · Contrato</div>
+    <h2>Feche com um <em>contrato</em></h2>
+    <p>Antes de gravar, coloque no papel o que foi combinado. Ele protege você e a marca e deve ter:</p>
+    <ul class="itens">
+      <li><b>O que vai ser entregue:</b> quantos vídeos, de quanto tempo e em qual formato.</li>
+      <li><b>Prazo:</b> a data de entrega e quanto tempo a marca tem para aprovar.</li>
+      <li><b>Pagamento:</b> o valor, a forma (Pix) e quando: 50% antes e 50% na entrega, ou 100% depois do vídeo aprovado e enviado.</li>
+      <li><b>Ajustes:</b> quantas rodadas de alteração estão incluídas.</li>
+    </ul>
+    <p class="aviso" style="margin-top:8px">Continua na próxima página →</p>` },
+  { html: `
+    <div class="cap">Contrato e entrega · Contrato</div>
+    <h2>Uso do vídeo e <em>assinatura</em></h2>
+    <ul class="itens">
+      <li><b>Direito de uso:</b> onde a marca pode usar o vídeo (redes sociais, anúncios) e por quanto tempo, por exemplo 3 meses. Depois disso, o uso é renovado com um valor extra.</li>
+      <li><b>Assinatura das duas partes:</b> você e a marca precisam assinar.</li>
+    </ul>
+    <div class="caixa-dica"><b>Assinatura gratuita pelo gov.br:</b> com a sua conta gov.br (prata ou ouro) você assina o PDF do contrato pelo celular, e a assinatura tem validade jurídica. A marca pode assinar do mesmo jeito.</div>
+    <div class="links"><a class="lk" href="https://www.gov.br/governodigital/pt-br/identidade/assinatura-eletronica" target="_blank" rel="noopener">Assinar pelo gov.br</a></div>
+    <p class="aviso" style="margin-top:10px">Quer algo ainda mais profissional? Um advogado pode montar um modelo de contrato só seu.</p>` },
+  { html: `
+    <div class="cap">Contrato e entrega · Envio</div>
     <h2>Como enviar o seu <em>material</em></h2>
     <p>Vídeos prontos e revisados? Existem dois jeitos simples de entregar para a marca:</p>
     <ul class="itens">
@@ -1340,7 +1369,16 @@ Pensei em um vídeo para vocês: [gancho ou ideia em 1 ou 2 frases]. Posso manda
     </ul>
     <div class="caixa-dica"><b>Na dúvida, pergunte</b> qual a marca prefere. E dê um nome claro a cada arquivo, como <b>marca_video1_gancho1</b>.</div>` },
   { html: `
-    <div class="cap">Entregando o material · WhatsApp</div>
+    <div class="cap">Contrato e entrega · Aprovação</div>
+    <h2>Prévia com <em>marca d'água</em></h2>
+    <p>Fechou direto com a marca pelo WhatsApp, sem plataforma ou agência? Mande a prévia com uma <b>marca d'água suave</b>: a marca vê tudo, mas não usa sem você.</p>
+    <ol class="passos compacto">
+      <li><b>No CapCut</b>Abra o vídeo pronto, toque em "Texto" e escreva "@seuusuario · prévia".</li>
+      <li><b>Deixe suave</b>Baixe a opacidade do texto para uns 30%, coloque no meio da tela e estique até o fim do vídeo. Depois é só exportar.</li>
+    </ol>
+    <div class="caixa-dica"><b>Sem marca d'água</b>, só depois da aprovação e do pagamento.</div>` },
+  { html: `
+    <div class="cap">Contrato e entrega · WhatsApp</div>
     <h2>Enviando pelo <em>WhatsApp</em></h2>
     <p>Envie sempre como <b>documento</b>. Pela galeria, o WhatsApp diminui a qualidade do vídeo.</p>
     <ol class="passos compacto">
@@ -1350,7 +1388,7 @@ Pensei em um vídeo para vocês: [gancho ou ideia em 1 ou 2 frases]. Posso manda
     </ol>
     <div class="links"><button class="lk escuro" data-video="tutorial-whatsapp.mp4">▶ Ver o tutorial em vídeo</button></div>` },
   { html: `
-    <div class="cap">Entregando o material · Google Drive</div>
+    <div class="cap">Contrato e entrega · Google Drive</div>
     <h2>Enviando por link do <em>Drive</em></h2>
     <p>Suba os vídeos no Drive (é grátis) e mande só o link.</p>
     <ol class="passos compacto">
