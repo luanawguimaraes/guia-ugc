@@ -315,6 +315,14 @@
   .itens li::before{content:"✓";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--rosa-bg);color:var(--rosa-esc);font-weight:900;font-size:12px;display:grid;place-items:center}
   .itens.verde li::before{background:#E8F0E6;color:#3F6B45}
   .itens b{font-weight:800}
+  button.cta{border:0;cursor:pointer;font-family:inherit}
+  .modelos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .modelo-card{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:16px;background:#fff;border:1.5px solid #F3E1E8}
+  .modelo-card .paleta{display:flex;gap:4px;margin-bottom:4px}
+  .modelo-card .paleta i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
+  .modelo-card b{font-size:13.5px;line-height:1.25}
+  .modelo-card small{font-size:11.5px;line-height:1.35;color:#8A7A80}
+  .modelo-card .lk{align-self:flex-start;margin-top:6px}
   .caixa-dica{margin-top:14px;border-radius:16px;padding:14px 16px;background:#FFF6D6;font-size:13.5px;line-height:1.55;color:#5A4A22}
   .caixa-dica b{color:#3B2E10}
   .ordem{display:flex;gap:8px;margin-top:10px}
@@ -600,8 +608,7 @@ const PAGINAS = [
       <li>Já vem com a estrutura que as marcas gostam de ver.</li>
       <li>Fica com cara profissional desde o primeiro envio.</li>
     </ul>
-    <a class="cta verde-bt" href="#" onclick="return false">Ver modelos de portfólio prontos →</a>
-    <p class="aviso">Link dos modelos em breve.</p>` },
+    <button class="cta verde-bt" data-ir="modelos">Ver modelos de portfólio prontos →</button>` },
   { html: `
     <div class="cap verde-t">🌱 Sem investir · 4 de 6</div>
     <h2>Grave com o que <em>você já tem</em></h2>
@@ -1093,8 +1100,29 @@ Antes de entregar, revise: o gancho fala com quem assiste e promete um benefíci
       <div class="b"><strong>Personalizado</strong>Criado comigo, do zero, com a sua cara.</div>
       <div class="a"><strong>Pronto</strong>Modelos mais simples para editar e usar já.</div>
     </div>
-    <div class="links" style="margin-top:16px"><a class="lk grande escuro" href="https://wa.me/5511963604439?text=Oi%2C%20Luana!%20Vi%20o%20Guia%20UGC%20e%20quero%20o%20meu%20portf%C3%B3lio%20personalizado." target="_blank" rel="noopener">Quero o personalizado</a><a class="lk grande" href="#" onclick="return false">Ver os modelos prontos</a></div>
-    <p class="aviso">Link dos modelos prontos em breve.</p>` },
+    <div class="links" style="margin-top:16px"><a class="lk grande escuro" href="https://wa.me/5511963604439?text=Oi%2C%20Luana!%20Vi%20o%20Guia%20UGC%20e%20quero%20o%20meu%20portf%C3%B3lio%20personalizado." target="_blank" rel="noopener">Quero o personalizado</a><button class="lk grande" data-ir="modelos">Ver os modelos prontos</button></div>` },
+
+  // ---------------- Modelos prontos de portfólio (links de modelo do Canva)
+  { id: "modelos", html: `
+    <div class="cap">Capítulo 9 · Modelos prontos</div>
+    <h2>Modelos <em>prontos</em></h2>
+    <p>Toque em <b>Usar este modelo</b> e o Canva cria uma cópia só sua para editar.</p>
+    <div class="modelos-grid">${[
+      ["Editorial Chocolate e Azul", "Elegante, com cara de revista.", ["#F3EBDD", "#4A2C21", "#9DB4CC", "#6B1E2A"], "https://canva.link/5la17ozot19vsxo"],
+      ["Mesa Terracota", "Quente e acolhedor, com fotos polaroid.", ["#EDE9E4", "#A95332", "#839282", "#693316"], "https://canva.link/gwyx57u9h4xravo"],
+      ["Vinho e Rosa", "Fundo escuro, moderno e marcante.", ["#30160F", "#54110F", "#F39FA9", "#F7E4D7"], "https://canva.link/qv0fvp2l4co9wgj"],
+      ["Papelaria Pastel", "Leve e delicado, em tons pastel.", ["#FDF8FB", "#CDB4F6", "#B8E6D2", "#FFB7CE"], "https://canva.link/2bdmb8m9bdslt1s"]
+    ].map(([n, d, cs, u]) => `<div class="modelo-card"><div class="paleta">${cs.map(c => `<i style="background:${c}"></i>`).join("")}</div><b>${n}</b><small>${d}</small><a class="lk" href="${u}" target="_blank" rel="noopener">Usar este modelo ↗</a></div>`).join("")}</div>` },
+  { html: `
+    <div class="cap">Capítulo 9 · Modelos prontos</div>
+    <h2>Como editar e <em>publicar</em></h2>
+    <ol class="passos compacto">
+      <li><b>Abra o modelo</b>Toque em "Usar este modelo" e depois em <b>Editar modelo</b>.</li>
+      <li><b>Troque o conteúdo</b>Coloque as suas fotos, textos, vídeos e logos. O que não usar, é só apagar.</li>
+      <li><b>Publique</b>Toque em <b>Publicar</b> (ou nos três pontinhos › Publicar) e confirme.</li>
+      <li><b>Copie o link</b>Aparece "Seu site foi publicado". Toque em <b>Visualizar site</b> e copie o link para mandar às marcas.</li>
+    </ol>
+    <div class="links"><button class="lk escuro" data-video="tutorial-publicar-canva.mp4">▶ Ver o tutorial em vídeo</button></div>` },
 
   // ---------------- 13. Quanto cobrar
   { id: "cobrar", html: `
