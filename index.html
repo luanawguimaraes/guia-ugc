@@ -188,7 +188,7 @@
   .carta p{font-size:13.5px;line-height:1.6} .carta h2{font-size:42px}
   .assinatura{font-family:Caveat,cursive;font-size:30px!important;color:var(--rosa-esc)!important;text-align:right;margin-top:10px}
   .prompt{margin-top:8px;border-radius:14px;padding:12px 14px;background:#F7F2F4;font-size:12.5px;line-height:1.55;color:var(--tinta);border-left:0;font-style:italic}
-  .prompt+.lk{margin-top:8px}  .fotos-ugc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}  .fotos-ugc a{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:9/13;box-shadow:0 8px 16px -10px rgba(70,30,40,.5)}  .fotos-ugc img{width:100%;height:100%;object-fit:cover;display:block}  .fotos-ugc span{position:absolute;left:6px;bottom:6px;background:rgba(255,255,255,.9);color:var(--rosa-esc);font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px}  .guia-foto{display:block;margin-top:10px;border-radius:14px;overflow:hidden;box-shadow:0 10px 22px -12px rgba(70,30,40,.45)}  .guia-foto img{display:block;width:100%;max-height:325px;object-fit:contain;background:#F7F0EA}  .prompt.longo{max-height:220px;overflow-y:auto;font-style:normal;font-size:12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}  .diferenciais{display:grid;gap:7px;margin-top:8px}
+  .prompt+.lk{margin-top:8px}  .fotos-ugc{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}.fotos-ugc a{grid-column:span 2}.fotos-ugc a:nth-child(4){grid-column:2/span 2}.fotos-ugc a:nth-child(5){grid-column:4/span 2}  .fotos-ugc a{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:9/13;box-shadow:0 8px 16px -10px rgba(70,30,40,.5)}  .fotos-ugc img{width:100%;height:100%;object-fit:cover;display:block}  .fotos-ugc span{position:absolute;left:6px;bottom:6px;background:rgba(255,255,255,.9);color:var(--rosa-esc);font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px}  .guia-foto{display:block;margin-top:10px;border-radius:14px;overflow:hidden;box-shadow:0 10px 22px -12px rgba(70,30,40,.45)}  .guia-foto img{display:block;width:100%;max-height:325px;object-fit:contain;background:#F7F0EA}  .prompt.longo{max-height:225px;overflow-y:scroll;touch-action:pan-y;border:1.5px solid #EED3DE;font-style:normal;font-size:12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}  .diferenciais{display:grid;gap:7px;margin-top:8px}
   .diferenciais div{border-radius:13px;padding:9px 12px;background:#F7F2F4;font-size:12.5px;line-height:1.45;color:var(--suave)}
   .diferenciais div b{display:block;font-size:13.5px;color:var(--tinta);margin-bottom:1px}
   .marcas{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
@@ -251,7 +251,7 @@
   .formatos-lista button{border:1.5px solid #EED3DE;background:#fff;border-radius:14px;padding:10px 12px;text-align:left;font:800 13.5px Mulish,sans-serif;color:var(--tinta);cursor:pointer}
   .formatos-lista button:hover{border-color:var(--rosa);color:var(--rosa-esc)}
   .fmt p{font-size:13px;line-height:1.5} .fmt h2{font-size:42px;margin:10px 0 10px} .fmt .passos.compacto li{padding:5px 0 5px 40px}
-  .email-ex{margin-top:8px;border-radius:14px;background:#fff;border:1.5px solid #EED3DE;padding:11px 13px;font-size:12.5px;line-height:1.45;max-height:285px;overflow-y:auto;overscroll-behavior:contain} .email-ex p{margin:0 0 8px} .email-ex .et{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--rosa);border-radius:99px;padding:2px 8px;margin:0 6px 2px 0}border-radius:14px;padding:10px 12px;background:#FFF6D6;font-size:13px;line-height:1.45;color:#5A4A22}
+  .email-ex{margin-top:8px;border-radius:14px;background:#fff;border:1.5px solid #EED3DE;padding:11px 13px;font-size:12.5px;line-height:1.45;max-height:285px;overflow-y:auto;overscroll-behavior:contain} .email-ex p{margin:0 0 8px} .email-ex.aberto{max-height:none;overflow:visible}.email-ex .et{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--rosa);border-radius:99px;padding:2px 8px;margin:0 6px 2px 0}border-radius:14px;padding:10px 12px;background:#FFF6D6;font-size:13px;line-height:1.45;color:#5A4A22}
   .fala > b:first-child{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
   .celulares.mini{gap:12px;margin-top:10px}
   .celulares.mini .cel{width:86px;height:128px;border-radius:18px;border-width:4px;padding:8px}
@@ -1279,21 +1279,27 @@ Antes de entregar, revise: o gancho fala com quem assiste e promete um benefíci
   { html: `
     <div class="cap">Como abordar marcas · E-mail</div>
     <h2>Um e-mail que <em>funciona</em></h2>
-    <p>Exemplo com cada parte explicada (role a caixa para ler tudo):</p>
-    <div class="email-ex">
+    <p>Exemplo com cada parte explicada:</p>
+    <div class="email-ex aberto">
       <p><span class="et">1 · Assunto curioso</span><b>Uma ideia de vídeo que o seu público vai salvar</b></p>
       <p><span class="et">2 · Conexão real</span>Oi, equipe [Marca]! Sou a Ana, creator UGC de skincare. Uso o sérum de vocês há 2 meses e ele virou o primeiro passo da minha rotina da noite.</p>
       <p><span class="et">3 · Ideia de vídeo</span>Pensei em um vídeo "3 erros que eu cometia antes de usar sérum", com o produto entrando como a solução.</p>
-      <p><span class="et">4 · Prova</span>Um vídeo meu nesse formato passou de 80 mil visualizações: [link].</p>
+      <p style="margin:0"><span class="et">4 · Prova</span>Um vídeo meu nesse formato passou de 80 mil visualizações: [link].</p>
+    </div>
+    <p class="aviso" style="margin-top:8px">Continua na próxima página →</p>` },
+  { html: `
+    <div class="cap">Como abordar marcas · E-mail</div>
+    <h2>Um e-mail que <em>funciona</em> (2)</h2>
+    <div class="email-ex aberto">
       <p><span class="et">5 · Para quem</span>Falo com mulheres de 25 a 35 anos, de pele oleosa, que querem uma rotina simples.</p>
       <p><span class="et">6 · Portfólio</span>Meu portfólio vai em anexo e também neste link: [link].</p>
       <p style="margin:0"><span class="et">7 · Pergunta final</span>Bora tirar essa ideia do papel? Posso mandar um roteiro ainda esta semana.<br>Ana · (00) 00000-0000</p>
     </div>
-    <p class="aviso" style="margin-top:8px">Escreva do seu jeito e no tom da marca. Um toque de humor ou personalidade ajuda o e-mail a ser lembrado.</p>` },
+    <div class="caixa-dica">Escreva do seu jeito e no tom da marca. Um toque de humor ou personalidade ajuda o e-mail a ser lembrado.</div>` },
   { html: `
     <div class="cap">Como abordar marcas · E-mail</div>
     <h2>Modelo de <em>e-mail</em></h2>
-    <p>Troque o que está entre [colchetes] e adapte ao seu jeito de falar:</p>
+    <p>Troque o que está entre [colchetes] e adapte ao seu jeito de falar. <b>Deslize dentro da caixa</b> para ler tudo ↓</p>
     <div class="prompt longo" id="msgEmail">Assunto: Uma ideia de vídeo para o [produto]
 
 Olá, equipe [marca]!
@@ -1448,6 +1454,7 @@ Vamos conversar sobre essa parceria?
       <div><b>Pinterest</b><span>Referências de cenário, luz e enquadramento.</span><a class="lk" href="https://br.pinterest.com/" target="_blank" rel="noopener">Abrir</a></div>
       <div><b>Planilha de controle</b><span>A planilha pronta do guia: abre no Excel, no Google Planilhas ou no Numbers.</span><a class="lk" href="https://guiaugc.luanaguimaraes.com.br/planilha-controle-ugc.xlsx" target="_blank" rel="noopener">Baixar</a></div>
       <div><b>Google Agenda</b><span>Datas de gravação e de entrega de cada trabalho.</span><a class="lk" href="https://calendar.google.com/" target="_blank" rel="noopener">Abrir</a></div>
+      <div><b>SaveClip</b><span>Perdeu um vídeo seu que já está no Instagram? Cole o link do post e baixe de volta em MP4.</span><a class="lk" href="https://saveclip.app/pt9/instagram-reels-video-download" target="_blank" rel="noopener">Abrir</a></div>
       <div><b>App MEI</b><span>Pagar o DAS e acompanhar o seu CNPJ.</span><a class="lk" href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor" target="_blank" rel="noopener">Abrir</a></div>
     </div>` },
 
