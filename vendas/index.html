@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia UGC do Zero · e-book da Luana Guimarães</title>
+<meta name="description" content="Do primeiro vídeo à primeira marca: o passo a passo para começar no UGC do zero. E-book por R$ 19,99.">
+<meta property="og:title" content="Guia UGC do Zero">
+<meta property="og:description" content="Do primeiro vídeo à primeira marca: tudo o que você precisa para começar no UGC.">
+<meta property="og:image" content="luana.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --creme:#FEF8E7; --papel:#FFFDF7; --tinta:#2B2B2B; --suave:#6B6466;
+    --rosa:#DE3F80; --rosa-esc:#C72D67; --rosa-cl:#EA70A5; --rosa-bg:#FCE4EE;
+    --grad:linear-gradient(90deg,#C72D67,#EA70A5);
+    --sombra:0 18px 40px -18px rgba(199,45,103,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Mulish,sans-serif;color:var(--tinta);line-height:1.6;
+    background:
+      radial-gradient(700px 520px at 85% 0%,rgba(234,112,165,.22),transparent 70%),
+      linear-gradient(rgba(43,43,43,.04) 1px,transparent 1px) 0 0/34px 34px,
+      linear-gradient(90deg,rgba(43,43,43,.04) 1px,transparent 1px) 0 0/34px 34px,var(--creme)}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .serif{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em}
+  em{font-style:italic;color:var(--rosa-esc)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--rosa-esc)}
+  .kicker::before{content:"";width:26px;height:2px;background:var(--rosa)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 30px;border-radius:999px;background:var(--grad);color:#fff;font-weight:900;font-size:16px;text-decoration:none;box-shadow:var(--sombra);transition:transform .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.claro{background:#fff;color:var(--rosa-esc);box-shadow:0 10px 26px -14px rgba(0,0,0,.35)}
+
+  /* topo */
+  header{position:sticky;top:0;z-index:5;background:rgba(254,248,231,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(199,45,103,.12)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:"Instrument Serif",serif;font-size:24px;text-decoration:none}
+  header .btn{padding:10px 20px;font-size:14px}
+
+  /* hero */
+  .hero{padding:64px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(44px,6.4vw,78px);line-height:.95;margin:18px 0 20px}
+  .hero p.lead{font-size:19px;color:var(--suave);max-width:520px}
+  .preco{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px}
+  .valor{line-height:1.1}
+  .valor small{display:block;font-size:13px;color:var(--suave);font-weight:700}
+  .valor b{font-size:38px;font-weight:900;color:var(--rosa-esc)}
+  .garantias{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:13.5px;font-weight:700;color:var(--suave)}
+  .garantias span::before{content:"✓ ";color:var(--rosa)}
+  .vitrine{position:relative;height:500px}
+  .livro{position:absolute;left:0;top:20px;width:290px;height:420px;border-radius:6px 16px 16px 6px;background:var(--grad);color:#fff;padding:34px 30px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-5deg);box-shadow:-10px 0 0 rgba(0,0,0,.08) inset,0 30px 60px -20px rgba(199,45,103,.6);z-index:2}
+  .livro .faixa{font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;opacity:.9}
+  .livro h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:62px;line-height:.88}
+  .livro p{font-size:13px;opacity:.92;margin-top:12px}
+  .livro .autora{font-family:Caveat,cursive;font-size:22px}
+  .foto-lu{position:absolute;right:0;top:50px;width:270px;height:360px;border-radius:24px;overflow:hidden;border:8px solid #fff;box-shadow:0 24px 50px -24px rgba(0,0,0,.4);transform:rotate(4deg)}
+  .foto-lu img{width:100%;height:100%;object-fit:cover;display:block}
+  .bilhete{position:absolute;right:20px;bottom:6px;background:#FFF3B0;padding:14px 18px;font-family:Caveat,cursive;font-size:22px;line-height:1.1;transform:rotate(-3deg);box-shadow:0 12px 24px -14px rgba(0,0,0,.35);z-index:3;max-width:210px}
+
+  section{padding:72px 0}
+  .titulo{text-align:center;max-width:680px;margin:0 auto 40px}
+  .titulo h2{font-size:clamp(36px,4.6vw,54px);line-height:1;margin-top:12px}
+  .titulo p{color:var(--suave);margin-top:14px;font-size:17px}
+
+  /* pra quem é */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:var(--papel);border:1.5px solid #F3D9E3;border-radius:20px;padding:24px 22px}
+  .card .ic{font-size:28px}
+  .card b{display:block;font-size:17px;margin:10px 0 6px}
+  .card p{font-size:14.5px;color:var(--suave)}
+
+  /* conteúdo */
+  .partes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .parte{background:#fff;border-radius:20px;padding:24px;box-shadow:0 14px 30px -22px rgba(199,45,103,.5)}
+  .parte .n{font-family:"Instrument Serif",serif;font-size:40px;line-height:1;color:var(--rosa-cl)}
+  .parte b{display:block;font-size:17px;margin:6px 0 10px}
+  .parte ul{list-style:none;font-size:14.5px;color:var(--suave)}
+  .parte li{padding:5px 0;border-top:1px dashed #F0D3DE}
+  .parte li:first-child{border-top:0}
+
+  /* bônus */
+  .bonus{background:var(--grad);color:#fff;border-radius:32px;padding:56px 44px}
+  .bonus .kicker{color:#fff}.bonus .kicker::before{background:#fff}
+  .bonus h2{font-size:clamp(34px,4.4vw,52px);line-height:1;margin:12px 0 30px}
+  .bonus h2 em{color:#fff}
+  .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .bgrid div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:18px}
+  .bgrid b{display:block;font-size:16px;margin-bottom:4px}
+  .bgrid span{font-size:14px;opacity:.92}
+
+  /* formatos */
+  .formatos{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:820px;margin:0 auto}
+  .fmt{background:var(--papel);border:1.5px solid #F3D9E3;border-radius:22px;padding:26px;display:flex;gap:16px;align-items:flex-start}
+  .fmt .ic{font-size:30px}
+  .fmt b{font-size:18px}
+  .fmt p{color:var(--suave);font-size:14.5px;margin-top:4px}
+
+  /* fotos */
+  .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:0 auto}
+  .fotos img{width:100%;aspect-ratio:9/12;object-fit:cover;border-radius:18px;display:block;box-shadow:0 16px 30px -22px rgba(0,0,0,.45)}
+
+  /* sobre */
+  .sobre .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+  .sobre .ft{border-radius:26px;overflow:hidden;aspect-ratio:4/5;border:8px solid #fff;box-shadow:0 24px 50px -26px rgba(0,0,0,.4);transform:rotate(-2deg)}
+  .sobre .ft img{width:100%;height:100%;object-fit:cover;display:block}
+  .sobre h2{font-size:clamp(36px,4.4vw,52px);line-height:1;margin:12px 0 18px}
+  .sobre p{color:var(--suave);font-size:16.5px;margin-bottom:12px}
+  .assinatura{font-family:Caveat,cursive;font-size:30px;color:var(--rosa-esc)}
+
+  /* faq */
+  .faq{max-width:760px;margin:0 auto}
+  details{background:#fff;border-radius:18px;padding:18px 22px;margin-bottom:12px;box-shadow:0 10px 24px -20px rgba(199,45,103,.5)}
+  summary{font-weight:800;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--rosa);font-size:22px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--suave);margin-top:10px;font-size:15px}
+
+  /* final */
+  .final{text-align:center;padding:84px 0}
+  .final h2{font-size:clamp(40px,5.4vw,66px);line-height:.98;max-width:760px;margin:14px auto 18px}
+  .final p{color:var(--suave);font-size:17px;max-width:560px;margin:0 auto 28px}
+  footer{text-align:center;padding:30px 20px 40px;font-size:13px;color:var(--suave)}
+
+  @media (max-width:900px){
+    .hero .wrap,.sobre .wrap{grid-template-columns:1fr}
+    .vitrine{height:440px;max-width:430px;margin:0 auto;width:100%}
+    .livro{width:250px;height:350px;padding:28px 24px}
+    .livro h2{font-size:52px}
+    .foto-lu{width:200px;height:280px}
+    .cards{grid-template-columns:1fr 1fr}
+    .partes,.bgrid{grid-template-columns:1fr 1fr}
+    .sobre .ft{max-width:340px}
+  }
+  @media (max-width:600px){
+    section{padding:56px 0}
+    .hero{padding:40px 0 48px}
+    .cards,.partes,.bgrid,.formatos{grid-template-columns:1fr}
+    .bonus{padding:40px 24px;border-radius:26px}
+    .vitrine{height:400px}
+    .livro{left:0;width:220px;height:310px}
+    .livro h2{font-size:46px}
+    .foto-lu{width:170px;height:240px;top:60px}
+    .bilhete{font-size:19px;max-width:170px;right:6px}
+    header .btn{padding:9px 16px;font-size:13px}
+    .btn{width:100%}
+    header .btn{width:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#topo">Guia <em>UGC</em> do zero</a>
+    <a class="btn js-comprar" href="#comprar">Quero o guia</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <span class="kicker">E-book · Luana Guimarães</span>
+      <h1 class="serif">Do primeiro vídeo à <em>primeira marca</em></h1>
+      <p class="lead">O passo a passo para começar no UGC do zero: o que gravar, como montar o seu portfólio, quanto cobrar e onde encontrar marcas que pagam.</p>
+      <div class="preco" id="comprar">
+        <div class="valor"><small>acesso imediato por</small><b>R$ 19,99</b></div>
+        <a class="btn js-comprar" href="#comprar">Quero o meu guia →</a>
+      </div>
+      <div class="garantias"><span>Pix ou cartão</span><span>Garantia de 7 dias</span><span>Site + PDF</span></div>
+    </div>
+    <div class="vitrine" aria-hidden="true">
+      <div class="livro">
+        <div class="faixa">e-book · Luana Guimarães</div>
+        <div><h2>Guia <em style="color:#fff">UGC</em><br>do zero</h2><p>Do primeiro vídeo à primeira marca.</p></div>
+        <div class="autora">por Luana Guimarães</div>
+      </div>
+      <div class="foto-lu"><img src="luana.jpg" alt=""></div>
+      <div class="bilhete">feito para quem está começando ♡</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRA QUEM É -->
+<section>
+  <div class="wrap">
+    <div class="titulo">
+      <span class="kicker">Pra quem é</span>
+      <h2 class="serif">Esse guia é <em>pra você</em> se…</h2>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="ic">🌱</span><b>Quer começar do zero</b><p>Nunca fez UGC e não sabe nem por onde começar.</p></div>
+      <div class="card"><span class="ic">📱</span><b>Só tem o celular</b><p>Quer gravar com o que já tem em casa, sem gastar com equipamento.</p></div>
+      <div class="card"><span class="ic">💸</span><b>Não sabe quanto cobrar</b><p>Fica perdida na hora de passar valor e negociar com a marca.</p></div>
+      <div class="card"><span class="ic">✉️</span><b>Grava, mas não fecha</b><p>Já tem vídeos, mas as marcas não respondem as suas mensagens.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE TEM DENTRO -->
+<section>
+  <div class="wrap">
+    <div class="titulo">
+      <span class="kicker">O que tem dentro</span>
+      <h2 class="serif">Tudo o que você precisa, <em>em ordem</em></h2>
+      <p>Mais de 90 páginas divididas em 6 partes, do básico até o seu primeiro mês trabalhando.</p>
+    </div>
+    <div class="partes">
+      <div class="parte"><span class="n">01</span><b>Entendendo o UGC</b><ul><li>O que é UGC</li><li>UGC × influenciadora</li><li>Começar sem investir ou investindo</li></ul></div>
+      <div class="parte"><span class="n">02</span><b>Preparando a base</b><ul><li>Como abrir o MEI</li><li>Emitindo a sua primeira nota</li><li>Nichos e subnichos</li></ul></div>
+      <div class="parte"><span class="n">03</span><b>Criando os vídeos</b><ul><li>12 formatos com exemplos em vídeo</li><li>Estilos de gravação</li><li>Ganchos e chamadas para ação</li></ul></div>
+      <div class="parte"><span class="n">04</span><b>Montando o portfólio</b><ul><li>Grave em casa, mesmo sem marca</li><li>Roteiro com o ChatGPT, do jeito certo</li><li>Fotos, textos e valores do portfólio</li></ul></div>
+      <div class="parte"><span class="n">05</span><b>Conseguindo trabalho</b><ul><li>Quanto cobrar e como negociar</li><li>Permuta: quando vale a pena</li><li>Plataformas, agências e e-mail para marcas</li><li>Contrato e entrega do material</li></ul></div>
+      <div class="parte"><span class="n">06</span><b>Próximos passos</b><ul><li>O seu Instagram como vitrine</li><li>Plano para os primeiros 30 dias</li><li>Apps que facilitam a rotina</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- BÔNUS -->
+<section>
+  <div class="wrap">
+    <div class="bonus">
+      <span class="kicker">Vem junto</span>
+      <h2 class="serif">Ferramentas prontas para <em>usar hoje</em></h2>
+      <div class="bgrid">
+        <div><b>4 modelos de portfólio</b><span>Prontos no Canva: é só trocar as fotos, os textos e os vídeos.</span></div>
+        <div><b>Calculadora de orçamento</b><span>Para saber quanto cobrar por cada trabalho.</span></div>
+        <div><b>Planilha de controle</b><span>Marcas, prazos e pagamentos, tudo num lugar só.</span></div>
+        <div><b>Modelo de e-mail</b><span>Pronto para copiar e mandar para as marcas.</span></div>
+        <div><b>+25 plataformas e agências</b><span>Gratuitas e pagas, com os links para se cadastrar.</span></div>
+        <div><b>Tutoriais em vídeo</b><span>Áudio limpo de graça, publicar o portfólio, enviar o material.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATOS -->
+<section>
+  <div class="wrap">
+    <div class="titulo">
+      <span class="kicker">Você recebe</span>
+      <h2 class="serif">Leia do jeito que <em>preferir</em></h2>
+    </div>
+    <div class="formatos">
+      <div class="fmt"><span class="ic">📖</span><div><b>Versão site</b><p>Folheia como um livro, funciona no celular e tem os vídeos de exemplo e os botões que abrem as plataformas.</p></div></div>
+      <div class="fmt"><span class="ic">📄</span><div><b>Versão PDF</b><p>Para baixar, guardar no celular e ler quando quiser, mesmo sem internet.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXEMPLOS -->
+<section>
+  <div class="wrap">
+    <div class="titulo">
+      <span class="kicker">Na prática</span>
+      <h2 class="serif">Exemplos <em>de verdade</em></h2>
+      <p>O guia mostra como fazer foto e vídeo UGC com o produto junto de você, num cenário real.</p>
+    </div>
+    <div class="fotos">
+      <img src="foto-ugc-1.jpg" alt="Exemplo de foto UGC com produto pet" loading="lazy">
+      <img src="foto-ugc-2.jpg" alt="Exemplo de foto UGC com joias" loading="lazy">
+      <img src="foto-ugc-3.jpg" alt="Exemplo de foto UGC de beleza" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre">
+  <div class="wrap">
+    <div class="ft"><img src="luana.jpg" alt="Luana Guimarães" loading="lazy"></div>
+    <div>
+      <span class="kicker">Quem escreveu</span>
+      <h2 class="serif">Oi, eu sou a <em>Luana</em></h2>
+      <p>Eu crio portfólios para creators UGC e acompanho de perto quem está começando. Vi muita gente desistir no começo por não saber o que gravar, quanto cobrar ou como falar com uma marca.</p>
+      <p>Por isso juntei neste guia tudo o que eu ensino para as minhas clientes, num passo a passo simples, para você sair do zero com segurança.</p>
+      <span class="assinatura">com carinho, Lu</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="titulo">
+      <span class="kicker">Dúvidas</span>
+      <h2 class="serif">Perguntas <em>frequentes</em></h2>
+    </div>
+    <div class="faq">
+      <details><summary>Como eu recebo o guia?</summary><p>Logo depois do pagamento, você recebe por e-mail o acesso à versão site e o PDF para baixar.</p></details>
+      <details><summary>Preciso de equipamento?</summary><p>Não. O guia ensina a começar só com o celular e o que você já tem em casa.</p></details>
+      <details><summary>Preciso ter seguidores?</summary><p>Não. No UGC a marca paga pelo vídeo, não pelos seus seguidores. O guia mostra plataformas sem número mínimo.</p></details>
+      <details><summary>Preciso do Canva Pro para usar os modelos?</summary><p>Não. Com o Canva gratuito você edita e publica o seu portfólio. O guia explica tudo.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Se não for para você, é só pedir o reembolso.</p></details>
+      <details><summary>Ficou com outra dúvida?</summary><p>Me chama no <a href="https://wa.me/5511963604439?text=Oi%2C%20Luana!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Guia%20UGC." target="_blank" rel="noopener">WhatsApp</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <span class="kicker">Bora começar?</span>
+    <h2 class="serif">O seu primeiro trabalho pago pode começar <em>hoje</em></h2>
+    <p>Acesso imediato ao guia completo, aos modelos de portfólio e às ferramentas, por menos que um lanche.</p>
+    <div class="preco" style="justify-content:center">
+      <div class="valor"><small>pagamento único</small><b>R$ 19,99</b></div>
+      <a class="btn js-comprar" href="#comprar">Quero o meu guia →</a>
+    </div>
+    <div class="garantias" style="justify-content:center"><span>Pix ou cartão</span><span>Garantia de 7 dias</span><span>Site + PDF</span></div>
+  </div>
+</section>
+
+<footer>Guia UGC do Zero · Luana Guimarães</footer>
+
+<script>
+  // Cole aqui o link de pagamento da Kiwify (ou Hotmart). Enquanto estiver vazio, os botões levam para o preço.
+  const LINK_COMPRA = "";
+  if (LINK_COMPRA) document.querySelectorAll(".js-comprar").forEach(a => { a.href = LINK_COMPRA; a.target = "_blank"; a.rel = "noopener"; });
+</script>
+</body>
+</html>
