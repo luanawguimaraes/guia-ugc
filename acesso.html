@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seu acesso · Guia UGC do zero</title>
+<meta name="theme-color" content="#FEF8E7">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{--rosa:#DE3F80;--rosa-esc:#C72D67;--rosa-cl:#F2B6CF;--rosa-bg:#FCE4EE;--creme:#FEF8E7;--papel:#FFFDF7;--tinta:#2B2B2B;--suave:#6B6466;--vinho:#3B2028;
+    --grad:linear-gradient(90deg,#C72D67,#EA70A5)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;min-height:100dvh;font:16px/1.5 Mulish,system-ui,sans-serif;color:var(--tinta);display:flex;justify-content:center;padding:28px 18px 40px;
+    background:var(--creme) linear-gradient(rgba(43,43,43,.045) 1px,transparent 1px) 0 0/28px 28px;
+    background-image:linear-gradient(rgba(43,43,43,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(43,43,43,.045) 1px,transparent 1px);background-size:28px 28px}
+  main{width:100%;max-width:440px}
+  .topo{text-align:center;margin-bottom:22px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--rosa-esc)}
+  h1{font:400 44px/1 "Instrument Serif",serif;margin-top:8px;color:var(--vinho)}
+  h1 em{color:var(--rosa-esc)}
+  .topo p{color:var(--suave);margin-top:10px;font-size:15px}
+  .caixa{background:#fff;border:1px solid #F1E4EA;border-radius:24px;padding:22px;box-shadow:0 24px 50px -36px rgba(59,32,40,.5);margin-bottom:14px}
+  .caixa h2{font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--rosa-esc);margin-bottom:6px}
+  .caixa h3{font-size:19px;font-weight:900;line-height:1.25;color:var(--vinho)}
+  .caixa p{font-size:14.5px;color:var(--suave);margin-top:6px}
+  .senha{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;background:var(--rosa-bg);border:1.5px dashed var(--rosa-cl);border-radius:14px;padding:12px 14px}
+  .senha small{display:block;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa-esc)}
+  .senha b{font-size:24px;letter-spacing:.06em;color:var(--vinho)}
+  .copiar{border:0;background:var(--vinho);color:#fff;border-radius:99px;padding:9px 16px;font:800 13px Mulish,sans-serif;cursor:pointer}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;cursor:pointer;text-decoration:none;border-radius:99px;padding:16px 20px;
+    font:900 14.5px Mulish,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--grad);color:#fff;box-shadow:0 16px 30px -16px rgba(222,63,128,.9)}
+  .btn.claro{background:#fff;color:var(--vinho);border:1.5px solid var(--vinho);box-shadow:none}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .barra{height:8px;border-radius:99px;background:#F4E7EC;overflow:hidden;margin-top:12px;display:none}
+  .barra i{display:block;height:100%;width:0;background:var(--grad);transition:width .2s}
+  .msg{font-size:13.5px;margin-top:10px;color:var(--suave);min-height:1em}
+  .msg.erro{color:#B3261E;font-weight:700}
+  input{width:100%;border:1.5px solid #EED3DE;border-radius:14px;padding:14px 16px;font:700 18px Mulish,sans-serif;letter-spacing:.06em;margin:12px 0;outline:0;background:var(--papel)}
+  input:focus{border-color:var(--rosa)}
+  .ajuda{text-align:center;font-size:13.5px;color:var(--suave);margin-top:18px}
+  .ajuda a{color:var(--rosa-esc);font-weight:800}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="topo">
+    <span class="tag">E-book · Luana Guimarães</span>
+    <h1>Guia UGC <em>do zero</em></h1>
+    <p id="saudacao">O seu acesso ao guia, nas versões site e PDF.</p>
+  </div>
+
+  <!-- trava: pede a senha que foi enviada junto com o link -->
+  <form class="caixa" id="trava">
+    <h2>Seu acesso</h2>
+    <h3>Digite a senha que eu te mandei</h3>
+    <input id="campo" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Senha" aria-label="Senha">
+    <button class="btn" type="submit">Entrar</button>
+    <p class="msg" id="msgTrava"></p>
+  </form>
+
+  <!-- liberado -->
+  <div id="liberado" hidden>
+    <div class="caixa">
+      <h2>1 · Versão site</h2>
+      <h3>Leia no celular, como um livro</h3>
+      <p>Abra o guia e use esta senha para entrar:</p>
+      <div class="senha"><span><small>Senha do e-book</small><b id="mostraSenha"></b></span><button class="copiar" id="copiar" type="button">Copiar</button></div>
+      <a class="btn" href="https://guiaugc.luanaguimaraes.com.br/" target="_blank" rel="noopener">Abrir o e-book ↗</a>
+    </div>
+    <div class="caixa">
+      <h2>2 · Versão PDF</h2>
+      <h3>Baixe para ler quando quiser</h3>
+      <p>O arquivo tem cerca de 3,5 MB e abre no leitor de PDF do celular ou do computador.</p>
+      <button class="btn claro" id="baixar" type="button" style="margin-top:14px">Baixar o PDF ↓</button>
+      <div class="barra" id="barra"><i></i></div>
+      <p class="msg" id="msgPdf"></p>
+    </div>
+  </div>
+
+  <p class="ajuda">Ficou com alguma dúvida? <a href="https://wa.me/5511963604439?text=Oi%2C%20Luana!%20Preciso%20de%20ajuda%20com%20o%20Guia%20UGC." target="_blank" rel="noopener">Me chama no WhatsApp</a></p>
+</main>
+
+<script>
+  // O PDF fica cifrado (guia-pdf.bin). Só abre com a senha certa. Gerado por cifrar.js.
+  const CIFRA = { salt: "wIR11PqhfDjDt3u736Yv4Q==", iter: 250000, teste: "+Pem4we8rH3EyIzDyZA5qmpXnbckmQCCdNO1NG04" };
+  const ARQUIVO = "guia-pdf.bin", NOME_PDF = "Guia-UGC-do-zero.pdf";
+
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  let chave = null, senhaOk = "";
+
+  async function gerarChave(senha) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(CIFRA.salt), iterations: CIFRA.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  }
+  const abrir = (k, dados) => crypto.subtle.decrypt({ name: "AES-GCM", iv: dados.slice(0, 12) }, k, dados.slice(12));
+
+  async function tentar(senha) {
+    senha = senha.trim().toLowerCase();
+    if (!senha) return false;
+    try {
+      const k = await gerarChave(senha);
+      await abrir(k, b64(CIFRA.teste));
+      chave = k; senhaOk = senha;
+      document.getElementById("trava").hidden = true;
+      document.getElementById("liberado").hidden = false;
+      document.getElementById("mostraSenha").textContent = senha;
+      document.getElementById("saudacao").textContent = "Tudo certo! Escolha como quer ler o seu guia.";
+      try { sessionStorage.setItem("guiaSenha", senha); } catch (_) {}
+      return true;
+    } catch (_) { return false; }
+  }
+
+  document.getElementById("trava").addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = document.getElementById("msgTrava");
+    msg.className = "msg"; msg.textContent = "Conferindo…";
+    if (!(await tentar(document.getElementById("campo").value))) { msg.className = "msg erro"; msg.textContent = "Senha incorreta, confira e tente de novo."; }
+  });
+
+  document.getElementById("copiar").addEventListener("click", async e => {
+    try { await navigator.clipboard.writeText(senhaOk); e.target.textContent = "Copiada ✓"; }
+    catch (_) { e.target.textContent = senhaOk; }
+    setTimeout(() => e.target.textContent = "Copiar", 2200);
+  });
+
+  document.getElementById("baixar").addEventListener("click", async () => {
+    const bt = document.getElementById("baixar"), msg = document.getElementById("msgPdf"), barra = document.getElementById("barra"), fill = barra.querySelector("i");
+    bt.disabled = true; msg.className = "msg"; msg.textContent = "Baixando o PDF…"; barra.style.display = "block"; fill.style.width = "0";
+    try {
+      const r = await fetch(ARQUIVO, { cache: "no-store" });
+      if (!r.ok) throw new Error("arquivo");
+      const total = +r.headers.get("content-length") || 3522727, partes = [], leitor = r.body.getReader();
+      let recebido = 0;
+      for (;;) { const { done, value } = await leitor.read(); if (done) break; partes.push(value); recebido += value.length; fill.style.width = Math.min(100, recebido / total * 100) + "%"; }
+      const dados = new Uint8Array(recebido); let p = 0; for (const x of partes) { dados.set(x, p); p += x.length; }
+      const pdf = await abrir(chave, dados);
+      const url = URL.createObjectURL(new Blob([pdf], { type: "application/pdf" }));
+      const a = document.createElement("a"); a.href = url; a.download = NOME_PDF; document.body.appendChild(a); a.click(); a.remove();
+      msg.innerHTML = `Pronto! Se o download não começou, <a href="${url}" target="_blank" style="color:var(--rosa-esc);font-weight:800">toque aqui para abrir o PDF</a>.`;
+      fill.style.width = "100%";
+    } catch (_) {
+      msg.className = "msg erro"; msg.textContent = "Não consegui baixar agora. Confira a internet e tente de novo.";
+    }
+    bt.disabled = false;
+  });
+
+  // se a senha vier no fim do link (…/acesso.html#senha) ou já tiver sido digitada nesta aba, entra direto
+  (async () => {
+    const doLink = decodeURIComponent(location.hash.slice(1));
+    let salva = ""; try { salva = sessionStorage.getItem("guiaSenha") || ""; } catch (_) {}
+    if (doLink && await tentar(doLink)) return;
+    if (salva) await tentar(salva);
+  })();
+</script>
+</body>
+</html>
