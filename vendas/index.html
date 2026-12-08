@@ -86,10 +86,16 @@
   .bonus .kicker{color:#fff}.bonus .kicker::before{background:#fff}
   .bonus h2{font-size:clamp(34px,4.4vw,52px);line-height:1;margin:12px 0 30px}
   .bonus h2 em{color:#fff}
-  .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .bgrid div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:18px}
   .bgrid b{display:block;font-size:16px;margin-bottom:4px}
   .bgrid span{font-size:14px;opacity:.92}
+
+  /* portfólios */
+  .modelos{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;margin:0 auto}
+  .modelos figure{background:#fff;border-radius:20px;padding:10px 10px 14px;box-shadow:0 18px 36px -24px rgba(199,45,103,.55)}
+  .modelos img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}
+  .modelos figcaption{text-align:center;font-weight:800;font-size:15px;margin-top:10px}
 
   /* formatos */
   .formatos{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:820px;margin:0 auto}
@@ -133,12 +139,13 @@
     .foto-lu{width:200px;height:280px}
     .cards{grid-template-columns:1fr 1fr}
     .partes,.bgrid{grid-template-columns:1fr 1fr}
+    .modelos{gap:14px}
     .sobre .ft{max-width:340px}
   }
   @media (max-width:600px){
     section{padding:56px 0}
     .hero{padding:40px 0 48px}
-    .cards,.partes,.bgrid,.formatos{grid-template-columns:1fr}
+    .cards,.partes,.bgrid,.formatos,.modelos{grid-template-columns:1fr}
     .bonus{padding:40px 24px;border-radius:26px}
     .vitrine{height:400px}
     .livro{left:0;width:220px;height:310px}
@@ -196,7 +203,7 @@
       <div class="card"><span class="ic">🌱</span><b>Quer começar do zero</b><p>Nunca fez UGC e não sabe nem por onde começar.</p></div>
       <div class="card"><span class="ic">📱</span><b>Só tem o celular</b><p>Quer gravar com o que já tem em casa, sem gastar com equipamento.</p></div>
       <div class="card"><span class="ic">💸</span><b>Não sabe quanto cobrar</b><p>Fica perdida na hora de passar valor e negociar com a marca.</p></div>
-      <div class="card"><span class="ic">✉️</span><b>Grava, mas não fecha</b><p>Já tem vídeos, mas as marcas não respondem as suas mensagens.</p></div>
+      <div class="card"><span class="ic">🔎</span><b>Não sabe onde achar marcas</b><p>Não faz ideia de onde estão as marcas que pagam por vídeo.</p></div>
     </div>
   </div>
 </section>
@@ -233,7 +240,26 @@
         <div><b>Modelo de e-mail</b><span>Pronto para copiar e mandar para as marcas.</span></div>
         <div><b>+25 plataformas e agências</b><span>Gratuitas e pagas, com os links para se cadastrar.</span></div>
         <div><b>Tutoriais em vídeo</b><span>Áudio limpo de graça, publicar o portfólio, enviar o material.</span></div>
+        <div><b>Apps que eu recomendo</b><span>Os aplicativos que facilitam a gravação, a edição e a organização.</span></div>
+        <div><b>Exemplos em vídeo</b><span>Vídeos de exemplo de cada formato, para você se inspirar.</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIOS -->
+<section>
+  <div class="wrap">
+    <div class="titulo">
+      <span class="kicker">Bônus</span>
+      <h2 class="serif">Os 4 portfólios que <em>vêm junto</em></h2>
+      <p>Modelos prontos no Canva. Você escolhe um, troca as fotos, os textos e os vídeos, e publica o seu site.</p>
+    </div>
+    <div class="modelos">
+      <figure><img src="modelo-editorial.jpg" alt="Modelo de portfólio Editorial Chocolate e Azul" loading="lazy"><figcaption>Editorial Chocolate e Azul</figcaption></figure>
+      <figure><img src="modelo-terracota.jpg" alt="Modelo de portfólio Mesa Terracota" loading="lazy"><figcaption>Mesa Terracota</figcaption></figure>
+      <figure><img src="modelo-vinho.jpg" alt="Modelo de portfólio Vinho e Rosa" loading="lazy"><figcaption>Vinho e Rosa</figcaption></figure>
+      <figure><img src="modelo-pastel.jpg" alt="Modelo de portfólio Papelaria Pastel" loading="lazy"><figcaption>Papelaria Pastel</figcaption></figure>
     </div>
   </div>
 </section>
@@ -258,11 +284,11 @@
     <div class="titulo">
       <span class="kicker">Na prática</span>
       <h2 class="serif">Exemplos <em>de verdade</em></h2>
-      <p>O guia mostra como fazer foto e vídeo UGC com o produto junto de você, num cenário real.</p>
+      <p>O guia te ensina a fazer fotos UGC de verdade: com o produto junto de você, num cenário real.</p>
     </div>
     <div class="fotos">
       <img src="foto-ugc-1.jpg" alt="Exemplo de foto UGC com produto pet" loading="lazy">
-      <img src="foto-ugc-2.jpg" alt="Exemplo de foto UGC com joias" loading="lazy">
+      <img src="foto-ugc-acessorios.jpg" alt="Exemplo de foto UGC de acessórios" loading="lazy">
       <img src="foto-ugc-3.jpg" alt="Exemplo de foto UGC de beleza" loading="lazy">
     </div>
   </div>
