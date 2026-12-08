@@ -48,6 +48,7 @@
   .valor{line-height:1.1}
   .valor small{display:block;font-size:13px;color:var(--suave);font-weight:700}
   .valor b{font-size:38px;font-weight:900;color:var(--rosa-esc)}
+  .valor small.gloss{display:inline-block;margin-top:6px;background:var(--rosa-bg);color:var(--rosa-esc);font-weight:800;border-radius:99px;padding:3px 10px;font-size:12px}
   .garantias{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:13.5px;font-weight:700;color:var(--suave)}
   .garantias span::before{content:"✓ ";color:var(--rosa)}
   .vitrine{position:relative;height:500px}
@@ -61,6 +62,15 @@
   .bilhete{position:absolute;right:20px;bottom:6px;background:#FFF3B0;padding:14px 18px;font-family:Caveat,cursive;font-size:22px;line-height:1.1;transform:rotate(-3deg);box-shadow:0 12px 24px -14px rgba(0,0,0,.35);z-index:3;max-width:210px}
 
   section{padding:72px 0}
+  .revela{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .revela.visivel{opacity:1;transform:none}
+  .livro{animation:flutua 6s ease-in-out infinite}
+  @keyframes flutua{0%,100%{translate:0 0}50%{translate:0 -10px}}
+  .foto-lu{transition:transform .5s}
+  .vitrine:hover .foto-lu{transform:rotate(1deg) translateY(-6px)}
+  .bgrid div{transition:transform .3s,background .3s}
+  .bgrid div:hover{transform:translateY(-4px);background:rgba(255,255,255,.24)}
+  @media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none;transition:none}.livro{animation:none}}
   .titulo{text-align:center;max-width:680px;margin:0 auto 40px}
   .titulo h2{font-size:clamp(36px,4.6vw,54px);line-height:1;margin-top:12px}
   .titulo p{color:var(--suave);margin-top:14px;font-size:17px}
@@ -68,8 +78,12 @@
   /* pra quem é */
   .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .card{background:var(--papel);border:1.5px solid #F3D9E3;border-radius:20px;padding:24px 22px}
-  .card .ic{font-size:28px}
-  .card b{display:block;font-size:17px;margin:10px 0 6px}
+  .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--rosa-bg);color:var(--rosa-esc);flex:none;transition:transform .35s,background .35s,color .35s}
+  .ic svg{width:26px;height:26px}
+  .card{transition:transform .35s,box-shadow .35s,border-color .35s}
+  .card:hover{transform:translateY(-6px);border-color:var(--rosa-cl);box-shadow:0 22px 40px -26px rgba(199,45,103,.6)}
+  .card:hover .ic,.fmt:hover .ic{background:var(--grad);color:#fff;transform:rotate(-6deg) scale(1.06)}
+  .card b{display:block;font-size:17px;margin:16px 0 6px}
   .card p{font-size:14.5px;color:var(--suave)}
 
   /* conteúdo */
@@ -93,14 +107,39 @@
 
   /* portfólios */
   .modelos{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;margin:0 auto}
-  .modelos figure{background:#fff;border-radius:20px;padding:10px 10px 14px;box-shadow:0 18px 36px -24px rgba(199,45,103,.55)}
-  .modelos img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}
-  .modelos figcaption{text-align:center;font-weight:800;font-size:15px;margin-top:10px}
+  .modelos figure{background:#fff;border-radius:20px;padding:10px;box-shadow:0 18px 36px -24px rgba(199,45,103,.55);overflow:hidden;transition:transform .4s,box-shadow .4s}
+  .modelos figure:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 30px 50px -28px rgba(199,45,103,.7)}
+  .modelos figure:nth-child(even):hover{transform:translateY(-6px) rotate(.6deg)}
+  .modelos img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;transition:transform .6s}
+  .modelos figure:hover img{transform:scale(1.04)}
+
+  /* prévia */
+  .folhear{display:flex;align-items:center;justify-content:center;gap:18px}
+  .palco{position:relative;width:min(340px,72vw);aspect-ratio:900/1240;perspective:1600px;touch-action:pan-y}
+  .pg-prev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px 16px 16px 6px;box-shadow:0 30px 60px -28px rgba(70,20,40,.55),-6px 0 0 rgba(0,0,0,.05) inset;transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .7s;backface-visibility:hidden;background:#FFFDF7}
+  .pg-prev.depois{transform:translateX(18px) rotate(3deg) scale(.96);opacity:0;pointer-events:none}
+  .pg-prev.depois.prox1{opacity:.55}
+  .pg-prev.antes{transform:rotateY(-100deg);opacity:0;pointer-events:none}
+  .seta{width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:var(--rosa-esc);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 26px -14px rgba(199,45,103,.6);transition:transform .2s,background .2s,color .2s;flex:none}
+  .seta svg{width:22px;height:22px}
+  .seta:hover{background:var(--grad);color:#fff;transform:scale(1.08)}
+  .seta:disabled{opacity:.35;cursor:default;transform:none;background:#fff;color:var(--rosa-esc)}
+  .pontos{display:flex;justify-content:center;gap:8px;margin-top:22px}
+  .pontos button{width:9px;height:9px;border-radius:99px;border:0;background:#EBC4D4;cursor:pointer;transition:width .3s,background .3s;padding:0}
+  .pontos button.ativo{width:26px;background:var(--rosa)}
+  .dica-folhear{text-align:center;font-size:13px;color:var(--suave);margin-top:10px}
+
+  /* números */
+  .numeros{padding:0 0 10px}
+  .numeros .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .numeros div div,.numeros .wrap>div{background:#fff;border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 14px 30px -24px rgba(199,45,103,.55)}
+  .numeros b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:48px;line-height:1;color:var(--rosa-esc)}
+  .numeros span{font-size:13.5px;font-weight:700;color:var(--suave)}
 
   /* formatos */
-  .formatos{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:820px;margin:0 auto}
-  .fmt{background:var(--papel);border:1.5px solid #F3D9E3;border-radius:22px;padding:26px;display:flex;gap:16px;align-items:flex-start}
-  .fmt .ic{font-size:30px}
+  .formatos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin:0 auto}
+  .fmt{background:var(--papel);border:1.5px solid #F3D9E3;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;transition:transform .35s,box-shadow .35s,border-color .35s}
+  .fmt:hover{transform:translateY(-6px);border-color:var(--rosa-cl);box-shadow:0 22px 40px -26px rgba(199,45,103,.6)}
   .fmt b{font-size:18px}
   .fmt p{color:var(--suave);font-size:14.5px;margin-top:4px}
 
@@ -114,6 +153,7 @@
   .sobre .ft img{width:100%;height:100%;object-fit:cover;display:block}
   .sobre h2{font-size:clamp(36px,4.4vw,52px);line-height:1;margin:12px 0 18px}
   .sobre p{color:var(--suave);font-size:16.5px;margin-bottom:12px}
+  .sobre p b{color:var(--tinta)}
   .assinatura{font-family:Caveat,cursive;font-size:30px;color:var(--rosa-esc)}
 
   /* faq */
@@ -139,6 +179,8 @@
     .foto-lu{width:200px;height:280px}
     .cards{grid-template-columns:1fr 1fr}
     .partes,.bgrid{grid-template-columns:1fr 1fr}
+    .formatos{grid-template-columns:1fr 1fr}
+    .numeros .wrap{grid-template-columns:1fr 1fr}
     .modelos{gap:14px}
     .sobre .ft{max-width:340px}
   }
@@ -146,6 +188,10 @@
     section{padding:56px 0}
     .hero{padding:40px 0 48px}
     .cards,.partes,.bgrid,.formatos,.modelos{grid-template-columns:1fr}
+    .seta{width:42px;height:42px}
+    .folhear{gap:10px}
+    .numeros b{font-size:40px}
+    .titulo p br{display:none}
     .bonus{padding:40px 24px;border-radius:26px}
     .vitrine{height:400px}
     .livro{left:0;width:220px;height:310px}
@@ -175,7 +221,7 @@
       <h1 class="serif">Do primeiro vídeo à <em>primeira marca</em></h1>
       <p class="lead">O passo a passo para começar no UGC do zero: o que gravar, como montar o seu portfólio, quanto cobrar e onde encontrar marcas que pagam.</p>
       <div class="preco" id="comprar">
-        <div class="valor"><small>acesso imediato por</small><b>R$ 19,99</b></div>
+        <div class="valor"><small>acesso imediato por</small><b>R$ 19,99</b><small class="gloss">mais barato que um gloss</small></div>
         <a class="btn js-comprar" href="#comprar">Quero o meu guia →</a>
       </div>
       <div class="garantias"><span>Pix ou cartão</span><span>Garantia de 7 dias</span><span>Site + PDF</span></div>
@@ -192,6 +238,16 @@
   </div>
 </section>
 
+<!-- NÚMEROS -->
+<div class="numeros">
+  <div class="wrap">
+    <div><b data-conta="100" data-suf="+">0</b><span>páginas</span></div>
+    <div><b data-conta="12">0</b><span>formatos com vídeo</span></div>
+    <div><b data-conta="4">0</b><span>portfólios no Canva</span></div>
+    <div><b data-conta="25" data-suf="+">0</b><span>plataformas e agências</span></div>
+  </div>
+</div>
+
 <!-- PRA QUEM É -->
 <section>
   <div class="wrap">
@@ -200,10 +256,10 @@
       <h2 class="serif">Esse guia é <em>pra você</em> se…</h2>
     </div>
     <div class="cards">
-      <div class="card"><span class="ic">🌱</span><b>Quer começar do zero</b><p>Nunca fez UGC e não sabe nem por onde começar.</p></div>
-      <div class="card"><span class="ic">📱</span><b>Só tem o celular</b><p>Quer gravar com o que já tem em casa, sem gastar com equipamento.</p></div>
-      <div class="card"><span class="ic">💸</span><b>Não sabe quanto cobrar</b><p>Fica perdida na hora de passar valor e negociar com a marca.</p></div>
-      <div class="card"><span class="ic">🔎</span><b>Não sabe onde achar marcas</b><p>Não faz ideia de onde estão as marcas que pagam por vídeo.</p></div>
+      <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4-3-6.5-7.5-6.5 0 4.2 3 6.5 7.5 6.5z"/><path d="M12 11c0-4 3-6.5 7.5-6.5 0 4.2-3 6.5-7.5 6.5z"/></svg></span><b>Quer começar do zero</b><p>Nunca fez UGC e não sabe nem por onde começar.</p></div>
+      <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.2h3"/></svg></span><b>Só tem o celular</b><p>Quer gravar com o que já tem em casa, sem gastar com equipamento.</p></div>
+      <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0z"/><circle cx="8" cy="8" r="1.6"/></svg></span><b>Não sabe quanto cobrar</b><p>Fica perdida na hora de passar valor e negociar com a marca.</p></div>
+      <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><b>Não sabe onde achar marcas</b><p>Não faz ideia de onde estão as marcas que pagam por vídeo.</p></div>
     </div>
   </div>
 </section>
@@ -214,7 +270,7 @@
     <div class="titulo">
       <span class="kicker">O que tem dentro</span>
       <h2 class="serif">Tudo o que você precisa, <em>em ordem</em></h2>
-      <p>Mais de 90 páginas divididas em 6 partes, do básico até o seu primeiro mês trabalhando.</p>
+      <p>Mais de 100 páginas divididas em 6 partes,<br>do básico até o seu primeiro mês trabalhando.</p>
     </div>
     <div class="partes">
       <div class="parte"><span class="n">01</span><b>Entendendo o UGC</b><ul><li>O que é UGC</li><li>UGC × influenciadora</li><li>Começar sem investir ou investindo</li></ul></div>
@@ -256,11 +312,34 @@
       <p>Modelos prontos no Canva. Você escolhe um, troca as fotos, os textos e os vídeos, e publica o seu site.</p>
     </div>
     <div class="modelos">
-      <figure><img src="modelo-editorial.jpg" alt="Modelo de portfólio Editorial Chocolate e Azul" loading="lazy"><figcaption>Editorial Chocolate e Azul</figcaption></figure>
-      <figure><img src="modelo-terracota.jpg" alt="Modelo de portfólio Mesa Terracota" loading="lazy"><figcaption>Mesa Terracota</figcaption></figure>
-      <figure><img src="modelo-vinho.jpg" alt="Modelo de portfólio Vinho e Rosa" loading="lazy"><figcaption>Vinho e Rosa</figcaption></figure>
-      <figure><img src="modelo-pastel.jpg" alt="Modelo de portfólio Papelaria Pastel" loading="lazy"><figcaption>Papelaria Pastel</figcaption></figure>
+      <figure><img src="modelo-editorial.jpg" alt="Modelo de portfólio Editorial Chocolate e Azul" loading="lazy"></figure>
+      <figure><img src="modelo-terracota.jpg" alt="Modelo de portfólio Mesa Terracota" loading="lazy"></figure>
+      <figure><img src="modelo-vinho.jpg" alt="Modelo de portfólio Vinho e Rosa" loading="lazy"></figure>
+      <figure><img src="modelo-pastel.jpg" alt="Modelo de portfólio Papelaria Pastel" loading="lazy"></figure>
     </div>
+  </div>
+</section>
+
+<!-- PRÉVIA -->
+<section class="previa">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="kicker">Espie por dentro</span>
+      <h2 class="serif">Folheie as <em>primeiras páginas</em></h2>
+      <p>É assim que fica a versão site: você vira as páginas como num livro, no celular ou no computador.</p>
+    </div>
+    <div class="folhear" id="folhear">
+      <button class="seta ant" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="palco">
+        <img src="previa-1.jpg" alt="Capa do Guia UGC do zero" class="pg-prev">
+        <img src="previa-2.jpg" alt="Página: O que é UGC?" class="pg-prev" loading="lazy">
+        <img src="previa-3.jpg" alt="Página: UGC × influenciadora" class="pg-prev" loading="lazy">
+        <img src="previa-4.jpg" alt="Página: Qual é o seu caminho?" class="pg-prev" loading="lazy">
+      </div>
+      <button class="seta prox" aria-label="Próxima página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="pontos" id="pontos"></div>
+    <p class="dica-folhear">Toque nas setas ou arraste para o lado</p>
   </div>
 </section>
 
@@ -270,10 +349,12 @@
     <div class="titulo">
       <span class="kicker">Você recebe</span>
       <h2 class="serif">Leia do jeito que <em>preferir</em></h2>
+      <p>Você recebe as duas versões do guia e a planilha pronta.</p>
     </div>
     <div class="formatos">
-      <div class="fmt"><span class="ic">📖</span><div><b>Versão site</b><p>Folheia como um livro, funciona no celular e tem os vídeos de exemplo e os botões que abrem as plataformas.</p></div></div>
-      <div class="fmt"><span class="ic">📄</span><div><b>Versão PDF</b><p>Para baixar, guardar no celular e ler quando quiser, mesmo sem internet.</p></div></div>
+      <div class="fmt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5c3-1.6 6.6-1.4 9.5.9 2.9-2.3 6.5-2.5 9.5-.9v13.6c-3-1.6-6.6-1.4-9.5.9-2.9-2.3-6.5-2.5-9.5-.9z"/><path d="M12 6.4v13.6"/></svg></span><div><b>Versão site</b><p>Folheia como um livro, funciona no celular e tem os vídeos de exemplo, a calculadora e os testes.</p></div></div>
+      <div class="fmt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7M8.5 16.5h4.5"/></svg></span><div><b>Versão PDF</b><p>Para baixar, guardar no celular e ler quando quiser, com os links clicáveis.</p></div></div>
+      <div class="fmt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2.2"/><path d="M3.5 9.2h17M3.5 14.8h17M9.3 3.5v17"/></svg></span><div><b>Planilha de controle</b><p>Pronta para usar no Excel ou no Google Planilhas: marcas, prazos, valores e o limite do MEI.</p></div></div>
     </div>
   </div>
 </section>
@@ -301,7 +382,8 @@
     <div>
       <span class="kicker">Quem escreveu</span>
       <h2 class="serif">Oi, eu sou a <em>Luana</em></h2>
-      <p>Eu crio portfólios para creators UGC e acompanho de perto quem está começando. Vi muita gente desistir no começo por não saber o que gravar, quanto cobrar ou como falar com uma marca.</p>
+      <p>Sou formada em Marketing e já trabalhei com grandes influenciadoras, como a <b>Mariana Menezes</b>. Hoje eu crio portfólios para creators UGC e acompanho de perto quem está começando.</p>
+      <p>Vi muita gente desistir no começo por não saber o que gravar, quanto cobrar ou como falar com uma marca.</p>
       <p>Por isso juntei neste guia tudo o que eu ensino para as minhas clientes, num passo a passo simples, para você sair do zero com segurança.</p>
       <span class="assinatura">com carinho, Lu</span>
     </div>
@@ -331,7 +413,7 @@
   <div class="wrap">
     <span class="kicker">Bora começar?</span>
     <h2 class="serif">O seu primeiro trabalho pago pode começar <em>hoje</em></h2>
-    <p>Acesso imediato ao guia completo, aos modelos de portfólio e às ferramentas, por menos que um lanche.</p>
+    <p>Acesso imediato ao guia completo, aos modelos de portfólio e às ferramentas, por um preço mais barato que um gloss.</p>
     <div class="preco" style="justify-content:center">
       <div class="valor"><small>pagamento único</small><b>R$ 19,99</b></div>
       <a class="btn js-comprar" href="#comprar">Quero o meu guia →</a>
@@ -346,6 +428,38 @@
   // Cole aqui o link de pagamento da Kiwify (ou Hotmart). Enquanto estiver vazio, os botões levam para o preço.
   const LINK_COMPRA = "";
   if (LINK_COMPRA) document.querySelectorAll(".js-comprar").forEach(a => { a.href = LINK_COMPRA; a.target = "_blank"; a.rel = "noopener"; });
+
+  // aparecer ao rolar
+  const alvos = document.querySelectorAll(".titulo, .card, .parte, .bonus, .modelos figure, .folhear, .fmt, .fotos img, .sobre .ft, .sobre .wrap > div:last-child, details, .numeros .wrap > div");
+  alvos.forEach((el, i) => { el.classList.add("revela"); el.style.transitionDelay = (i % 4) * 90 + "ms"; });
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); } }), { threshold: .15 });
+  alvos.forEach(el => obs.observe(el));
+
+  // números contando
+  const obsN = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; obsN.unobserve(e.target);
+    const fim = +e.target.dataset.conta, t0 = performance.now();
+    const passo = t => { const p = Math.min((t - t0) / 1200, 1); e.target.textContent = Math.round(fim * (1 - Math.pow(1 - p, 3))) + (p === 1 ? (e.target.dataset.suf || "") : ""); if (p < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  }), { threshold: .6 });
+  document.querySelectorAll("[data-conta]").forEach(el => obsN.observe(el));
+
+  // folhear a prévia
+  const pgs = [...document.querySelectorAll(".pg-prev")], pontos = document.getElementById("pontos");
+  const ant = document.querySelector(".seta.ant"), prox = document.querySelector(".seta.prox");
+  let atual = 0;
+  pgs.forEach((_, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", "Página " + (i + 1)); b.onclick = () => ir(i); pontos.appendChild(b); });
+  function ir(n) {
+    atual = Math.max(0, Math.min(pgs.length - 1, n));
+    pgs.forEach((p, i) => { p.classList.toggle("antes", i < atual); p.classList.toggle("depois", i > atual); p.classList.toggle("prox1", i === atual + 1); p.style.zIndex = pgs.length - Math.abs(i - atual); });
+    [...pontos.children].forEach((b, i) => b.classList.toggle("ativo", i === atual));
+    ant.disabled = atual === 0; prox.disabled = atual === pgs.length - 1;
+  }
+  ant.onclick = () => ir(atual - 1); prox.onclick = () => ir(atual + 1);
+  const palco = document.querySelector(".palco"); let x0 = null;
+  palco.addEventListener("pointerdown", e => x0 = e.clientX);
+  palco.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 30) ir(atual + (dx < 0 ? 1 : -1)); else ir(atual + 1 < pgs.length ? atual + 1 : 0); x0 = null; });
+  ir(0);
 </script>
 </body>
 </html>
