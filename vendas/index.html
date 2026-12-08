@@ -58,28 +58,14 @@
   .preco-hero .v b{font-size:34px;font-weight:900}
   .preco-hero .v span{display:inline-block;margin-top:6px;background:var(--rosa-cl);color:var(--vinho);font-weight:900;border-radius:99px;padding:3px 11px;font-size:11.5px}
 
-  .cel-hero{position:relative;width:min(320px,80vw);margin:0 auto;aspect-ratio:9/17.5}
-  .cel-hero .fundo{position:absolute;inset:18px -22px -14px 26px;border-radius:40px;background:var(--rosa-cl);transform:rotate(6deg);opacity:.9}
-  .cel-hero .tela{position:absolute;inset:0;border-radius:38px;border:7px solid #fff;overflow:hidden;background:#000;box-shadow:0 40px 70px -30px rgba(0,0,0,.7)}
-  .cel-hero .tela > img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-  .cel-hero .barras{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px}
-  .cel-hero .barras i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.45)}
-  .cel-hero .barras i:first-child{background:#fff}
-  .cel-hero .user{position:absolute;top:24px;left:14px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.5)}
-  .cel-hero .user img{width:28px;height:28px;border-radius:50%;border:2px solid #fff;object-fit:cover}
-  .cel-hero .user small{opacity:.8;font-weight:600}
-  .cel-hero .msg{position:absolute;left:12px;right:12px;bottom:14px;border:1.5px solid rgba(255,255,255,.7);border-radius:99px;padding:9px 14px;font-size:12.5px;color:#fff;background:rgba(0,0,0,.15)}
-  .flut{position:absolute;background:#fff;color:var(--tinta);border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 18px 34px -16px rgba(0,0,0,.55);font-size:12px;line-height:1.25;z-index:3;animation:boia 5s ease-in-out infinite;white-space:nowrap}
-  .flut b{display:block;font-size:13.5px}
-  .flut small{color:var(--suave)}
-  .flut .ic{width:34px;height:34px;border-radius:11px;background:var(--vinho);color:#fff;display:grid;place-items:center;flex:none}
-  .flut .ic svg{width:17px;height:17px}
-  .flut.f1{top:22%;left:-22%}
-  .flut.f2{top:52%;right:-18%;animation-delay:-1.6s;background:var(--vinho2);color:#fff}
-  .flut.f2 small{color:rgba(255,255,255,.75)}
-  .flut.f2 .ic{background:var(--rosa)}
-  .flut.f3{bottom:15%;left:-10%;animation-delay:-3.2s;font-weight:900;letter-spacing:.05em;text-transform:uppercase;font-size:11.5px;rotate:-4deg}
-  @keyframes boia{0%,100%{translate:0 0}50%{translate:0 -9px}}
+  .moldura{position:relative;width:min(340px,78vw);margin:0 auto;aspect-ratio:4/5.3}
+  .moldura .arco-linha{position:absolute;inset:-16px 16px 16px -16px;border:1.5px solid var(--rosa-cl);border-radius:999px 999px 26px 26px;opacity:.7}
+  .moldura .arco{position:absolute;inset:0;border-radius:999px 999px 26px 26px;overflow:hidden;border:8px solid var(--creme);box-shadow:0 40px 70px -30px rgba(0,0,0,.7)}
+  .moldura .arco img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+  .selo-giro{position:absolute;width:118px;height:118px;right:-34px;top:18%;animation:gira 18s linear infinite;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
+  .selo-giro text{font:900 15px Mulish,sans-serif;letter-spacing:.2em;text-transform:uppercase;fill:#3A0F25}
+  .bilhete{position:absolute;left:-30px;bottom:9%;background:var(--creme);color:var(--vinho);font-family:Caveat,cursive;font-weight:700;font-size:24px;line-height:1.05;padding:12px 18px 14px;border-radius:6px;rotate:-6deg;box-shadow:0 18px 30px -16px rgba(0,0,0,.6)}
+  .bilhete::before{content:"";position:absolute;top:-10px;left:50%;width:62px;height:20px;margin-left:-31px;background:rgba(242,182,207,.85);rotate:3deg}
 
   /* pra quem é */
   .caixa-vinho{background:var(--grade),var(--vinho);border-radius:32px;color:#fff;padding:56px 40px 150px;text-align:center}
@@ -100,6 +86,7 @@
   .virada p.a{font-weight:800;color:var(--vinho);max-width:620px;margin:0 auto}
   .virada hr{width:44px;border:0;border-top:3px solid var(--vinho);margin:20px auto}
   .virada h3{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;font-size:clamp(28px,3.6vw,40px);line-height:1.1;color:var(--vinho)}
+  .virada h3 span{display:block;white-space:nowrap}
   .virada p.b{color:#5A2E42;margin-top:14px;max-width:560px;margin-left:auto;margin-right:auto}
 
   /* método */
@@ -181,23 +168,6 @@
   .tit-centro h2 em{color:var(--rosa-esc)}
   .tit-centro p{color:var(--suave);margin-top:12px;font-size:16.5px}
 
-  /* e agora */
-  .agora{background:var(--grade),var(--vinho);border-radius:32px;padding:54px 40px 40px;color:#fff;max-width:960px;margin:0 auto}
-  .agora .pre{text-align:center;font-family:"Instrument Serif",serif;font-size:clamp(28px,3.4vw,38px)}
-  .agora h2{text-align:center;font-size:clamp(36px,5vw,58px);line-height:1;font-style:italic;color:var(--rosa-cl);margin-bottom:32px}
-  .agora .box{display:grid;grid-template-columns:1fr 1fr;background:#F6EDF1;border-radius:24px;overflow:hidden;color:var(--tinta)}
-  .agora .box .t{padding:36px;display:flex;flex-direction:column;justify-content:center}
-  .agora .box h3{font-size:24px;font-weight:900}
-  .agora .box p{color:var(--suave);margin-top:10px}
-  .agora .box p b{color:var(--tinta)}
-  .semanas{background:var(--creme);padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
-  .sem{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 10px 20px -16px rgba(58,15,37,.5)}
-  .sem small{font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa-esc)}
-  .sem b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:22px;line-height:1.1;margin:2px 0 4px}
-  .sem span{font-size:12px;color:var(--suave)}
-  .sem.a{background:var(--vinho);color:#fff}
-  .sem.a small{color:var(--rosa-cl)}
-  .sem.a span{color:rgba(255,255,255,.75)}
 
   /* oferta */
   .oferta{background:var(--grade),var(--vinho);padding:80px 0}
@@ -282,18 +252,17 @@
   /* aparecer ao rolar */
   .revela{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
   .revela.visivel{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none;transition:none}.flut,.medalha,.medalha div,.btn::after{animation:none}}
+  @media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none;transition:none}.selo-giro,.medalha,.medalha div,.btn::after{animation:none}}
 
   @media (max-width:960px){
     .hero .wrap,.sobre .wrap,.garantia .wrap{grid-template-columns:1fr}
     .hero{padding:100px 0 70px}
-    .cel-hero{margin-top:20px;width:min(270px,62vw)}
+    .moldura{margin-top:30px;width:min(290px,66vw)}
     .passos{grid-template-columns:1fr 1fr}
     .passo.ult{grid-column:1/-1}
     .mod,.mod.inv{grid-template-columns:1fr}
     .mod.inv .txt{order:0}
     .mod .vis{min-height:250px}
-    .agora .box{grid-template-columns:1fr}
     .fechar{grid-template-columns:1fr;text-align:center}
     .sobre .ft{max-width:360px;margin:0 auto}
     .garantia .medalha{order:-1}
@@ -302,7 +271,7 @@
     section{padding:56px 0}
     .caixa-vinho{padding:44px 20px 130px;border-radius:26px}
     .lados{grid-template-columns:1fr;margin-top:-104px}
-    .metodo,.recebe,.agora{padding:44px 20px;border-radius:26px}
+    .metodo,.recebe{padding:44px 20px;border-radius:26px}
     .passos{grid-template-columns:1fr}
     .mod .txt{padding:28px 24px}
     .of-card{padding:34px 20px 28px;border-radius:26px}
@@ -311,11 +280,10 @@
     .fechar{padding:26px 20px}
     .btn{width:100%;padding:18px 20px}
     .hero h1{padding-left:16px}
-    .flut{font-size:10.5px;padding:7px 10px;gap:8px}
-    .flut b{font-size:11.5px}
-    .flut .ic{width:26px;height:26px;border-radius:9px}
-    .flut .ic svg{width:14px;height:14px}
-    .flut.f1{left:-12%;top:16%}.flut.f2{right:-12%}.flut.f3{left:-6%}
+    .selo-giro{width:92px;height:92px;right:-18px}
+    .bilhete{left:-14px;font-size:20px}
+    .virada{padding:30px 18px}
+    .virada h3{font-size:min(6.3vw,28px)}
     .seta{width:42px;height:42px}
     .folhear{gap:10px}
     .final .bloco{padding:26px 22px;width:100%}
@@ -345,17 +313,11 @@
         <div class="v"><small>acesso imediato por</small><b>R$ 19,99</b><br><span>mais barato que um gloss</span></div>
       </div>
     </div>
-    <div class="cel-hero" aria-hidden="true">
-      <div class="fundo"></div>
-      <div class="tela">
-        <img src="luana.jpg" alt="">
-        <div class="barras"><i></i><i></i><i></i><i></i></div>
-        <div class="user"><img src="luana.jpg" alt="">luanaguimaraes <small>2 h</small></div>
-        <div class="msg">Enviar mensagem</div>
-      </div>
-      <div class="flut f1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Nova proposta</b><small>marca de skincare · agora</small></div></div>
-      <div class="flut f2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div><b>Pix recebido</b><small>2 vídeos UGC</small></div></div>
-      <div class="flut f3">Portfólio enviado ✓</div>
+    <div class="moldura" aria-hidden="true">
+      <div class="arco-linha"></div>
+      <div class="arco"><img src="luana.jpg" alt=""></div>
+      <svg class="selo-giro" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="96" fill="#F2B6CF"/><text><textPath href="#circ">guia ugc · do zero · por Luana ·</textPath></text><path d="M100 72l7 18 19 1-15 12 5 19-16-11-16 11 5-19-15-12 19-1z" fill="#3A0F25"/></svg>
+      <p class="bilhete">o seu primeiro vídeo<br>começa aqui ♡</p>
     </div>
   </div>
 </section>
@@ -391,7 +353,7 @@
     <div class="virada">
       <p class="a">Se você quer transformar vídeos em trabalho de verdade, o Guia UGC do Zero foi feito para você.</p>
       <hr>
-      <h3>Você não precisa de seguidores para ser paga por um vídeo.</h3>
+      <h3><span>Você não precisa de seguidores</span> <span>para ser paga por um vídeo.</span></h3>
       <p class="b">No UGC, a marca paga pelo conteúdo que você cria, não pelo tamanho do seu perfil. O que ela precisa ver é um bom portfólio.</p>
     </div>
   </div>
@@ -468,25 +430,6 @@
     </div>
     <div class="pontos" id="pontos"></div>
     <p class="dica-folhear">Toque nas setas ou arraste para o lado</p>
-  </div>
-</section>
-
-<!-- E AGORA -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="agora">
-      <p class="pre">Para você não terminar de ler e pensar:</p>
-      <h2 class="serif">"Tá, e agora? Por onde eu começo?"</h2>
-      <div class="box">
-        <div class="t"><h3>Plano dos primeiros 30 dias</h3><p><b>Um mês inteiro já organizado, semana por semana.</b> Você sabe exatamente o que fazer em cada etapa, do nicho até a primeira mensagem para as marcas, e marca cada tarefa quando concluir.</p></div>
-        <div class="semanas">
-          <div class="sem a"><small>Semana 1</small><b>Base</b><span>nichos, Instagram e produtos</span></div>
-          <div class="sem"><small>Semana 2</small><b>Gravação</b><span>os vídeos dos 2 primeiros nichos</span></div>
-          <div class="sem"><small>Semana 3</small><b>Portfólio</b><span>vídeos, fotos e MEI</span></div>
-          <div class="sem"><small>Semana 4</small><b>Contatos</b><span>plataformas e mensagens para marcas</span></div>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -582,7 +525,7 @@
   if (LINK_COMPRA) document.querySelectorAll(".js-comprar").forEach(a => { a.href = LINK_COMPRA; a.target = "_blank"; a.rel = "noopener"; });
 
   // aparecer ao rolar
-  const alvos = document.querySelectorAll(".lado, .virada, .metodo, .passo, .recebe > h2, .mod, .folhear, .tit-centro, .agora, .of-card, .item, .garantia .wrap > div, .sobre .ft, .sobre .wrap > div:last-child, details, .final .bloco");
+  const alvos = document.querySelectorAll(".lado, .virada, .metodo, .passo, .recebe > h2, .mod, .folhear, .tit-centro, .of-card, .item, .garantia .wrap > div, .sobre .ft, .sobre .wrap > div:last-child, details, .final .bloco");
   alvos.forEach((el, i) => { el.classList.add("revela"); el.style.transitionDelay = (i % 3) * 90 + "ms"; });
   const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); } }), { threshold: .12 });
   alvos.forEach(el => obs.observe(el));
