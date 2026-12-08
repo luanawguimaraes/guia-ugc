@@ -48,11 +48,11 @@
   <div class="topo">
     <span class="tag">E-book · Luana Guimarães</span>
     <h1>Guia UGC <em>do zero</em></h1>
-    <p id="saudacao">O seu acesso ao guia, nas versões site e PDF.</p>
+    <p id="saudacao">Escolha como quer ler o seu guia: pelo site ou em PDF.</p>
   </div>
 
   <!-- trava: pede a senha que foi enviada junto com o link -->
-  <form class="caixa" id="trava">
+  <form class="caixa" id="trava" hidden>
     <h2>Seu acesso</h2>
     <h3>Digite a senha que eu te mandei</h3>
     <input id="campo" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Senha" aria-label="Senha">
@@ -61,12 +61,12 @@
   </form>
 
   <!-- liberado -->
-  <div id="liberado" hidden>
+  <div id="liberado">
     <div class="caixa">
       <h2>1 · Versão site</h2>
       <h3>Leia no celular, como um livro</h3>
       <p>Abra o guia e use esta senha para entrar:</p>
-      <div class="senha"><span><small>Senha do e-book</small><b id="mostraSenha"></b></span><button class="copiar" id="copiar" type="button">Copiar</button></div>
+      <div class="senha"><span><small>Senha do e-book</small><b id="mostraSenha">ugc2027</b></span><button class="copiar" id="copiar" type="button">Copiar</button></div>
       <a class="btn" href="https://guiaugc.luanaguimaraes.com.br/" target="_blank" rel="noopener">Abrir o e-book ↗</a>
     </div>
     <div class="caixa">
@@ -88,7 +88,7 @@
   const ARQUIVO = "guia-pdf.bin", NOME_PDF = "Guia-UGC-do-zero.pdf";
 
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  let chave = null, senhaOk = "";
+  let chave = null, senhaOk = "ugc2027";
 
   async function gerarChave(senha) {
     const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveKey"]);
@@ -106,7 +106,7 @@
       document.getElementById("trava").hidden = true;
       document.getElementById("liberado").hidden = false;
       document.getElementById("mostraSenha").textContent = senha;
-      document.getElementById("saudacao").textContent = "Tudo certo! Escolha como quer ler o seu guia.";
+      document.getElementById("saudacao").textContent = "Escolha como quer ler o seu guia: pelo site ou em PDF.";
       try { sessionStorage.setItem("guiaSenha", senha); } catch (_) {}
       return true;
     } catch (_) { return false; }
@@ -129,6 +129,7 @@
     const bt = document.getElementById("baixar"), msg = document.getElementById("msgPdf"), barra = document.getElementById("barra"), fill = barra.querySelector("i");
     bt.disabled = true; msg.className = "msg"; msg.textContent = "Baixando o PDF…"; barra.style.display = "block"; fill.style.width = "0";
     try {
+      if (!chave) await tentar(SENHA_EBOOK);
       const r = await fetch(ARQUIVO, { cache: "no-store" });
       if (!r.ok) throw new Error("arquivo");
       const total = +r.headers.get("content-length") || 3522727, partes = [], leitor = r.body.getReader();
@@ -146,12 +147,11 @@
     bt.disabled = false;
   });
 
-  // se a senha vier no fim do link (…/acesso.html#senha) ou já tiver sido digitada nesta aba, entra direto
+  // página aberta: entra direto com a senha do e-book, sem pedir nada.
+  // Se um dia a senha mudar, troque aqui e rode cifrar.js com a senha nova.
+  const SENHA_EBOOK = "ugc2027";
   (async () => {
-    const doLink = decodeURIComponent(location.hash.slice(1));
-    let salva = ""; try { salva = sessionStorage.getItem("guiaSenha") || ""; } catch (_) {}
-    if (doLink && await tentar(doLink)) return;
-    if (salva) await tentar(salva);
+    if (!(await tentar(SENHA_EBOOK))) document.getElementById("trava").hidden = false;
   })();
 </script>
 </body>
