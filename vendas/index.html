@@ -11,16 +11,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --vinho:#3A0F25; --vinho2:#561A38; --vinho3:#6E2548;
+    --vinho:#3B2028; --vinho2:#4B2A34; --vinho3:#5C3541;
     --rosa:#DE3F80; --rosa-esc:#C72D67; --rosa-cl:#F2B6CF; --rosa-bg:#FCE4EE;
-    --creme:#FBF4EC; --papel:#FFFDF9; --tinta:#2B1620; --suave:#6E5F66;
+    --creme:#FEF8E7; --papel:#FFFDF7; --tinta:#2B2B2B; --suave:#6B6466;
     --grad:linear-gradient(90deg,#C72D67,#EA70A5);
     --grade:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/30px 30px;
-    --grade-cl:linear-gradient(rgba(58,15,37,.045) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(58,15,37,.045) 1px,transparent 1px) 0 0/30px 30px;
+    --grade-cl:linear-gradient(rgba(43,43,43,.045) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(43,43,43,.045) 1px,transparent 1px) 0 0/30px 30px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Mulish,sans-serif;color:var(--tinta);line-height:1.6;background:var(--grade-cl),#FFFCF8;overflow-x:hidden}
+  body{font-family:Mulish,sans-serif;color:var(--tinta);line-height:1.6;background:var(--grade-cl),#FFFDF7;overflow-x:hidden}
   a{color:inherit}
   img{display:block;max-width:100%}
   .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
@@ -45,7 +45,13 @@
 
   /* hero */
   .hero{background:radial-gradient(800px 500px at 80% 30%,rgba(222,63,128,.28),transparent 70%),var(--grade),var(--vinho);color:#fff;padding:120px 0 90px;overflow:hidden}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .hero{position:relative}
+  .hero .luz{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(rgba(255,255,255,.28) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(255,255,255,.28) 1px,transparent 1px) 0 0/30px 30px,radial-gradient(closest-side,rgba(234,112,165,.22),transparent);
+    -webkit-mask-image:radial-gradient(240px circle at var(--mx,70%) var(--my,40%),#000 0%,rgba(0,0,0,.45) 45%,transparent 100%);
+    mask-image:radial-gradient(240px circle at var(--mx,70%) var(--my,40%),#000 0%,rgba(0,0,0,.45) 45%,transparent 100%)}
+  .hero .luz::after{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,70%) var(--my,40%),rgba(255,255,255,.07),transparent 70%)}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
   .hero h1{font-size:clamp(50px,7vw,92px);line-height:.92;border-left:3px solid var(--rosa-cl);padding-left:22px;text-transform:uppercase}
   .hero h1 em{text-transform:none;font-size:1.08em;display:block}
   .hero .tag{font-size:clamp(20px,2.2vw,26px);font-weight:800;margin:28px 0 14px;line-height:1.3}
@@ -63,7 +69,7 @@
   .moldura .arco{position:absolute;inset:0;border-radius:999px 999px 26px 26px;overflow:hidden;border:8px solid var(--creme);box-shadow:0 40px 70px -30px rgba(0,0,0,.7)}
   .moldura .arco img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
   .selo-giro{position:absolute;width:118px;height:118px;right:-34px;top:18%;animation:gira 18s linear infinite;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
-  .selo-giro text{font:900 15px Mulish,sans-serif;letter-spacing:.2em;text-transform:uppercase;fill:#3A0F25}
+  .selo-giro text{font:900 15px Mulish,sans-serif;letter-spacing:.2em;text-transform:uppercase;fill:#3B2028}
   .bilhete{position:absolute;left:-30px;bottom:9%;background:var(--creme);color:var(--vinho);font-family:Caveat,cursive;font-weight:700;font-size:24px;line-height:1.05;padding:12px 18px 14px;border-radius:6px;rotate:-6deg;box-shadow:0 18px 30px -16px rgba(0,0,0,.6)}
   .bilhete::before{content:"";position:absolute;top:-10px;left:50%;width:62px;height:20px;margin-left:-31px;background:rgba(242,182,207,.85);rotate:3deg}
 
@@ -73,11 +79,11 @@
   .caixa-vinho h2{font-size:clamp(46px,7vw,92px);line-height:1;text-transform:uppercase}
   .caixa-vinho h2 em{text-transform:none}
   .lados{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1000px;margin:-120px auto 0;position:relative}
-  .lado{background:#fff;border-radius:26px;padding:30px 30px 34px;box-shadow:0 30px 60px -36px rgba(58,15,37,.5);border:1px solid #F1E4EA}
+  .lado{background:#fff;border-radius:26px;padding:30px 30px 34px;box-shadow:0 30px 60px -36px rgba(43,43,43,.5);border:1px solid #F1E4EA}
   .lado.nao{background:var(--creme)}
   .lado h3{display:inline-block;font-size:17px;font-weight:900;background:var(--creme);border-radius:12px;padding:8px 14px;margin-bottom:18px}
   .lado.nao h3{background:var(--rosa-bg)}
-  .lado li{list-style:none;display:flex;gap:12px;padding:8px 0;font-size:15px;color:#4A3A41}
+  .lado li{list-style:none;display:flex;gap:12px;padding:8px 0;font-size:15px;color:#4A4446}
   .lado li i{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;margin-top:1px}
   .lado li i svg{width:13px;height:13px}
   .lado.sim li i{background:var(--rosa-bg);color:var(--rosa-esc)}
@@ -87,7 +93,7 @@
   .virada hr{width:44px;border:0;border-top:3px solid var(--vinho);margin:20px auto}
   .virada h3{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;font-size:clamp(28px,3.6vw,40px);line-height:1.1;color:var(--vinho)}
   .virada h3 span{display:block;white-space:nowrap}
-  .virada p.b{color:#5A2E42;margin-top:14px;max-width:560px;margin-left:auto;margin-right:auto}
+  .virada p.b{color:#4A4446;margin-top:14px;max-width:560px;margin-left:auto;margin-right:auto}
 
   /* método */
   .metodo{background:var(--grade),var(--vinho);border-radius:32px;color:#fff;padding:56px 40px;text-align:center}
@@ -107,7 +113,7 @@
   .recebe{background:var(--creme);border-radius:32px;padding:60px 40px}
   .recebe > h2{text-align:center;font-size:clamp(40px,5.6vw,68px);line-height:1;text-transform:uppercase;color:var(--vinho)}
   .recebe > p{text-align:center;color:var(--suave);margin:10px auto 40px}
-  .mod{display:grid;grid-template-columns:1.25fr .75fr;background:#fff;border-radius:24px;overflow:hidden;margin:0 auto 18px;max-width:960px;min-height:290px;box-shadow:0 20px 40px -32px rgba(58,15,37,.45)}
+  .mod{display:grid;grid-template-columns:1.25fr .75fr;background:#fff;border-radius:24px;overflow:hidden;margin:0 auto 18px;max-width:960px;min-height:290px;box-shadow:0 20px 40px -32px rgba(43,43,43,.45)}
   .mod.inv{grid-template-columns:.75fr 1.25fr}
   .mod.inv .txt{order:2}
   .mod .txt{padding:40px;display:flex;flex-direction:column;justify-content:center}
@@ -132,13 +138,13 @@
   .mod:hover .vis-port img:nth-child(4){transform:rotate(-1deg) translate(6px,4px)}
   .vis-plan{background:var(--creme);border-radius:14px;padding:14px;width:100%;max-width:280px;box-shadow:0 18px 34px -16px rgba(0,0,0,.6);transform:rotate(-3deg);font-size:11px}
   .vis-plan .cab{display:grid;grid-template-columns:1.3fr 1fr .9fr;gap:6px;font-weight:900;color:var(--rosa-esc);letter-spacing:.08em;text-transform:uppercase;font-size:9.5px;padding-bottom:6px;border-bottom:1.5px solid #EAD7DF}
-  .vis-plan .lin{display:grid;grid-template-columns:1.3fr 1fr .9fr;gap:6px;padding:7px 0;border-bottom:1px dashed #EAD7DF;color:#4A3A41}
+  .vis-plan .lin{display:grid;grid-template-columns:1.3fr 1fr .9fr;gap:6px;padding:7px 0;border-bottom:1px dashed #EAD7DF;color:#4A4446}
   .vis-plan .lin b{color:var(--tinta)}
   .vis-plan .ok{color:#2E8B57;font-weight:900}
   .vis-email{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:270px;box-shadow:0 18px 34px -16px rgba(0,0,0,.6);transform:rotate(3deg);font-size:11.5px;line-height:1.5}
   .vis-email .as{font-weight:900;font-size:12.5px;margin-bottom:8px}
   .vis-email .lb{display:inline-block;background:var(--rosa);color:#fff;border-radius:99px;padding:1px 8px;font-size:8.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;margin-right:5px}
-  .vis-email p{margin:0 0 6px;color:#4A3A41}
+  .vis-email p{margin:0 0 6px;color:#4A4446}
   .vis-email .bar{height:6px;border-radius:6px;background:#F1E4EA;margin:5px 0}
   .vis-cels{display:flex;gap:12px}
   .vis-cels .c{width:86px;height:160px;border-radius:18px;border:4px solid #fff;background:linear-gradient(160deg,#F7E9EF,#F2B6CF);position:relative;display:grid;place-items:center;box-shadow:0 18px 30px -16px rgba(0,0,0,.6)}
@@ -173,7 +179,7 @@
   .oferta{background:var(--grade),var(--vinho);padding:80px 0}
   .of-card{background:#fff;border-radius:32px;padding:50px 50px 44px;max-width:1080px;margin:0 auto}
   .of-card h2{font-size:clamp(34px,4.4vw,52px);line-height:1.05;color:var(--tinta)}
-  .autoria{display:flex;align-items:center;gap:14px;background:#F8EEF2;border:1px solid #F0DCE5;border-radius:18px;padding:14px 18px;margin:22px 0 18px;font-size:14.5px;color:#4A3A41}
+  .autoria{display:flex;align-items:center;gap:14px;background:#F8EEF2;border:1px solid #F0DCE5;border-radius:18px;padding:14px 18px;margin:22px 0 18px;font-size:14.5px;color:#4A4446}
   .autoria img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--rosa-cl);flex:none}
   .of-card .nota{font-size:13.5px;color:var(--suave);margin-bottom:12px}
   .itens{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -218,7 +224,7 @@
 
   /* sobre */
   .sobre .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center}
-  .sobre .ft{border-radius:28px;overflow:hidden;aspect-ratio:4/5;border:8px solid #fff;box-shadow:0 30px 60px -30px rgba(58,15,37,.55);rotate:-2deg}
+  .sobre .ft{border-radius:28px;overflow:hidden;aspect-ratio:4/5;border:8px solid #fff;box-shadow:0 30px 60px -30px rgba(43,43,43,.55);rotate:-2deg}
   .sobre .ft img{width:100%;height:100%;object-fit:cover}
   .sobre h2{font-size:clamp(38px,4.6vw,56px);line-height:1;color:var(--vinho);margin-bottom:18px}
   .sobre h2 em{color:var(--rosa-esc)}
@@ -231,7 +237,7 @@
 
   /* faq */
   .faq{max-width:780px;margin:0 auto}
-  details{background:#fff;border:1px solid #F1E4EA;border-radius:18px;padding:18px 22px;margin-bottom:12px;box-shadow:0 10px 24px -22px rgba(58,15,37,.5)}
+  details{background:#fff;border:1px solid #F1E4EA;border-radius:18px;padding:18px 22px;margin-bottom:12px;box-shadow:0 10px 24px -22px rgba(43,43,43,.5)}
   summary{font-weight:800;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
   summary::-webkit-details-marker{display:none}
   summary::after{content:"+";color:var(--rosa);font-size:22px;line-height:1;transition:transform .3s}
@@ -302,6 +308,7 @@
 
 <!-- HERO -->
 <section class="hero" id="topo">
+  <div class="luz" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <h1 class="serif">Guia UGC <em>do zero</em></h1>
@@ -316,7 +323,7 @@
     <div class="moldura" aria-hidden="true">
       <div class="arco-linha"></div>
       <div class="arco"><img src="luana.jpg" alt=""></div>
-      <svg class="selo-giro" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="96" fill="#F2B6CF"/><text><textPath href="#circ">guia ugc · do zero · por Luana ·</textPath></text><path d="M100 72l7 18 19 1-15 12 5 19-16-11-16 11 5-19-15-12 19-1z" fill="#3A0F25"/></svg>
+      <svg class="selo-giro" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="96" fill="#F2B6CF"/><text><textPath href="#circ">guia ugc · do zero · por Luana ·</textPath></text><path d="M100 72l7 18 19 1-15 12 5 19-16-11-16 11 5-19-15-12 19-1z" fill="#3B2028"/></svg>
       <p class="bilhete">o seu primeiro vídeo<br>começa aqui ♡</p>
     </div>
   </div>
@@ -523,6 +530,20 @@
   // Link de pagamento da Kiwify
   const LINK_COMPRA = "https://pay.kiwify.com.br/Zqtr4aV";
   if (LINK_COMPRA) document.querySelectorAll(".js-comprar").forEach(a => { a.href = LINK_COMPRA; a.target = "_blank"; a.rel = "noopener"; });
+
+  // luz no quadriculado da capa: segue o mouse; sem mouse, passeia sozinha
+  (() => {
+    const hero = document.querySelector(".hero"), luz = hero.querySelector(".luz");
+    let alvoX = .7, alvoY = .4, x = .7, y = .4, ultimo = 0;
+    hero.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const r = hero.getBoundingClientRect(); alvoX = (e.clientX - r.left) / r.width; alvoY = (e.clientY - r.top) / r.height; ultimo = performance.now(); });
+    const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    (function passo(t) {
+      if (t - ultimo > 2500) { alvoX = .5 + Math.sin(t / 3200) * .32; alvoY = .45 + Math.cos(t / 4100) * .28; }
+      x += (alvoX - x) * .09; y += (alvoY - y) * .09;
+      luz.style.setProperty("--mx", (x * 100).toFixed(2) + "%"); luz.style.setProperty("--my", (y * 100).toFixed(2) + "%");
+      if (!calmo || t - ultimo < 2500) requestAnimationFrame(passo);
+    })(0);
+  })();
 
   // aparecer ao rolar
   const alvos = document.querySelectorAll(".lado, .virada, .metodo, .passo, .recebe > h2, .mod, .folhear, .tit-centro, .of-card, .item, .garantia .wrap > div, .sobre .ft, .sobre .wrap > div:last-child, details, .final .bloco");
