@@ -11,112 +11,160 @@
 <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --creme:#FEF8E7; --papel:#FFFDF7; --tinta:#2B2B2B; --suave:#6B6466;
-    --rosa:#DE3F80; --rosa-esc:#C72D67; --rosa-cl:#EA70A5; --rosa-bg:#FCE4EE;
+    --vinho:#3A0F25; --vinho2:#561A38; --vinho3:#6E2548;
+    --rosa:#DE3F80; --rosa-esc:#C72D67; --rosa-cl:#F2B6CF; --rosa-bg:#FCE4EE;
+    --creme:#FBF4EC; --papel:#FFFDF9; --tinta:#2B1620; --suave:#6E5F66;
     --grad:linear-gradient(90deg,#C72D67,#EA70A5);
-    --sombra:0 18px 40px -18px rgba(199,45,103,.45);
+    --grade:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/30px 30px;
+    --grade-cl:linear-gradient(rgba(58,15,37,.045) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(58,15,37,.045) 1px,transparent 1px) 0 0/30px 30px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Mulish,sans-serif;color:var(--tinta);line-height:1.6;
-    background:
-      radial-gradient(700px 520px at 85% 0%,rgba(234,112,165,.22),transparent 70%),
-      linear-gradient(rgba(43,43,43,.04) 1px,transparent 1px) 0 0/34px 34px,
-      linear-gradient(90deg,rgba(43,43,43,.04) 1px,transparent 1px) 0 0/34px 34px,var(--creme)}
+  body{font-family:Mulish,sans-serif;color:var(--tinta);line-height:1.6;background:var(--grade-cl),#FFFCF8;overflow-x:hidden}
   a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
   .serif{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em}
-  em{font-style:italic;color:var(--rosa-esc)}
-  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--rosa-esc)}
-  .kicker::before{content:"";width:26px;height:2px;background:var(--rosa)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 30px;border-radius:999px;background:var(--grad);color:#fff;font-weight:900;font-size:16px;text-decoration:none;box-shadow:var(--sombra);transition:transform .2s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn.claro{background:#fff;color:var(--rosa-esc);box-shadow:0 10px 26px -14px rgba(0,0,0,.35)}
+  .serif em{font-style:italic;color:var(--rosa-cl)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:19px 34px;border-radius:999px;background:var(--grad);color:#fff;font-weight:900;font-size:16px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;box-shadow:0 18px 36px -14px rgba(222,63,128,.75);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:brilho 3.2s ease-in-out infinite}
+  @keyframes brilho{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 22px 40px -14px rgba(222,63,128,.85)}
+  .sub-btn{font-size:12.5px;opacity:.8;margin-top:10px}
+  .selo{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:var(--rosa-cl);color:var(--vinho);font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+  .selo svg{width:15px;height:15px}
+  section{padding:80px 0}
 
   /* topo */
-  header{position:sticky;top:0;z-index:5;background:rgba(254,248,231,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(199,45,103,.12)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-family:"Instrument Serif",serif;font-size:24px;text-decoration:none}
-  header .btn{padding:10px 20px;font-size:14px}
+  header{position:absolute;top:0;left:0;right:0;z-index:5}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{font-family:"Instrument Serif",serif;font-size:24px;color:#fff;text-decoration:none}
+  .logo em{color:var(--rosa-cl)}
+  header a.mini{color:#fff;font-size:13px;font-weight:800;text-decoration:none;border:1.5px solid rgba(255,255,255,.35);padding:9px 18px;border-radius:999px;transition:background .2s}
+  header a.mini:hover{background:rgba(255,255,255,.12)}
 
   /* hero */
-  .hero{padding:64px 0 72px}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-  .hero h1{font-size:clamp(44px,6.4vw,78px);line-height:.95;margin:18px 0 20px}
-  .hero p.lead{font-size:19px;color:var(--suave);max-width:520px}
-  .preco{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px}
-  .valor{line-height:1.1}
-  .valor small{display:block;font-size:13px;color:var(--suave);font-weight:700}
-  .valor b{font-size:38px;font-weight:900;color:var(--rosa-esc)}
-  .valor small.gloss{display:inline-block;margin-top:6px;background:var(--rosa-bg);color:var(--rosa-esc);font-weight:800;border-radius:99px;padding:3px 10px;font-size:12px}
-  .garantias{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:13.5px;font-weight:700;color:var(--suave)}
-  .garantias span::before{content:"✓ ";color:var(--rosa)}
-  .vitrine{position:relative;height:500px}
-  .livro{position:absolute;left:0;top:20px;width:290px;height:420px;border-radius:6px 16px 16px 6px;background:var(--grad);color:#fff;padding:34px 30px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-5deg);box-shadow:-10px 0 0 rgba(0,0,0,.08) inset,0 30px 60px -20px rgba(199,45,103,.6);z-index:2}
-  .livro .faixa{font-size:10px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;opacity:.9}
-  .livro h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:62px;line-height:.88}
-  .livro p{font-size:13px;opacity:.92;margin-top:12px}
-  .livro .autora{font-family:Caveat,cursive;font-size:22px}
-  .foto-lu{position:absolute;right:0;top:50px;width:270px;height:360px;border-radius:24px;overflow:hidden;border:8px solid #fff;box-shadow:0 24px 50px -24px rgba(0,0,0,.4);transform:rotate(4deg)}
-  .foto-lu img{width:100%;height:100%;object-fit:cover;display:block}
-  .bilhete{position:absolute;right:20px;bottom:6px;background:#FFF3B0;padding:14px 18px;font-family:Caveat,cursive;font-size:22px;line-height:1.1;transform:rotate(-3deg);box-shadow:0 12px 24px -14px rgba(0,0,0,.35);z-index:3;max-width:210px}
+  .hero{background:radial-gradient(800px 500px at 80% 30%,rgba(222,63,128,.28),transparent 70%),var(--grade),var(--vinho);color:#fff;padding:120px 0 90px;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .hero h1{font-size:clamp(50px,7vw,92px);line-height:.92;border-left:3px solid var(--rosa-cl);padding-left:22px;text-transform:uppercase}
+  .hero h1 em{text-transform:none;font-size:1.08em;display:block}
+  .hero .tag{font-size:clamp(20px,2.2vw,26px);font-weight:800;margin:28px 0 14px;line-height:1.3}
+  .hero .tag u{text-decoration:none;border-bottom:3px solid var(--rosa-cl)}
+  .hero p.lead{font-size:17px;opacity:.82;max-width:520px}
+  .hero p.forte{font-weight:800;margin:16px 0 30px}
+  .preco-hero{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .preco-hero .v{line-height:1.05}
+  .preco-hero .v small{display:block;font-size:12.5px;opacity:.75;font-weight:700}
+  .preco-hero .v b{font-size:34px;font-weight:900}
+  .preco-hero .v span{display:inline-block;margin-top:6px;background:var(--rosa-cl);color:var(--vinho);font-weight:900;border-radius:99px;padding:3px 11px;font-size:11.5px}
 
-  section{padding:72px 0}
-  .revela{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
-  .revela.visivel{opacity:1;transform:none}
-  .livro{animation:flutua 6s ease-in-out infinite}
-  @keyframes flutua{0%,100%{translate:0 0}50%{translate:0 -10px}}
-  .foto-lu{transition:transform .5s}
-  .vitrine:hover .foto-lu{transform:rotate(1deg) translateY(-6px)}
-  .bgrid div{transition:transform .3s,background .3s}
-  .bgrid div:hover{transform:translateY(-4px);background:rgba(255,255,255,.24)}
-  @media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none;transition:none}.livro{animation:none}}
-  .titulo{text-align:center;max-width:680px;margin:0 auto 40px}
-  .titulo h2{font-size:clamp(36px,4.6vw,54px);line-height:1;margin-top:12px}
-  .titulo p{color:var(--suave);margin-top:14px;font-size:17px}
+  .cel-hero{position:relative;width:min(320px,80vw);margin:0 auto;aspect-ratio:9/17.5}
+  .cel-hero .fundo{position:absolute;inset:18px -22px -14px 26px;border-radius:40px;background:var(--rosa-cl);transform:rotate(6deg);opacity:.9}
+  .cel-hero .tela{position:absolute;inset:0;border-radius:38px;border:7px solid #fff;overflow:hidden;background:#000;box-shadow:0 40px 70px -30px rgba(0,0,0,.7)}
+  .cel-hero .tela > img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .cel-hero .barras{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px}
+  .cel-hero .barras i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.45)}
+  .cel-hero .barras i:first-child{background:#fff}
+  .cel-hero .user{position:absolute;top:24px;left:14px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .cel-hero .user img{width:28px;height:28px;border-radius:50%;border:2px solid #fff;object-fit:cover}
+  .cel-hero .user small{opacity:.8;font-weight:600}
+  .cel-hero .msg{position:absolute;left:12px;right:12px;bottom:14px;border:1.5px solid rgba(255,255,255,.7);border-radius:99px;padding:9px 14px;font-size:12.5px;color:#fff;background:rgba(0,0,0,.15)}
+  .flut{position:absolute;background:#fff;color:var(--tinta);border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 18px 34px -16px rgba(0,0,0,.55);font-size:12px;line-height:1.25;z-index:3;animation:boia 5s ease-in-out infinite;white-space:nowrap}
+  .flut b{display:block;font-size:13.5px}
+  .flut small{color:var(--suave)}
+  .flut .ic{width:34px;height:34px;border-radius:11px;background:var(--vinho);color:#fff;display:grid;place-items:center;flex:none}
+  .flut .ic svg{width:17px;height:17px}
+  .flut.f1{top:22%;left:-22%}
+  .flut.f2{top:52%;right:-18%;animation-delay:-1.6s;background:var(--vinho2);color:#fff}
+  .flut.f2 small{color:rgba(255,255,255,.75)}
+  .flut.f2 .ic{background:var(--rosa)}
+  .flut.f3{bottom:15%;left:-10%;animation-delay:-3.2s;font-weight:900;letter-spacing:.05em;text-transform:uppercase;font-size:11.5px;rotate:-4deg}
+  @keyframes boia{0%,100%{translate:0 0}50%{translate:0 -9px}}
 
   /* pra quem é */
-  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .card{background:var(--papel);border:1.5px solid #F3D9E3;border-radius:20px;padding:24px 22px}
-  .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--rosa-bg);color:var(--rosa-esc);flex:none;transition:transform .35s,background .35s,color .35s}
-  .ic svg{width:26px;height:26px}
-  .card{transition:transform .35s,box-shadow .35s,border-color .35s}
-  .card:hover{transform:translateY(-6px);border-color:var(--rosa-cl);box-shadow:0 22px 40px -26px rgba(199,45,103,.6)}
-  .card:hover .ic,.fmt:hover .ic{background:var(--grad);color:#fff;transform:rotate(-6deg) scale(1.06)}
-  .card b{display:block;font-size:17px;margin:16px 0 6px}
-  .card p{font-size:14.5px;color:var(--suave)}
+  .caixa-vinho{background:var(--grade),var(--vinho);border-radius:32px;color:#fff;padding:56px 40px 150px;text-align:center}
+  .caixa-vinho .antes{font-weight:800;margin:16px 0 6px}
+  .caixa-vinho h2{font-size:clamp(46px,7vw,92px);line-height:1;text-transform:uppercase}
+  .caixa-vinho h2 em{text-transform:none}
+  .lados{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1000px;margin:-120px auto 0;position:relative}
+  .lado{background:#fff;border-radius:26px;padding:30px 30px 34px;box-shadow:0 30px 60px -36px rgba(58,15,37,.5);border:1px solid #F1E4EA}
+  .lado.nao{background:var(--creme)}
+  .lado h3{display:inline-block;font-size:17px;font-weight:900;background:var(--creme);border-radius:12px;padding:8px 14px;margin-bottom:18px}
+  .lado.nao h3{background:var(--rosa-bg)}
+  .lado li{list-style:none;display:flex;gap:12px;padding:8px 0;font-size:15px;color:#4A3A41}
+  .lado li i{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;margin-top:1px}
+  .lado li i svg{width:13px;height:13px}
+  .lado.sim li i{background:var(--rosa-bg);color:var(--rosa-esc)}
+  .lado.nao li i{background:var(--vinho);color:#fff}
+  .virada{max-width:880px;margin:40px auto 0;background:var(--grade-cl),var(--rosa-cl);border-radius:28px;padding:40px 34px;text-align:center;box-shadow:0 26px 50px -34px rgba(199,45,103,.7)}
+  .virada p.a{font-weight:800;color:var(--vinho);max-width:620px;margin:0 auto}
+  .virada hr{width:44px;border:0;border-top:3px solid var(--vinho);margin:20px auto}
+  .virada h3{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;font-size:clamp(28px,3.6vw,40px);line-height:1.1;color:var(--vinho)}
+  .virada p.b{color:#5A2E42;margin-top:14px;max-width:560px;margin-left:auto;margin-right:auto}
 
-  /* conteúdo */
-  .partes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .parte{background:#fff;border-radius:20px;padding:24px;box-shadow:0 14px 30px -22px rgba(199,45,103,.5)}
-  .parte .n{font-family:"Instrument Serif",serif;font-size:40px;line-height:1;color:var(--rosa-cl)}
-  .parte b{display:block;font-size:17px;margin:6px 0 10px}
-  .parte ul{list-style:none;font-size:14.5px;color:var(--suave)}
-  .parte li{padding:5px 0;border-top:1px dashed #F0D3DE}
-  .parte li:first-child{border-top:0}
+  /* método */
+  .metodo{background:var(--grade),var(--vinho);border-radius:32px;color:#fff;padding:56px 40px;text-align:center}
+  .metodo h2{font-size:clamp(36px,4.8vw,56px);line-height:1.02}
+  .metodo > p{opacity:.8;max-width:600px;margin:14px auto 34px}
+  .passos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;text-align:left}
+  .passo{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px 20px;transition:transform .3s,background .3s}
+  .passo:hover{transform:translateY(-6px);background:rgba(255,255,255,.1)}
+  .passo .n{font-family:"Instrument Serif",serif;font-size:46px;line-height:1;color:var(--rosa-cl)}
+  .passo b{display:block;font-size:17px;margin:10px 0 8px}
+  .passo p{font-size:14px;opacity:.78}
+  .passo.ult{background:var(--creme);color:var(--tinta);border-color:var(--creme)}
+  .passo.ult .n{color:var(--rosa-esc)}
+  .passo.ult p{opacity:1;color:var(--suave)}
 
-  /* bônus */
-  .bonus{background:var(--grad);color:#fff;border-radius:32px;padding:56px 44px}
-  .bonus .kicker{color:#fff}.bonus .kicker::before{background:#fff}
-  .bonus h2{font-size:clamp(34px,4.4vw,52px);line-height:1;margin:12px 0 30px}
-  .bonus h2 em{color:#fff}
-  .bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .bgrid div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:18px}
-  .bgrid b{display:block;font-size:16px;margin-bottom:4px}
-  .bgrid span{font-size:14px;opacity:.92}
-
-  /* portfólios */
-  .modelos{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;margin:0 auto}
-  .modelos figure{background:#fff;border-radius:20px;padding:10px;box-shadow:0 18px 36px -24px rgba(199,45,103,.55);overflow:hidden;transition:transform .4s,box-shadow .4s}
-  .modelos figure:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 30px 50px -28px rgba(199,45,103,.7)}
-  .modelos figure:nth-child(even):hover{transform:translateY(-6px) rotate(.6deg)}
-  .modelos img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;transition:transform .6s}
-  .modelos figure:hover img{transform:scale(1.04)}
+  /* recebe */
+  .recebe{background:var(--creme);border-radius:32px;padding:60px 40px}
+  .recebe > h2{text-align:center;font-size:clamp(40px,5.6vw,68px);line-height:1;text-transform:uppercase;color:var(--vinho)}
+  .recebe > p{text-align:center;color:var(--suave);margin:10px auto 40px}
+  .mod{display:grid;grid-template-columns:1.25fr .75fr;background:#fff;border-radius:24px;overflow:hidden;margin:0 auto 18px;max-width:960px;min-height:290px;box-shadow:0 20px 40px -32px rgba(58,15,37,.45)}
+  .mod.inv{grid-template-columns:.75fr 1.25fr}
+  .mod.inv .txt{order:2}
+  .mod .txt{padding:40px;display:flex;flex-direction:column;justify-content:center}
+  .etq{align-self:flex-start;border:1.5px dashed #D9C3CD;border-radius:9px;padding:4px 10px;font-size:11.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  .etq.bonus{border:0;background:var(--rosa-cl);color:var(--vinho)}
+  .mod h3{font-size:clamp(22px,2.4vw,28px);font-weight:900;line-height:1.2;color:var(--tinta)}
+  .mod p{margin-top:12px;color:var(--suave);font-size:15.5px}
+  .mod p b{color:var(--tinta)}
+  .mod .vis{background:var(--grade),var(--vinho);position:relative;overflow:hidden;display:grid;place-items:center;padding:24px}
+  .vis-livro{position:relative;width:170px;aspect-ratio:900/1240}
+  .vis-livro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px 12px 12px 4px;box-shadow:0 20px 40px -18px rgba(0,0,0,.7)}
+  .vis-livro img:nth-child(1){transform:rotate(-9deg) translate(-38px,8px);opacity:.75}
+  .vis-livro img:nth-child(2){transform:rotate(6deg) translate(34px,4px);opacity:.85}
+  .vis-livro img:nth-child(3){transform:rotate(-2deg)}
+  .vis-port{position:relative;width:100%;height:220px}
+  .vis-port img{position:absolute;width:72%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:4px solid #fff;box-shadow:0 18px 34px -16px rgba(0,0,0,.7);transition:transform .5s}
+  .vis-port img:nth-child(1){top:0;left:0;transform:rotate(-5deg)}
+  .vis-port img:nth-child(2){top:22px;right:0;transform:rotate(4deg)}
+  .vis-port img:nth-child(3){bottom:16px;left:4%;transform:rotate(3deg)}
+  .vis-port img:nth-child(4){bottom:0;right:6%;transform:rotate(-3deg)}
+  .mod:hover .vis-port img:nth-child(1){transform:rotate(-8deg) translate(-6px,-4px)}
+  .mod:hover .vis-port img:nth-child(4){transform:rotate(-1deg) translate(6px,4px)}
+  .vis-plan{background:var(--creme);border-radius:14px;padding:14px;width:100%;max-width:280px;box-shadow:0 18px 34px -16px rgba(0,0,0,.6);transform:rotate(-3deg);font-size:11px}
+  .vis-plan .cab{display:grid;grid-template-columns:1.3fr 1fr .9fr;gap:6px;font-weight:900;color:var(--rosa-esc);letter-spacing:.08em;text-transform:uppercase;font-size:9.5px;padding-bottom:6px;border-bottom:1.5px solid #EAD7DF}
+  .vis-plan .lin{display:grid;grid-template-columns:1.3fr 1fr .9fr;gap:6px;padding:7px 0;border-bottom:1px dashed #EAD7DF;color:#4A3A41}
+  .vis-plan .lin b{color:var(--tinta)}
+  .vis-plan .ok{color:#2E8B57;font-weight:900}
+  .vis-email{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:270px;box-shadow:0 18px 34px -16px rgba(0,0,0,.6);transform:rotate(3deg);font-size:11.5px;line-height:1.5}
+  .vis-email .as{font-weight:900;font-size:12.5px;margin-bottom:8px}
+  .vis-email .lb{display:inline-block;background:var(--rosa);color:#fff;border-radius:99px;padding:1px 8px;font-size:8.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;margin-right:5px}
+  .vis-email p{margin:0 0 6px;color:#4A3A41}
+  .vis-email .bar{height:6px;border-radius:6px;background:#F1E4EA;margin:5px 0}
+  .vis-cels{display:flex;gap:12px}
+  .vis-cels .c{width:86px;height:160px;border-radius:18px;border:4px solid #fff;background:linear-gradient(160deg,#F7E9EF,#F2B6CF);position:relative;display:grid;place-items:center;box-shadow:0 18px 30px -16px rgba(0,0,0,.6)}
+  .vis-cels .c:nth-child(2){transform:translateY(-14px)}
+  .vis-cels .c::before{content:"";position:absolute;top:6px;width:28px;height:7px;border-radius:6px;background:#fff}
+  .vis-cels .p{width:34px;height:34px;border-radius:50%;background:var(--grad);display:grid;place-items:center}
+  .vis-cels .p svg{width:14px;height:14px}
+  .vis-cels small{position:absolute;bottom:10px;font-size:9px;font-weight:900;color:var(--vinho);letter-spacing:.06em;text-transform:uppercase}
 
   /* prévia */
-  .folhear{display:flex;align-items:center;justify-content:center;gap:18px}
-  .palco{position:relative;width:min(340px,72vw);aspect-ratio:900/1240;perspective:1600px;touch-action:pan-y}
-  .pg-prev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px 16px 16px 6px;box-shadow:0 30px 60px -28px rgba(70,20,40,.55),-6px 0 0 rgba(0,0,0,.05) inset;transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .7s;backface-visibility:hidden;background:#FFFDF7}
+  .folhear{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}
+  .palco{position:relative;width:min(320px,70vw);aspect-ratio:900/1240;perspective:1600px;touch-action:pan-y}
+  .pg-prev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px 16px 16px 6px;box-shadow:0 30px 60px -28px rgba(70,20,40,.6);transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .7s;backface-visibility:hidden;background:#FFFDF7}
   .pg-prev.depois{transform:translateX(18px) rotate(3deg) scale(.96);opacity:0;pointer-events:none}
   .pg-prev.depois.prox1{opacity:.55}
   .pg-prev.antes{transform:rotateY(-100deg);opacity:0;pointer-events:none}
@@ -128,80 +176,150 @@
   .pontos button{width:9px;height:9px;border-radius:99px;border:0;background:#EBC4D4;cursor:pointer;transition:width .3s,background .3s;padding:0}
   .pontos button.ativo{width:26px;background:var(--rosa)}
   .dica-folhear{text-align:center;font-size:13px;color:var(--suave);margin-top:10px}
+  .tit-centro{text-align:center;max-width:680px;margin:0 auto 34px}
+  .tit-centro h2{font-size:clamp(36px,4.8vw,56px);line-height:1.02;color:var(--vinho)}
+  .tit-centro h2 em{color:var(--rosa-esc)}
+  .tit-centro p{color:var(--suave);margin-top:12px;font-size:16.5px}
 
-  /* números */
-  .numeros{padding:0 0 10px}
-  .numeros .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .numeros div div,.numeros .wrap>div{background:#fff;border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 14px 30px -24px rgba(199,45,103,.55)}
-  .numeros b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:48px;line-height:1;color:var(--rosa-esc)}
-  .numeros b.ic-num{height:48px;display:grid;place-items:center}
-  .numeros b.ic-num svg{width:42px;height:42px}
-  .numeros span{font-size:13.5px;font-weight:700;color:var(--suave)}
+  /* e agora */
+  .agora{background:var(--grade),var(--vinho);border-radius:32px;padding:54px 40px 40px;color:#fff;max-width:960px;margin:0 auto}
+  .agora .pre{text-align:center;font-family:"Instrument Serif",serif;font-size:clamp(28px,3.4vw,38px)}
+  .agora h2{text-align:center;font-size:clamp(36px,5vw,58px);line-height:1;font-style:italic;color:var(--rosa-cl);margin-bottom:32px}
+  .agora .box{display:grid;grid-template-columns:1fr 1fr;background:#F6EDF1;border-radius:24px;overflow:hidden;color:var(--tinta)}
+  .agora .box .t{padding:36px;display:flex;flex-direction:column;justify-content:center}
+  .agora .box h3{font-size:24px;font-weight:900}
+  .agora .box p{color:var(--suave);margin-top:10px}
+  .agora .box p b{color:var(--tinta)}
+  .semanas{background:var(--creme);padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
+  .sem{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 10px 20px -16px rgba(58,15,37,.5)}
+  .sem small{font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa-esc)}
+  .sem b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:22px;line-height:1.1;margin:2px 0 4px}
+  .sem span{font-size:12px;color:var(--suave)}
+  .sem.a{background:var(--vinho);color:#fff}
+  .sem.a small{color:var(--rosa-cl)}
+  .sem.a span{color:rgba(255,255,255,.75)}
 
-  /* formatos */
-  .formatos{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:820px;margin:0 auto}
-  .fmt{background:var(--papel);border:1.5px solid #F3D9E3;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;transition:transform .35s,box-shadow .35s,border-color .35s}
-  .fmt:hover{transform:translateY(-6px);border-color:var(--rosa-cl);box-shadow:0 22px 40px -26px rgba(199,45,103,.6)}
-  .fmt b{font-size:18px}
-  .fmt p{color:var(--suave);font-size:14.5px;margin-top:4px}
+  /* oferta */
+  .oferta{background:var(--grade),var(--vinho);padding:80px 0}
+  .of-card{background:#fff;border-radius:32px;padding:50px 50px 44px;max-width:1080px;margin:0 auto}
+  .of-card h2{font-size:clamp(34px,4.4vw,52px);line-height:1.05;color:var(--tinta)}
+  .autoria{display:flex;align-items:center;gap:14px;background:#F8EEF2;border:1px solid #F0DCE5;border-radius:18px;padding:14px 18px;margin:22px 0 18px;font-size:14.5px;color:#4A3A41}
+  .autoria img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--rosa-cl);flex:none}
+  .of-card .nota{font-size:13.5px;color:var(--suave);margin-bottom:12px}
+  .itens{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .item{display:flex;gap:12px;border:1px solid #F0E2E8;background:#FFFBFC;border-radius:18px;padding:16px 18px;transition:border-color .3s,transform .3s}
+  .item:hover{border-color:var(--rosa-cl);transform:translateY(-2px)}
+  .item i{flex:none;width:24px;height:24px;border-radius:50%;background:#F3E6EC;color:var(--rosa-esc);display:grid;place-items:center;margin-top:1px}
+  .item i svg{width:12px;height:12px}
+  .item .c{flex:1}
+  .item .c b{display:block;font-size:15px}
+  .item .c span{font-size:13px;color:var(--suave);line-height:1.45;display:block;margin-top:2px}
+  .item .pr{font-weight:800;color:#8E7F86;white-space:nowrap;font-size:14.5px}
+  .total{display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid #F0E2E8;border-radius:18px;padding:20px 24px;margin-top:12px}
+  .total small{font-size:13.5px;color:var(--suave);font-weight:700}
+  .total b{display:block;font-size:17px;margin-top:4px}
+  .total s{font-family:"Instrument Serif",serif;font-size:48px;color:#9A8C92;text-decoration-color:var(--rosa);text-decoration-thickness:3px;white-space:nowrap}
+  .fechar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;background:var(--creme);border-radius:24px;padding:30px 34px;margin-top:26px;border:1px solid #EFE2D6}
+  .fechar .nome{font-family:"Instrument Serif",serif;font-size:34px;line-height:.95;text-transform:uppercase;color:var(--tinta)}
+  .fechar .nome em{display:block;text-transform:none;color:var(--rosa-esc)}
+  .fechar .lanc{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--vinho);color:#fff;border-radius:99px;padding:8px 16px;font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+  .fechar .lanc svg{width:14px;height:14px;color:var(--rosa-cl)}
+  .fechar .preco{text-align:center;line-height:1}
+  .fechar .preco small{display:block;font-weight:800;font-size:15px;margin-bottom:8px}
+  .fechar .preco b{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;font-size:clamp(54px,6vw,72px);letter-spacing:-.02em}
+  .fechar .preco span{display:block;font-size:14px;margin-top:8px;color:var(--suave)}
+  .fechar .preco .eco{color:var(--rosa-esc);font-weight:900;margin-top:10px;font-size:13.5px}
+  .fechar .cta{text-align:center}
+  .fechar .cta .sub-btn{color:var(--suave);opacity:1}
+  .fechar .cta .gar{font-size:13px;font-weight:800;margin-top:6px}
 
-  /* fotos */
-  .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:0 auto}
-  .fotos img{width:100%;aspect-ratio:9/12;object-fit:cover;border-radius:18px;display:block;box-shadow:0 16px 30px -22px rgba(0,0,0,.45)}
+  /* garantia */
+  .garantia{background:var(--grade),var(--vinho);color:#fff;padding:20px 0 90px}
+  .garantia .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+  .garantia h2{font-size:clamp(36px,4.8vw,58px);line-height:1.02}
+  .garantia p{opacity:.82;margin-top:16px;max-width:560px}
+  .garantia ul{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;list-style:none;font-weight:800;font-size:14px}
+  .garantia li::before{content:"✓ ";color:var(--rosa-cl)}
+  .medalha{width:220px;height:220px;margin:0 auto;border-radius:50%;background:conic-gradient(from 0deg,#E9B7CC,#fff,#E9B7CC,#C72D67,#E9B7CC);padding:10px;animation:gira 14s linear infinite}
+  .medalha div{width:100%;height:100%;border-radius:50%;background:var(--vinho2);display:grid;place-items:center;text-align:center;border:3px dashed rgba(255,255,255,.35);animation:gira 14s linear infinite reverse}
+  .medalha b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:84px;line-height:.8;color:#fff}
+  .medalha span{font-weight:900;letter-spacing:.3em;font-size:13px;text-transform:uppercase;color:var(--rosa-cl)}
+  @keyframes gira{to{transform:rotate(360deg)}}
 
   /* sobre */
-  .sobre .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
-  .sobre .ft{border-radius:26px;overflow:hidden;aspect-ratio:4/5;border:8px solid #fff;box-shadow:0 24px 50px -26px rgba(0,0,0,.4);transform:rotate(-2deg)}
-  .sobre .ft img{width:100%;height:100%;object-fit:cover;display:block}
-  .sobre h2{font-size:clamp(36px,4.4vw,52px);line-height:1;margin:12px 0 18px}
+  .sobre .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center}
+  .sobre .ft{border-radius:28px;overflow:hidden;aspect-ratio:4/5;border:8px solid #fff;box-shadow:0 30px 60px -30px rgba(58,15,37,.55);rotate:-2deg}
+  .sobre .ft img{width:100%;height:100%;object-fit:cover}
+  .sobre h2{font-size:clamp(38px,4.6vw,56px);line-height:1;color:var(--vinho);margin-bottom:18px}
+  .sobre h2 em{color:var(--rosa-esc)}
   .sobre p{color:var(--suave);font-size:16.5px;margin-bottom:12px}
   .sobre p b{color:var(--tinta)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+  .chips span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #F0DCE5;border-radius:99px;padding:8px 14px;font-weight:800;font-size:13.5px;color:var(--vinho)}
+  .chips svg{width:16px;height:16px;color:var(--rosa-esc)}
   .assinatura{font-family:Caveat,cursive;font-size:30px;color:var(--rosa-esc)}
 
   /* faq */
-  .faq{max-width:760px;margin:0 auto}
-  details{background:#fff;border-radius:18px;padding:18px 22px;margin-bottom:12px;box-shadow:0 10px 24px -20px rgba(199,45,103,.5)}
+  .faq{max-width:780px;margin:0 auto}
+  details{background:#fff;border:1px solid #F1E4EA;border-radius:18px;padding:18px 22px;margin-bottom:12px;box-shadow:0 10px 24px -22px rgba(58,15,37,.5)}
   summary{font-weight:800;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--rosa);font-size:22px;line-height:1}
-  details[open] summary::after{content:"–"}
+  summary::after{content:"+";color:var(--rosa);font-size:22px;line-height:1;transition:transform .3s}
+  details[open] summary::after{transform:rotate(45deg)}
   details p{color:var(--suave);margin-top:10px;font-size:15px}
 
   /* final */
-  .final{text-align:center;padding:84px 0}
-  .final h2{font-size:clamp(40px,5.4vw,66px);line-height:.98;max-width:760px;margin:14px auto 18px}
-  .final p{color:var(--suave);font-size:17px;max-width:560px;margin:0 auto 28px}
-  footer{text-align:center;padding:30px 20px 40px;font-size:13px;color:var(--suave)}
+  .final{background:var(--grade),var(--vinho);color:#fff;text-align:center;padding:90px 0 60px}
+  .final h2{font-size:clamp(38px,5.4vw,66px);line-height:1;max-width:820px;margin:0 auto 16px}
+  .final > .wrap > p{opacity:.82;font-size:17px;max-width:560px;margin:0 auto 34px}
+  .final .bloco{display:inline-flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:30px 40px}
+  .final .bloco .n{font-family:"Instrument Serif",serif;font-size:30px;line-height:.95;text-transform:uppercase}
+  .final .bloco .n em{display:block;text-transform:none;color:var(--rosa-cl)}
+  .final .bloco .p{font-size:28px;font-weight:900;margin:8px 0 14px}
+  .final .bloco .p small{font-size:14px;font-weight:700;opacity:.75}
+  footer{background:var(--vinho);color:rgba(255,255,255,.55);text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:0 20px 40px}
 
-  @media (max-width:900px){
-    .hero .wrap,.sobre .wrap{grid-template-columns:1fr}
-    .vitrine{height:440px;max-width:430px;margin:0 auto;width:100%}
-    .livro{width:250px;height:350px;padding:28px 24px}
-    .livro h2{font-size:52px}
-    .foto-lu{width:200px;height:280px}
-    .cards{grid-template-columns:1fr 1fr}
-    .partes,.bgrid{grid-template-columns:1fr 1fr}
-    .numeros .wrap{grid-template-columns:1fr 1fr}
-    .modelos{gap:14px}
-    .sobre .ft{max-width:340px}
+  /* aparecer ao rolar */
+  .revela{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .revela.visivel{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none;transition:none}.flut,.medalha,.medalha div,.btn::after{animation:none}}
+
+  @media (max-width:960px){
+    .hero .wrap,.sobre .wrap,.garantia .wrap{grid-template-columns:1fr}
+    .hero{padding:100px 0 70px}
+    .cel-hero{margin-top:20px;width:min(270px,62vw)}
+    .passos{grid-template-columns:1fr 1fr}
+    .passo.ult{grid-column:1/-1}
+    .mod,.mod.inv{grid-template-columns:1fr}
+    .mod.inv .txt{order:0}
+    .mod .vis{min-height:250px}
+    .agora .box{grid-template-columns:1fr}
+    .fechar{grid-template-columns:1fr;text-align:center}
+    .sobre .ft{max-width:360px;margin:0 auto}
+    .garantia .medalha{order:-1}
   }
-  @media (max-width:600px){
+  @media (max-width:640px){
     section{padding:56px 0}
-    .hero{padding:40px 0 48px}
-    .cards,.partes,.bgrid,.formatos,.modelos{grid-template-columns:1fr}
+    .caixa-vinho{padding:44px 20px 130px;border-radius:26px}
+    .lados{grid-template-columns:1fr;margin-top:-104px}
+    .metodo,.recebe,.agora{padding:44px 20px;border-radius:26px}
+    .passos{grid-template-columns:1fr}
+    .mod .txt{padding:28px 24px}
+    .of-card{padding:34px 20px 28px;border-radius:26px}
+    .itens{grid-template-columns:1fr}
+    .total{flex-direction:column;align-items:flex-start}
+    .fechar{padding:26px 20px}
+    .btn{width:100%;padding:18px 20px}
+    .hero h1{padding-left:16px}
+    .flut{font-size:10.5px;padding:7px 10px;gap:8px}
+    .flut b{font-size:11.5px}
+    .flut .ic{width:26px;height:26px;border-radius:9px}
+    .flut .ic svg{width:14px;height:14px}
+    .flut.f1{left:-12%;top:16%}.flut.f2{right:-12%}.flut.f3{left:-6%}
     .seta{width:42px;height:42px}
     .folhear{gap:10px}
-    .numeros b{font-size:40px}
-    .titulo p br{display:none}
-    .bonus{padding:40px 24px;border-radius:26px}
-    .vitrine{height:400px}
-    .livro{left:0;width:220px;height:310px}
-    .livro h2{font-size:46px}
-    .foto-lu{width:170px;height:240px;top:60px}
-    .bilhete{font-size:19px;max-width:170px;right:6px}
-    header .btn{padding:9px 16px;font-size:13px}
-    .btn{width:100%}
-    header .btn{width:auto}
+    .final .bloco{padding:26px 22px;width:100%}
+    header a.mini{display:none}
   }
 </style>
 </head>
@@ -210,7 +328,7 @@
 <header>
   <div class="wrap">
     <a class="logo" href="#topo">Guia <em>UGC</em> do zero</a>
-    <a class="btn js-comprar" href="#comprar">Quero o guia</a>
+    <a class="mini js-comprar" href="#oferta">Quero o guia</a>
   </div>
 </header>
 
@@ -218,114 +336,123 @@
 <section class="hero" id="topo">
   <div class="wrap">
     <div>
-      <span class="kicker">E-book · Luana Guimarães</span>
-      <h1 class="serif">Do primeiro vídeo à <em>primeira marca</em></h1>
-      <p class="lead">O passo a passo para começar no UGC do zero: o que gravar, como montar o seu portfólio, quanto cobrar e onde encontrar marcas que pagam.</p>
-      <div class="preco" id="comprar">
-        <div class="valor"><small>acesso imediato por</small><b>R$ 19,99</b><small class="gloss">mais barato que um gloss</small></div>
-        <a class="btn js-comprar" href="#comprar">Quero o meu guia →</a>
+      <h1 class="serif">Guia UGC <em>do zero</em></h1>
+      <p class="tag">Do primeiro vídeo à <u>primeira marca</u></p>
+      <p class="lead">O passo a passo para quem está começando: o que gravar, como montar o portfólio, quanto cobrar e onde encontrar as marcas que pagam por vídeo.</p>
+      <p class="forte">Mesmo sem seguidores e só com o celular.</p>
+      <div class="preco-hero">
+        <a class="btn js-comprar" href="#oferta">Quero começar agora</a>
+        <div class="v"><small>acesso imediato por</small><b>R$ 19,99</b><br><span>mais barato que um gloss</span></div>
       </div>
-      <div class="garantias"><span>Pix ou cartão</span><span>Garantia de 7 dias</span><span>Site + PDF</span></div>
     </div>
-    <div class="vitrine" aria-hidden="true">
-      <div class="livro">
-        <div class="faixa">e-book · Luana Guimarães</div>
-        <div><h2>Guia <em style="color:#fff">UGC</em><br>do zero</h2><p>Do primeiro vídeo à primeira marca.</p></div>
-        <div class="autora">por Luana Guimarães</div>
+    <div class="cel-hero" aria-hidden="true">
+      <div class="fundo"></div>
+      <div class="tela">
+        <img src="luana.jpg" alt="">
+        <div class="barras"><i></i><i></i><i></i><i></i></div>
+        <div class="user"><img src="luana.jpg" alt="">luanaguimaraes <small>2 h</small></div>
+        <div class="msg">Enviar mensagem</div>
       </div>
-      <div class="foto-lu"><img src="luana.jpg" alt=""></div>
-      <div class="bilhete">feito para quem está começando ♡</div>
+      <div class="flut f1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Nova proposta</b><small>marca de skincare · agora</small></div></div>
+      <div class="flut f2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div><b>Pix recebido</b><small>2 vídeos UGC</small></div></div>
+      <div class="flut f3">Portfólio enviado ✓</div>
     </div>
   </div>
 </section>
-
-<!-- NÚMEROS -->
-<div class="numeros">
-  <div class="wrap">
-    <div><b data-conta="100" data-suf="+">0</b><span>páginas</span></div>
-    <div><b class="ic-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2.2"/><path d="M3.5 9.2h17M3.5 14.8h17M9.3 3.5v17"/></svg></b><span>planilha de controle pronta</span></div>
-    <div><b data-conta="4">0</b><span>portfólios no Canva</span></div>
-    <div><b data-conta="25" data-suf="+">0</b><span>plataformas e agências</span></div>
-  </div>
-</div>
 
 <!-- PRA QUEM É -->
 <section>
   <div class="wrap">
-    <div class="titulo">
-      <span class="kicker">Pra quem é</span>
-      <h2 class="serif">Esse guia é <em>pra você</em> se…</h2>
+    <div class="caixa-vinho">
+      <span class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Pare um segundo</span>
+      <p class="antes">Antes de continuar rolando, veja se…</p>
+      <h2 class="serif">Esse guia é <em>pra você?</em></h2>
     </div>
-    <div class="cards">
-      <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4-3-6.5-7.5-6.5 0 4.2 3 6.5 7.5 6.5z"/><path d="M12 11c0-4 3-6.5 7.5-6.5 0 4.2-3 6.5-7.5 6.5z"/></svg></span><b>Quer começar do zero</b><p>Nunca fez UGC e não sabe nem por onde começar.</p></div>
-      <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.2h3"/></svg></span><b>Só tem o celular</b><p>Quer gravar com o que já tem em casa, sem gastar com equipamento.</p></div>
-      <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0z"/><circle cx="8" cy="8" r="1.6"/></svg></span><b>Não sabe quanto cobrar</b><p>Fica perdida na hora de passar valor e negociar com a marca.</p></div>
-      <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><b>Não sabe onde achar marcas</b><p>Não faz ideia de onde estão as marcas que pagam por vídeo.</p></div>
+    <div class="lados">
+      <div class="lado sim">
+        <h3>É pra você se:</h3>
+        <ul>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i>Quer começar no UGC, mas não sabe nem por onde.</li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i>Só tem o celular e quer gravar com o que já tem em casa.</li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i>Fica perdida na hora de passar valor para uma marca.</li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i>Não faz ideia de onde estão as marcas que pagam por vídeo.</li>
+        </ul>
+      </div>
+      <div class="lado nao">
+        <h3>Não é pra você se:</h3>
+        <ul>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></i>Já fecha trabalhos com marcas todo mês.</li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></i>Quer resultado sem gravar nenhum vídeo.</li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></i>Prefere continuar tentando sozinha, no escuro.</li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></i>Não está disposta a colocar o passo a passo em prática.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="virada">
+      <p class="a">Se você quer transformar vídeos em trabalho de verdade, o Guia UGC do Zero foi feito para você.</p>
+      <hr>
+      <h3>Você não precisa de seguidores para ser paga por um vídeo.</h3>
+      <p class="b">No UGC, a marca paga pelo conteúdo que você cria, não pelo tamanho do seu perfil. O que ela precisa ver é um bom portfólio.</p>
     </div>
   </div>
 </section>
 
-<!-- O QUE TEM DENTRO -->
-<section>
+<!-- MÉTODO -->
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="titulo">
-      <span class="kicker">O que tem dentro</span>
-      <h2 class="serif">Tudo o que você precisa, <em>em ordem</em></h2>
-      <p>Mais de 100 páginas divididas em 6 partes,<br>do básico até o seu primeiro mês trabalhando.</p>
-    </div>
-    <div class="partes">
-      <div class="parte"><span class="n">01</span><b>Entendendo o UGC</b><ul><li>O que é UGC</li><li>UGC × influenciadora</li><li>Começar sem investir ou investindo</li></ul></div>
-      <div class="parte"><span class="n">02</span><b>Preparando a base</b><ul><li>Como abrir o MEI</li><li>Emitindo a sua primeira nota</li><li>Nichos e subnichos</li></ul></div>
-      <div class="parte"><span class="n">03</span><b>Criando os vídeos</b><ul><li>12 formatos com exemplos em vídeo</li><li>Estilos de gravação</li><li>Ganchos e chamadas para ação</li></ul></div>
-      <div class="parte"><span class="n">04</span><b>Montando o portfólio</b><ul><li>Grave em casa, mesmo sem marca</li><li>Roteiro com o ChatGPT, do jeito certo</li><li>Fotos, textos e valores do portfólio</li></ul></div>
-      <div class="parte"><span class="n">05</span><b>Conseguindo trabalho</b><ul><li>Quanto cobrar e como negociar</li><li>Permuta: quando vale a pena</li><li>Plataformas, agências e e-mail para marcas</li><li>Contrato e entrega do material</li></ul></div>
-      <div class="parte"><span class="n">06</span><b>Próximos passos</b><ul><li>O seu Instagram como vitrine</li><li>Plano para os primeiros 30 dias</li><li>Apps que facilitam a rotina</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<!-- BÔNUS -->
-<section>
-  <div class="wrap">
-    <div class="bonus">
-      <span class="kicker">Vem junto</span>
-      <h2 class="serif">Ferramentas prontas para <em>usar hoje</em></h2>
-      <div class="bgrid">
-        <div><b>4 modelos de portfólio</b><span>Prontos no Canva: é só trocar as fotos, os textos e os vídeos.</span></div>
-        <div><b>Calculadora de orçamento</b><span>Para saber quanto cobrar por cada trabalho.</span></div>
-        <div><b>Planilha de controle</b><span>Marcas, prazos e pagamentos, tudo num lugar só.</span></div>
-        <div><b>Modelo de e-mail</b><span>Pronto para copiar e mandar para as marcas.</span></div>
-        <div><b>+25 plataformas e agências</b><span>Gratuitas e pagas, com os links para se cadastrar.</span></div>
-        <div><b>Tutoriais em vídeo</b><span>Áudio limpo de graça, publicar o portfólio, enviar o material.</span></div>
-        <div><b>Apps que eu recomendo</b><span>Os aplicativos que facilitam a gravação, a edição e a organização.</span></div>
-        <div><b>Exemplos em vídeo</b><span>Vídeos de exemplo de cada formato, para você se inspirar.</span></div>
+    <div class="metodo">
+      <h2 class="serif">Do zero à primeira marca, <em>em 5 passos</em></h2>
+      <p>O guia segue a ordem certa, para você não se perder no caminho.</p>
+      <div class="passos">
+        <div class="passo"><span class="n">1</span><b>Entenda</b><p>O que é UGC, como funciona e por que as marcas pagam por esses vídeos.</p></div>
+        <div class="passo"><span class="n">2</span><b>Prepare a base</b><p>MEI, nota fiscal e o seu nicho, explicados sem complicação.</p></div>
+        <div class="passo"><span class="n">3</span><b>Grave</b><p>12 formatos com exemplos em vídeo e roteiro com o ChatGPT.</p></div>
+        <div class="passo"><span class="n">4</span><b>Monte o portfólio</b><p>A sua vitrine para as marcas, com modelos prontos no Canva.</p></div>
+        <div class="passo ult"><span class="n">5</span><b>Feche a primeira marca</b><p>Quanto cobrar, onde se cadastrar e o e-mail que faz a marca responder.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PORTFÓLIOS -->
-<section>
+<!-- RECEBE -->
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="titulo">
-      <span class="kicker">Bônus</span>
-      <h2 class="serif">Os 4 portfólios que <em>vêm junto</em></h2>
-      <p>Modelos prontos no Canva. Você escolhe um, troca as fotos, os textos e os vídeos, e publica o seu site.</p>
-    </div>
-    <div class="modelos">
-      <figure><img src="modelo-editorial.jpg" alt="Modelo de portfólio Editorial Chocolate e Azul" loading="lazy"></figure>
-      <figure><img src="modelo-terracota.jpg" alt="Modelo de portfólio Mesa Terracota" loading="lazy"></figure>
-      <figure><img src="modelo-vinho.jpg" alt="Modelo de portfólio Vinho e Rosa" loading="lazy"></figure>
-      <figure><img src="modelo-pastel.jpg" alt="Modelo de portfólio Papelaria Pastel" loading="lazy"></figure>
+    <div class="recebe">
+      <h2 class="serif">Tudo o que você recebe</h2>
+      <p>Para sair do "não sei por onde começar" e ir direto para a prática.</p>
+
+      <div class="mod">
+        <div class="txt"><span class="etq">Principal</span><h3>Guia UGC do Zero, versão site e PDF</h3><p><b>Mais de 100 páginas do básico ao primeiro trabalho.</b> Na versão site você folheia como um livro, com vídeos de exemplo e testes. O PDF vai junto para ler quando quiser.</p></div>
+        <div class="vis"><div class="vis-livro"><img src="previa-3.jpg" alt=""><img src="previa-2.jpg" alt=""><img src="previa-1.jpg" alt="Capa do Guia UGC do Zero"></div></div>
+      </div>
+
+      <div class="mod inv">
+        <div class="txt"><span class="etq bonus">Bônus</span><h3>4 modelos de portfólio no Canva</h3><p><b>Prontos para editar e publicar como site.</b> Você escolhe o seu, troca fotos, textos e vídeos, e já tem uma vitrine profissional para mandar para as marcas.</p></div>
+        <div class="vis"><div class="vis-port"><img src="modelo-editorial.jpg" alt=""><img src="modelo-terracota.jpg" alt=""><img src="modelo-vinho.jpg" alt=""><img src="modelo-pastel.jpg" alt=""></div></div>
+      </div>
+
+      <div class="mod">
+        <div class="txt"><span class="etq bonus">Bônus</span><h3>Planilha de controle</h3><p><b>Marcas, prazos, valores e pagamentos num lugar só.</b> Ela soma tudo sozinha e mostra quanto do limite do MEI você já usou. Abre no Excel ou no Google Planilhas.</p></div>
+        <div class="vis"><div class="vis-plan"><div class="cab"><span>Marca</span><span>Valor</span><span>Pago</span></div><div class="lin"><b>Skincare</b><span>R$ 400</span><span class="ok">✓</span></div><div class="lin"><b>Moda</b><span>R$ 250</span><span class="ok">✓</span></div><div class="lin"><b>Pet</b><span>R$ 300</span><span>—</span></div><div class="lin"><b>Total</b><b>R$ 950</b><span></span></div></div></div>
+      </div>
+
+      <div class="mod inv">
+        <div class="txt"><span class="etq bonus">Bônus</span><h3>Modelo de e-mail e calculadora de orçamento</h3><p><b>Para abordar a marca e passar o valor sem travar.</b> Um e-mail pronto, explicado parte por parte, e uma calculadora que mostra quanto cobrar por cada trabalho.</p></div>
+        <div class="vis"><div class="vis-email"><div class="as">Assunto: Uma ideia de vídeo para vocês</div><p><span class="lb">Atenção</span>Oi, equipe! Adorei o lançamento…</p><div class="bar"></div><div class="bar" style="width:80%"></div><p style="margin-top:8px"><span class="lb">Gancho</span>Pensei num vídeo…</p><div class="bar" style="width:60%"></div></div></div>
+      </div>
+
+      <div class="mod">
+        <div class="txt"><span class="etq bonus">Bônus</span><h3>+25 plataformas e agências e tutoriais em vídeo</h3><p><b>Onde as marcas estão, com o link para se cadastrar.</b> E vídeos curtos mostrando como deixar o áudio limpo de graça, publicar o portfólio e enviar o material para a marca.</p></div>
+        <div class="vis"><div class="vis-cels"><div class="c"><span class="p"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><small>Áudio</small></div><div class="c"><span class="p"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><small>Portfólio</small></div><div class="c"><span class="p"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><small>Envio</small></div></div></div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- PRÉVIA -->
-<section class="previa">
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="titulo">
-      <span class="kicker">Espie por dentro</span>
+    <div class="tit-centro">
       <h2 class="serif">Folheie as <em>primeiras páginas</em></h2>
       <p>É assim que fica a versão site: você vira as páginas como num livro, no celular ou no computador.</p>
     </div>
@@ -344,18 +471,59 @@
   </div>
 </section>
 
-<!-- FORMATOS -->
-<section>
+<!-- E AGORA -->
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="titulo">
-      <span class="kicker">Você recebe</span>
-      <h2 class="serif">Leia do jeito que <em>preferir</em></h2>
-      <p>As duas versões vêm juntas. Escolha a que combina mais com você.</p>
+    <div class="agora">
+      <p class="pre">Para você não terminar de ler e pensar:</p>
+      <h2 class="serif">"Tá, e agora? Por onde eu começo?"</h2>
+      <div class="box">
+        <div class="t"><h3>Plano dos primeiros 30 dias</h3><p><b>Um mês inteiro já organizado, semana por semana.</b> Você sabe exatamente o que fazer em cada etapa, do nicho até a primeira mensagem para as marcas, e marca cada tarefa quando concluir.</p></div>
+        <div class="semanas">
+          <div class="sem a"><small>Semana 1</small><b>Base</b><span>nichos, Instagram e produtos</span></div>
+          <div class="sem"><small>Semana 2</small><b>Gravação</b><span>os vídeos dos 2 primeiros nichos</span></div>
+          <div class="sem"><small>Semana 3</small><b>Portfólio</b><span>vídeos, fotos e MEI</span></div>
+          <div class="sem"><small>Semana 4</small><b>Contatos</b><span>plataformas e mensagens para marcas</span></div>
+        </div>
+      </div>
     </div>
-    <div class="formatos">
-      <div class="fmt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5c3-1.6 6.6-1.4 9.5.9 2.9-2.3 6.5-2.5 9.5-.9v13.6c-3-1.6-6.6-1.4-9.5.9-2.9-2.3-6.5-2.5-9.5-.9z"/><path d="M12 6.4v13.6"/></svg></span><div><b>Versão site</b><p>Folheia como um livro, funciona no celular e tem os vídeos de exemplo, a calculadora e os testes.</p></div></div>
-      <div class="fmt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7M8.5 16.5h4.5"/></svg></span><div><b>Versão PDF</b><p>Para baixar, guardar no celular e ler quando quiser, com os links clicáveis.</p></div></div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="oferta" id="oferta">
+  <div class="wrap">
+    <div class="of-card">
+      <h2 class="serif">O que você leva ao entrar hoje:</h2>
+      <div class="autoria"><img src="luana.jpg" alt="Luana Guimarães"><div><b>Tudo isso foi criado pela Luana Guimarães.</b> Formada em Marketing, já trabalhou com grandes influenciadoras e hoje cria portfólios para creators UGC.</div></div>
+      <p class="nota">Se cada item fosse vendido separadamente, estes seriam os valores:</p>
+      <div class="itens">
+        <div class="item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i><div class="c"><b>Guia UGC do Zero, site + PDF</b><span>Mais de 100 páginas, do básico ao primeiro trabalho.</span></div><span class="pr">R$ 47</span></div>
+        <div class="item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i><div class="c"><b>4 modelos de portfólio no Canva</b><span>Prontos para editar e publicar como site.</span></div><span class="pr">R$ 67</span></div>
+        <div class="item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i><div class="c"><b>Planilha de controle</b><span>Marcas, prazos, valores e o limite do MEI.</span></div><span class="pr">R$ 17</span></div>
+        <div class="item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i><div class="c"><b>Modelo de e-mail + calculadora</b><span>Para abordar a marca e passar o valor certo.</span></div><span class="pr">R$ 27</span></div>
+        <div class="item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i><div class="c"><b>+25 plataformas e agências</b><span>Gratuitas e pagas, com os links de cadastro.</span></div><span class="pr">R$ 27</span></div>
+        <div class="item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i><div class="c"><b>Tutoriais em vídeo + plano de 30 dias</b><span>Áudio limpo, portfólio no ar e o seu primeiro mês organizado.</span></div><span class="pr">R$ 37</span></div>
+      </div>
+      <div class="total"><div><small>Total, se fosse vendido item por item</small><b>Tudo isso junto, num pacote só, para você começar hoje.</b></div><s>R$ 222</s></div>
+      <div class="fechar">
+        <div><div class="nome">Guia UGC <em>do zero</em></div><span class="lanc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Preço de lançamento</span></div>
+        <div class="preco"><small>Hoje, por apenas</small><b>R$ 19,99</b><span>pagamento único · Pix ou cartão</span><div class="eco">Você economiza R$ 202,01</div></div>
+        <div class="cta"><a class="btn js-comprar" href="#oferta">Quero o meu guia</a><p class="sub-btn">Acesso imediato · mais barato que um gloss</p><p class="gar">✓ Garantia de 7 dias</p></div>
+      </div>
     </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="garantia">
+  <div class="wrap">
+    <div>
+      <h2 class="serif">Teste por 7 dias. <em>Se não for pra você, devolvo tudo.</em></h2>
+      <p>Você não precisa decidir no escuro. Entre, leia, assista aos exemplos e comece o seu portfólio. Se nesse prazo sentir que o guia não é para você, é só pedir o reembolso pela Kiwify.</p>
+      <ul><li>7 dias para testar</li><li>Valor total devolvido</li><li>Sem burocracia</li></ul>
+    </div>
+    <div class="medalha" aria-hidden="true"><div><span><b>7</b>dias</span></div></div>
   </div>
 </section>
 
@@ -364,28 +532,29 @@
   <div class="wrap">
     <div class="ft"><img src="luana.jpg" alt="Luana Guimarães" loading="lazy"></div>
     <div>
-      <span class="kicker">Quem escreveu</span>
-      <h2 class="serif">Oi, eu sou a <em>Luana</em></h2>
+      <h2 class="serif">Muito prazer, eu sou a <em>Luana</em></h2>
+      <div class="chips">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Formada em Marketing</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>Trabalhou com Mariana Menezes</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>Cria portfólios para creators</span>
+      </div>
       <p>Sou formada em Marketing e já trabalhei com grandes influenciadoras, como a <b>Mariana Menezes</b>. Hoje eu crio portfólios para creators UGC e acompanho de perto quem está começando.</p>
-      <p>Vi muita gente desistir no começo por não saber o que gravar, quanto cobrar ou como falar com uma marca.</p>
-      <p>Por isso juntei neste guia tudo o que eu ensino para as minhas clientes, num passo a passo simples, para você sair do zero com segurança.</p>
+      <p>Vi muita gente desistir no começo por não saber o que gravar, quanto cobrar ou como falar com uma marca. Por isso juntei neste guia tudo o que eu ensino para as minhas clientes, num passo a passo simples.</p>
       <span class="assinatura">com carinho, Lu</span>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section>
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="titulo">
-      <span class="kicker">Dúvidas</span>
-      <h2 class="serif">Perguntas <em>frequentes</em></h2>
-    </div>
+    <div class="tit-centro"><h2 class="serif">Perguntas <em>frequentes</em></h2></div>
     <div class="faq">
-      <details><summary>Como eu recebo o guia?</summary><p>Logo depois do pagamento, você recebe por e-mail o acesso à versão site e o PDF para baixar.</p></details>
-      <details><summary>Preciso de equipamento?</summary><p>Não. O guia ensina a começar só com o celular e o que você já tem em casa.</p></details>
+      <details><summary>Como eu recebo o guia?</summary><p>Logo depois do pagamento, você recebe por e-mail o acesso à área de membros, com o link da versão site, o PDF e a planilha.</p></details>
       <details><summary>Preciso ter seguidores?</summary><p>Não. No UGC a marca paga pelo vídeo, não pelos seus seguidores. O guia mostra plataformas sem número mínimo.</p></details>
+      <details><summary>Preciso de equipamento?</summary><p>Não. O guia ensina a começar só com o celular e o que você já tem em casa.</p></details>
       <details><summary>Preciso do Canva Pro para usar os modelos?</summary><p>Não. Com o Canva gratuito você edita e publica o seu portfólio. O guia explica tudo.</p></details>
+      <details><summary>Isso garante que vou fechar com marcas?</summary><p>Nenhum material garante isso, porque depende de você colocar em prática. O que o guia faz é mostrar o caminho certo, na ordem certa, para você não perder tempo.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Se não for para você, é só pedir o reembolso.</p></details>
       <details><summary>Ficou com outra dúvida?</summary><p>Me chama no <a href="https://wa.me/5511963604439?text=Oi%2C%20Luana!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Guia%20UGC." target="_blank" rel="noopener">WhatsApp</a>.</p></details>
     </div>
@@ -395,38 +564,28 @@
 <!-- FINAL -->
 <section class="final">
   <div class="wrap">
-    <span class="kicker">Bora começar?</span>
     <h2 class="serif">O seu primeiro trabalho pago pode começar <em>hoje</em></h2>
-    <p>Acesso imediato ao guia completo, aos modelos de portfólio e às ferramentas, por um preço mais barato que um gloss.</p>
-    <div class="preco" style="justify-content:center">
-      <div class="valor"><small>pagamento único</small><b>R$ 19,99</b></div>
-      <a class="btn js-comprar" href="#comprar">Quero o meu guia →</a>
+    <p>Pare de esperar estar pronta. Comece com o passo a passo certo e monte o portfólio que faz a marca dizer sim.</p>
+    <div class="bloco">
+      <div class="n">Guia UGC <em>do zero</em></div>
+      <div class="p">R$ 19,99 <small>à vista</small></div>
+      <a class="btn js-comprar" href="#oferta">Quero começar agora</a>
+      <p class="sub-btn">Acesso imediato · Garantia de 7 dias</p>
     </div>
-    <div class="garantias" style="justify-content:center"><span>Pix ou cartão</span><span>Garantia de 7 dias</span><span>Site + PDF</span></div>
   </div>
 </section>
-
-<footer>Guia UGC do Zero · Luana Guimarães</footer>
+<footer>Luana Guimarães · 2026 · Todos os direitos reservados</footer>
 
 <script>
-  // Cole aqui o link de pagamento da Kiwify (ou Hotmart). Enquanto estiver vazio, os botões levam para o preço.
+  // Link de pagamento da Kiwify
   const LINK_COMPRA = "https://pay.kiwify.com.br/Zqtr4aV";
   if (LINK_COMPRA) document.querySelectorAll(".js-comprar").forEach(a => { a.href = LINK_COMPRA; a.target = "_blank"; a.rel = "noopener"; });
 
   // aparecer ao rolar
-  const alvos = document.querySelectorAll(".titulo, .card, .parte, .bonus, .modelos figure, .folhear, .fmt, .fotos img, .sobre .ft, .sobre .wrap > div:last-child, details, .numeros .wrap > div");
-  alvos.forEach((el, i) => { el.classList.add("revela"); el.style.transitionDelay = (i % 4) * 90 + "ms"; });
-  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); } }), { threshold: .15 });
+  const alvos = document.querySelectorAll(".lado, .virada, .metodo, .passo, .recebe > h2, .mod, .folhear, .tit-centro, .agora, .of-card, .item, .garantia .wrap > div, .sobre .ft, .sobre .wrap > div:last-child, details, .final .bloco");
+  alvos.forEach((el, i) => { el.classList.add("revela"); el.style.transitionDelay = (i % 3) * 90 + "ms"; });
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); } }), { threshold: .12 });
   alvos.forEach(el => obs.observe(el));
-
-  // números contando
-  const obsN = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; obsN.unobserve(e.target);
-    const fim = +e.target.dataset.conta, t0 = performance.now();
-    const passo = t => { const p = Math.min((t - t0) / 1200, 1); e.target.textContent = Math.round(fim * (1 - Math.pow(1 - p, 3))) + (p === 1 ? (e.target.dataset.suf || "") : ""); if (p < 1) requestAnimationFrame(passo); };
-    requestAnimationFrame(passo);
-  }), { threshold: .6 });
-  document.querySelectorAll("[data-conta]").forEach(el => obsN.observe(el));
 
   // folhear a prévia
   const pgs = [...document.querySelectorAll(".pg-prev")], pontos = document.getElementById("pontos");
